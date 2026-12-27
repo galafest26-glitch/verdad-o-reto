@@ -465,25 +465,12 @@
                         <i data-lucide="image" class="w-4 h-4"></i>
                     </label>
                     <input type="file" id="chat-image-input" accept="image/*" class="hidden">
-                    <button type="button" id="btn-chat-audio" title="Grabar nota de voz (máx. 15s)"
-                        class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 transition text-amber-300 flex items-center justify-center shrink-0">
-                        <i data-lucide="mic" class="w-4 h-4"></i>
-                    </button>
                     <input type="text" id="chat-input" maxlength="100" placeholder="Escribe un mensaje..."
                         class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
                     <button type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition shrink-0">
                         Enviar
                     </button>
                 </form>
-                <div id="audio-recording-bar" class="hidden mt-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs text-rose-200">
-                    <span class="flex items-center gap-2 font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                        Grabando audio... <span id="audio-rec-time">0s</span>/15s
-                    </span>
-                    <button type="button" id="btn-stop-audio" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition">
-                        Detener y enviar
-                    </button>
-                </div>
             </div>
 
         </section>
@@ -1073,299 +1060,387 @@
                     "Propón un reto secreto en el chat para el siguiente turno sin explicar el porqué.",
                     "Graba un audio diciendo 'no sabes lo que me provocas' con voz muy baja y seria.",
                     "Escribe en el chat una palabra clave secreta que solo los que están hoy aquí entenderán.",
-                    "Manda un audio de 5 segundos con una risa cómplice y misteriosa."
+                    "Manda un audio de 5 segundos con una risa cómplice y misteriosa.",
+                    "Envía una foto de tus labios mordiendo suavemente el labio inferior.",
+                    "Graba un audio susurrando cuál es la parte del cuerpo de tu pareja que más te vuelve loco/a.",
+                    "Escribe en el chat exactamente qué es lo primero que le harías si apareciera ahora mismo en tu cuarto.",
+                    "Manda una selfie mostrando tu clavícula o cuello con luz tenue.",
+                    "Graba un audio diciendo 'ven aquí y cállame con un beso' con tu voz más seductora.",
+                    "Envía una foto de tu mano apoyada en tu cama o almohada con un mensaje provocador.",
+                    "Escribe en el chat 3 cosas que te encanta que te hagan en la intimidad.",
+                    "Graba un audio respirando suavemente cerca del micrófono durante 5 segundos y di su nombre.",
+                    "Manda una selfie con pose recién levantado/a o despeinado/a.",
+                    "Escribe un 'vale +18' en el chat para canjear la próxima vez que se vean en persona.",
+                    "Graba un audio diciendo en voz baja dónde te gustaría que te besaran ahora mismo.",
+                    "Envía una foto de la prenda de ropa que traes puesta (o solo un detalle de ella).",
+                    "Escribe en el chat la fantasía más inocente que se convirtió en picante contigo.",
+                    "Graba un audio diciendo 'esta noche no dormimos' con voz coqueta.",
+                    "Manda una selfie tapándote los ojos con una mano y sonriendo con picardía.",
+                    "Escribe en el chat el mensaje más atrevido que te gustaría despertar leyendo mañana.",
+                    "Graba un audio imitando el tono con el que pides 'más' cuando están a solas.",
+                    "Envía una foto de tu cintura o cadera sobre la ropa con pose estética.",
+                    "Escribe en el chat un lugar de la casa que te gustaría 'estrenar' juntos.",
+                    "Graba un audio susurrando un cumplido muy caliente para tu pareja.",
+                    "Manda una selfie guiñando un ojo y tirando un beso lento.",
+                    "Escribe en el chat qué color de ropa interior te gustaría verle puesta la próxima vez.",
+                    "Graba un audio diciendo 'me encantas demasiado' con una pausa intensa.",
+                    "Envía una foto de tus piernas o pies bajo las sábanas.",
+                    "Escribe en el chat una 'orden' tierna o atrevida para que tu pareja cumpla hoy.",
+                    "Graba un audio contando en 10 segundos tu recuerdo más apasionado juntos.",
+                    "Manda una selfie mirando por encima del hombro.",
+                    "Escribe en el chat qué canción pondrías ahora mismo si estuviéramos a solas.",
+                    "Graba un audio diciendo 'no me hagas esperar más' en tono bajo.",
+                    "Envía una foto de tu espalda (sobre la ropa) o de tu hombro descubierto.",
+                    "Escribe en el chat el apodo más atrevido que te gustaría que te dijeran en la intimidad.",
+                    "Graba un audio dando 3 besos lentos y sonoros cerca del micrófono.",
+                    "Manda una selfie con la luz apagada iluminada solo por la pantalla del celular.",
+                    "Escribe en el chat un deseo picante que quieras cumplir antes de fin de mes.",
+                    "Graba un audio susurrando 'te quiero cerca de mí ya' dos veces.",
+                    "Envía una foto de dos dedos sobre tus labios haciendo señal de silencio.",
+                    "Escribe en el chat una regla para su próxima noche a solas.",
+                    "Graba un audio diciendo con voz ronca 'qué bien te ves hoy'.",
+                    "Manda una selfie sosteniendo un vaso o bebida con mirada coqueta.",
+                    "Escribe en el chat si prefieres empezar suave o intenso esta noche.",
+                    "Graba un audio diciendo 'te voy a dejar sin aliento' en tono juguetón.",
+                    "Envía una foto de tu silueta o sombra en la pared con luz tenue.",
+                    "Escribe en el chat la parte de tu cuerpo donde eres más cosquilloso/a o sensible.",
+                    "Graba un audio susurrando cuál es tu tipo de beso favorito (lento, mordidita, cuello).",
+                    "Manda una selfie pasando una mano por tu cabello.",
+                    "Escribe en el chat un plan de escapada de una sola noche para los dos.",
+                    "Graba un audio diciendo 'cierra la puerta' con voz misteriosa.",
+                    "Envía una foto de tu perfume favorito diciendo dónde te gusta que te lo huelan.",
+                    "Escribe en el chat qué te da más curiosidad probar con tu pareja.",
+                    "Graba un audio fingiendo que le hablas al oído en medio de una fiesta llena de gente.",
+                    "Manda una selfie con cara de 'estoy pensando en algo muy malo'.",
+                    "Escribe en el chat el tiempo máximo que podrías aguantar sin besar a tu pareja en persona.",
+                    "Graba un audio diciendo 'eres mi debilidad' con mucha sinceridad.",
+                    "Envía una foto de tu mano acariciando tu almohada.",
+                    "Escribe en el chat un reto físico para cumplir la próxima vez que se abracen.",
+                    "Graba un audio susurrando 'dime qué quieres que te haga'.",
+                    "Manda una selfie mordiendo suavemente un bolígrafo, dedo o popote.",
+                    "Escribe en el chat qué es lo más rápido que te enciende de una persona.",
+                    "Graba un audio diciendo 'apaga la luz' en tono suave.",
+                    "Envía una foto de tu cama con un mensaje que diga 'te falta tu lado'.",
+                    "Escribe en el chat una pregunta +18 directa para el próximo turno.",
+                    "Graba un audio diciendo 'hoy mando yo' con actitud segura.",
+                    "Manda una selfie levantando una ceja y sonriendo de lado.",
+                    "Escribe en el chat el momento del día en que más piensas en estar con tu pareja.",
+                    "Graba un audio susurrando 'no te imaginas lo que estoy pensando'.",
+                    "Envía una foto de tu mirada bien de cerca (solo los ojos).",
+                    "Escribe en el chat si te gusta que te sorprendan con besos en el cuello.",
+                    "Graba un audio diciendo 'me vuelves loco/a' bien bajito.",
+                    "Manda una selfie tirando la cabeza un poco hacia atrás.",
+                    "Escribe en el chat una apuesta picante: quien pierda la próxima partida cumple un deseo.",
+                    "Graba un audio contando del 1 al 5 lo más lento y sensual que puedas.",
+                    "Envía una foto de tu cuello con el cabello recogido o apartado.",
+                    "Escribe en el chat qué prenda mía te gusta más ver en el suelo.",
+                    "Graba un audio susurrando 'tengo ganas de verte'.",
+                    "Manda una selfie haciendo puchero coqueto.",
+                    "Escribe en el chat la palabra que mejor describe nuestra química.",
+                    "Graba un audio diciendo '¿estás listo/a para lo que sigue?'.",
+                    "Envía una foto estética de tus manos juntas o sobre tus piernas.",
+                    "Escribe en el chat un masaje de cuántos minutos prometes dar la próxima vez.",
+                    "Graba un audio diciendo 'acércate un poquito más' en tono bajo.",
+                    "Manda una selfie con una sonrisa pícara.",
+                    "Escribe en el chat qué fue lo último que soñaste o imaginaste con tu pareja.",
+                    "Graba un audio susurrando 'solo nosotros dos'.",
+                    "Envía una foto de tu lugar favorito de la habitación para estar a solas.",
+                    "Escribe en el chat una señal secreta para indicar 'quiero un beso ya'.",
+                    "Graba un audio diciendo 'no me provoques si no vas a cumplir'.",
+                    "Manda una selfie enviando un guiño cómplice.",
+                    "Escribe en el chat si te gustaría jugar con hielo o chocolate la próxima vez.",
+                    "Graba un audio diciendo 'te pienso más de lo que debería'.",
+                    "Escribe en el chat tu veredicto: del 1 al 10, qué tan caliente está el juego hoy."
                 ]
             }
         };
 
         const AVATARS = ["😎", "😍", "😈", "🥳", "🤠", "👻", "🐱", "🐼", "🦊", "👑", "🔥", "💖"];
 
+        // Banco de penalizaciones mayores cuando se acaba el tiempo (60s)
+        const PENALTIES_DB = {
+            general: [
+                "¡Se acabó el tiempo! Como penalización, manda DOS audios seguidos: uno cantando una canción romántica con voz súper exagerada y otro haciendo un piropo ridículo al anfitrión.",
+                "¡Tiempo agotado! Penalización mayor: publica un estado de WhatsApp con la frase que elija el grupo y déjalo por 30 minutos (manda captura de prueba).",
+                "¡Se te acabó el tiempo! Penalización: manda una foto de tu cara más graciosa/fea SIN filtros y ponla de foto de perfil del chat de este grupo o de WhatsApp por 15 minutos.",
+                "¡Tiempo fuera! Penalización doble: responde la pregunta anterior + manda un audio de 15 segundos declarando tu amor eterno a un objeto que tengas cerca.",
+                "¡Tarde! Penalización mayor: escribe un mensaje de 'tengo algo importante que contarte' al 3er contacto de tu lista reciente y manda captura de su respuesta.",
+                "¡Se acabó el tiempo! Penalización: deja que el grupo elija a quién debes mandarle un audio diciendo 'te extraño' con voz dramática.",
+                "¡Tiempo agotado! Penalización mayor: cumple el reto/pregunta anterior ahora mismo Y además manda un audio susurrando 3 secretos pequeños sobre ti.",
+                "¡Se te venció el reloj! Penalización: envía captura de tus últimas 5 búsquedas en Google o YouTube sin borrar nada."
+            ],
+            secreta: [
+                "¡Se acabó el tiempo +18! Penalización mayor: manda un audio de 10 segundos susurrando tu fantasía más atrevida con tu pareja.",
+                "¡Tiempo agotado! Penalización intensa: envía un 'vale +18 doble' al chat para canjear la próxima vez que se vean en persona (tu pareja elige los detalles).",
+                "¡Se te acabó el tiempo! Penalización mayor: manda una selfie muy cerca de tu cuello, labios o mirada con luz tenue + un audio diciendo 'esta noche mando yo... o tú'.",
+                "¡Tiempo fuera +18! Penalización doble: responde lo que te tocó antes Y además describe en el chat exactamente qué es lo primero que le quitarías a tu pareja si estuviera aquí."
+            ]
+        };
+
         // ============================================================
         // 2. INICIALIZACIÓN DE FIREBASE
         // ============================================================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'verdad-o-reto-mp';
-        const firebaseConfig = {
-            apiKey: "AIzaSyBjnqzO58Py3LFXTlbcpZvC1bia1nEyXtY",
-            authDomain: "verdad-o-reto-59085.firebaseapp.com",
-            projectId: "verdad-o-reto-59085",
-            storageBucket: "verdad-o-reto-59085.firebasestorage.app",
-            messagingSenderId: "223068958405",
-            appId: "1:223068958405:web:746aa2b4759fcf70fccaac",
-            measurementId: "G-SYC5R4C03C"
-        };
+        const firebaseConfig = (typeof __firebase_config !== 'undefined')
+            ? JSON.parse(__firebase_config)
+            : { apiKey: "", authDomain: "", projectId: "" };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        const appId = (typeof __app_id !== 'undefined') ? __app_id : 'default-app-id';
 
-        // Estado local
+        const CUSTOM_STORAGE_KEY = 'verdad_o_reto_custom_prompts_v1';
+        const SECRET_CODE = 'pegasus';
+
         let currentUser = null;
-        let selectedAvatar = AVATARS[0];
         let currentRoomCode = null;
+        let currentRoomData = null;
         let roomUnsubscribe = null;
-        let lastReactionId = null;
-        let localPlayerName = "";
+        let localPlayerName = '';
+        let selectedAvatar = AVATARS[0];
+        let secretUnlocked = false;
         let timerInterval = null;
         let activeCardTimestamp = null;
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let audioRecTimer = null;
-        let audioRecSeconds = 0;
-        let secretUnlocked = false;
-        const SECRET_CODE = "pegasus";
-        const CUSTOM_STORAGE_KEY = "verdad_o_reto_custom_prompts_v1";
 
-        function loadSavedCustomPrompts() {
+        function getRoomDocRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'salas', String(code).trim().toUpperCase());
+        }
+
+        function showScreen(screenId) {
+            ['screen-loading', 'screen-home', 'screen-lobby', 'screen-game'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(screenId);
+            if (target) target.classList.remove('hidden');
+        }
+
+        let toastTimer = null;
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function loadCustomPromptsLocal() {
             try {
                 const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (e) {
+                return raw ? JSON.parse(raw) : [];
+            } catch {
                 return [];
             }
         }
 
         function saveCustomPromptLocal(promptObj) {
             try {
-                const current = loadSavedCustomPrompts();
-                const exists = current.some(p => p.type === promptObj.type && p.text === promptObj.text);
-                if (!exists) {
-                    current.push(promptObj);
-                    localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(current));
-                }
-            } catch (e) {
-                console.warn("No se pudo guardar en localStorage:", e);
+                const list = loadCustomPromptsLocal();
+                list.push(promptObj);
+                localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(list));
+            } catch {
+                // Ignorar errores de almacenamiento
             }
         }
 
-        // Referencias del DOM
-        const screens = {
-            loading: document.getElementById('screen-loading'),
-            home: document.getElementById('screen-home'),
-            lobby: document.getElementById('screen-lobby'),
-            game: document.getElementById('screen-game')
-        };
-
-        function showScreen(name) {
-            Object.values(screens).forEach(s => s.classList.add('hidden'));
-            screens[name].classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function showToast(msg, icon = "✨") {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            document.getElementById('toast-icon').textContent = icon;
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
-        }
-
-        // Generar código de sala único (5 caracteres alfanuméricos fáciles)
         function generateRoomCode() {
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let code = "";
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
             for (let i = 0; i < 5; i++) {
                 code += chars.charAt(Math.floor(Math.random() * chars.length));
             }
             return code;
         }
 
-        // Referencia a documento de sala en Firestore (Ruta simplificada que coincide con tus Reglas)
-        function getRoomDocRef(code) {
-            return doc(db, 'salas', code.toUpperCase());
-        }
-
-        // Renderizar selector de avatares
         function renderAvatarGrid() {
             const grid = document.getElementById('avatar-grid');
-            grid.innerHTML = "";
-            AVATARS.forEach(emoji => {
+            if (!grid) return;
+            grid.innerHTML = '';
+            AVATARS.forEach((emoji, idx) => {
                 const btn = document.createElement('button');
-                btn.type = "button";
+                btn.type = 'button';
+                btn.className = `aspect-square rounded-2xl bg-black/30 border border-white/10 text-2xl flex items-center justify-center hover:bg-white/10 transition ${idx === 0 ? 'avatar-selected' : ''}`;
                 btn.textContent = emoji;
-                btn.className = `h-11 rounded-2xl border border-white/10 bg-black/30 text-2xl flex items-center justify-center hover:bg-white/10 transition ${emoji === selectedAvatar ? 'avatar-selected' : ''}`;
                 btn.addEventListener('click', () => {
                     selectedAvatar = emoji;
-                    renderAvatarGrid();
+                    grid.querySelectorAll('button').forEach(b => b.classList.remove('avatar-selected'));
+                    btn.classList.add('avatar-selected');
                 });
                 grid.appendChild(btn);
             });
         }
 
-        // ============================================================
-        // 3. AUTENTICACIÓN ANÓNIMA / TOKEN INICIAL
-        // ============================================================
         async function initApp() {
             renderAvatarGrid();
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.warn('Auth warning:', err);
+            }
 
             onAuthStateChanged(auth, (user) => {
-                if (user) {
-                    currentUser = user;
-                } else {
-                    currentUser = null;
-                    if (roomUnsubscribe) {
-                        roomUnsubscribe();
-                        roomUnsubscribe = null;
-                    }
+                currentUser = user;
+                if (!currentRoomCode) {
+                    showScreen('screen-home');
                 }
             });
-
-            // Seguridad: si Firebase tarda más de 5s, desbloquear la pantalla de inicio
-            const fallbackTimer = setTimeout(() => {
-                if (!screens.loading.classList.contains('hidden')) {
-                    showScreen('home');
-                    showToast("Revisa que el proveedor Anónimo esté activo en Firebase", "⚠️");
-                }
-            }, 5000);
-
-            try {
-                const cred = await signInAnonymously(auth);
-                currentUser = cred.user;
-                clearTimeout(fallbackTimer);
-                showScreen('home');
-            } catch (err) {
-                clearTimeout(fallbackTimer);
-                console.error("Error de autenticación:", err);
-                showToast("Error al conectar: " + (err.code || "verifica Firebase"), "⚠️");
-                showScreen('home');
-            }
         }
 
-        // ============================================================
-        // 4. CREAR O UNIRSE A UNA SALA
-        // ============================================================
         async function createRoom() {
-            if (!currentUser) return showToast("Espera a que termine de conectar", "⏳");
-            const nameInput = document.getElementById('player-name').value.trim();
-            if (!nameInput) {
-                showToast("Por favor escribe tu nombre", "📝");
-                document.getElementById('player-name').focus();
-                return;
-            }
-            localPlayerName = nameInput;
+            const nameInput = document.getElementById('player-name');
+            const name = (nameInput.value || '').trim();
+            if (!name) return showToast("Escribe tu nombre primero", "✍️");
+            if (!currentUser) return showToast("Conectando al servidor, intenta en un segundo...", "⏳");
 
+            localPlayerName = name;
             const code = generateRoomCode();
-            const roomRef = getRoomDocRef(code);
+            const customPrompts = loadCustomPromptsLocal();
 
             const roomData = {
                 code,
                 hostId: currentUser.uid,
-                status: 'lobby', // 'lobby' | 'playing'
+                status: 'lobby',
                 categories: ['divertido', 'picante', 'parejas'],
-                customPrompts: loadSavedCustomPrompts(),
-                chat: [],
-                players: [
-                    { id: currentUser.uid, name: localPlayerName, avatar: selectedAvatar, score: 0, joinedAt: Date.now() }
-                ],
+                players: [{ id: currentUser.uid, name, avatar: selectedAvatar, score: 0 }],
                 turnIndex: 0,
                 currentCard: null,
                 history: [],
-                lastReaction: null,
+                chat: [],
+                customPrompts,
+                createdAt: Date.now(),
                 updatedAt: Date.now()
             };
 
             try {
-                await setDoc(roomRef, roomData);
+                await setDoc(getRoomDocRef(code), roomData);
                 subscribeToRoom(code);
                 showToast(`Sala ${code} creada`, "🎉");
             } catch (err) {
-                console.error("Error al crear la sala:", err);
-                if (err.code === 'permission-denied') {
-                    showToast("Permisos denegados en Firestore. Revisa tus Reglas en Firebase.", "🔒");
-                } else {
-                    showToast("No se pudo crear la sala", "⚠️");
-                }
+                console.error("Error creando sala:", err);
+                showToast("Error de permisos o conexión con Firebase", "⚠️");
             }
         }
 
         async function joinRoom() {
-            if (!currentUser) return showToast("Espera a que termine de conectar", "⏳");
-            const nameInput = document.getElementById('player-name').value.trim();
-            const codeInput = document.getElementById('room-code-input').value.trim().toUpperCase();
+            const nameInput = document.getElementById('player-name');
+            const codeInput = document.getElementById('room-code-input');
+            const name = (nameInput.value || '').trim();
+            const code = (codeInput.value || '').trim().toUpperCase();
 
-            if (!nameInput) {
-                showToast("Por favor escribe tu nombre", "📝");
-                document.getElementById('player-name').focus();
-                return;
-            }
-            if (!codeInput || codeInput.length < 4) {
-                showToast("Ingresa un código de sala válido", "🔑");
-                document.getElementById('room-code-input').focus();
-                return;
-            }
-            localPlayerName = nameInput;
+            if (!name) return showToast("Escribe tu nombre primero", "✍️");
+            if (!code) return showToast("Ingresa el código de la sala", "🔑");
+            if (!currentUser) return showToast("Conectando al servidor, intenta en un segundo...", "⏳");
 
+            localPlayerName = name;
             try {
-                const roomRef = getRoomDocRef(codeInput);
-                const snap = await getDoc(roomRef);
-
+                const docRef = getRoomDocRef(code);
+                const snap = await getDoc(docRef);
                 if (!snap.exists()) {
-                    showToast(`No existe la sala ${codeInput}`, "❌");
-                    return;
+                    return showToast("No se encontró ninguna sala con ese código", "❌");
                 }
-
                 const data = snap.data();
                 const players = Array.isArray(data.players) ? [...data.players] : [];
-                const existingIndex = players.findIndex(p => p.id === currentUser.uid);
-
-                if (existingIndex === -1) {
-                    players.push({
-                        id: currentUser.uid,
-                        name: localPlayerName,
-                        avatar: selectedAvatar,
-                        score: 0,
-                        joinedAt: Date.now()
-                    });
-                } else {
-                    players[existingIndex].name = localPlayerName;
-                    players[existingIndex].avatar = selectedAvatar;
+                if (!players.some(p => p.id === currentUser.uid)) {
+                    players.push({ id: currentUser.uid, name, avatar: selectedAvatar, score: 0 });
+                    await updateDoc(docRef, { players, updatedAt: Date.now() });
                 }
-
-                await updateDoc(roomRef, { players, updatedAt: Date.now() });
-                subscribeToRoom(codeInput);
-                showToast(`Te uniste a la sala ${codeInput}`, "✨");
+                subscribeToRoom(code);
+                showToast(`Te uniste a la sala ${code}`, "🎉");
             } catch (err) {
-                console.error("Error al unirse:", err);
-                if (err.code === 'permission-denied') {
-                    showToast("Permisos denegados en Firestore. Revisa tus Reglas en Firebase.", "🔒");
-                } else {
-                    showToast("No se pudo unir a la sala", "⚠️");
-                }
+                console.error("Error uniéndose a sala:", err);
+                showToast("Error de permisos o conexión con Firebase", "⚠️");
             }
         }
 
-        // ============================================================
-        // 5. SUSCRIPCIÓN EN TIEMPO REAL Y RENDERIZADO
-        // ============================================================
-        let currentRoomData = null;
-
         function subscribeToRoom(code) {
-            if (!currentUser) return;
-            if (roomUnsubscribe) {
-                roomUnsubscribe();
-                roomUnsubscribe = null;
-            }
-
-            currentRoomCode = code.toUpperCase();
-            const roomRef = getRoomDocRef(currentRoomCode);
-
-            roomUnsubscribe = onSnapshot(roomRef, (docSnap) => {
-                if (!docSnap.exists()) {
-                    showToast("La sala fue cerrada", "🚪");
+            if (roomUnsubscribe) roomUnsubscribe();
+            currentRoomCode = code;
+            roomUnsubscribe = onSnapshot(getRoomDocRef(code), (snap) => {
+                if (!snap.exists()) {
                     leaveRoomLocal();
+                    showToast("La sala ya no existe", "⚠️");
                     return;
                 }
-                const data = docSnap.data();
+                const data = snap.data();
                 currentRoomData = data;
-                renderRoomState(data);
-            }, (err) => {
-                console.error("Error en snapshot:", err);
-                if (err.code === 'permission-denied') {
-                    showToast("Permisos denegados en Firestore. Revisa tus Reglas.", "🔒");
-                } else {
-                    showToast("Se perdió la conexión con la sala", "⚠️");
+
+                const players = data.players || [];
+                if (currentUser && !players.some(p => p.id === currentUser.uid)) {
+                    leaveRoomLocal();
+                    showToast("Has sido expulsado de la sala", "🚪");
+                    return;
                 }
+
+                // Actualizar Lobby UI
+                document.getElementById('lobby-room-code').textContent = data.code || code;
+                document.getElementById('game-room-code').textContent = data.code || code;
+                document.getElementById('lobby-player-count').textContent = players.length;
+                document.getElementById('game-player-count').textContent = `${players.length} jugadores`;
+                document.getElementById('custom-count').textContent = (data.customPrompts || []).length;
+
+                const list = document.getElementById('lobby-players-list');
+                const isHost = currentUser && data.hostId === currentUser.uid;
+                list.innerHTML = '';
+                players.forEach(p => {
+                    const row = document.createElement('div');
+                    row.className = "flex items-center justify-between p-2.5 rounded-2xl bg-black/30 border border-white/10";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl">${p.avatar || '😎'}</span>
+                            <div>
+                                <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                                    ${escapeHtml(p.name)}
+                                    ${p.id === data.hostId ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">HOST</span>' : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-400">${p.score || 0} pts</div>
+                            </div>
+                        </div>
+                    `;
+                    if (isHost && p.id !== currentUser.uid) {
+                        const kickBtn = document.createElement('button');
+                        kickBtn.type = 'button';
+                        kickBtn.className = "px-2.5 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold transition";
+                        kickBtn.textContent = "Sacar";
+                        kickBtn.addEventListener('click', () => kickPlayer(p.id, p.name));
+                        row.appendChild(kickBtn);
+                    }
+                    list.appendChild(row);
+                });
+
+                // Sincronizar checkboxes de categorías
+                const activeCats = data.categories || ['divertido'];
+                document.querySelectorAll('.category-toggle').forEach(cb => {
+                    cb.checked = activeCats.includes(cb.value);
+                });
+                if (activeCats.includes('secreta')) {
+                    secretUnlocked = true;
+                    updateSecretCategoryUI();
+                }
+
+                // Actualizar banner de turno
+                const turnPlayer = players[(data.turnIndex || 0) % Math.max(1, players.length)] || { name: 'Jugador', avatar: '😎', id: '' };
+                document.getElementById('turn-avatar').textContent = turnPlayer.avatar || '😎';
+                document.getElementById('turn-name').textContent = turnPlayer.name;
+                const youBadge = document.getElementById('turn-you-badge');
+                if (currentUser && turnPlayer.id === currentUser.uid) {
+                    youBadge.classList.remove('hidden');
+                } else {
+                    youBadge.classList.add('hidden');
+                }
+
+                if (data.status === 'playing') {
+                    showScreen('screen-game');
+                } else {
+                    showScreen('screen-lobby');
+                }
+
+                renderRoomState(data);
             });
         }
 
@@ -1374,117 +1449,39 @@
                 roomUnsubscribe();
                 roomUnsubscribe = null;
             }
+            stopCardTimer();
             currentRoomCode = null;
             currentRoomData = null;
-            showScreen('home');
+            showScreen('screen-home');
         }
 
         function renderRoomState(data) {
+            if (!data) return;
+            const stageMyTurn = document.getElementById('stage-my-turn');
+            const stageWaiting = document.getElementById('stage-waiting');
+            const stageCard = document.getElementById('stage-card');
             const players = data.players || [];
+            const turnPlayer = players[(data.turnIndex || 0) % Math.max(1, players.length)] || { name: 'Jugador', avatar: '😎', id: '' };
+            const isMyTurn = currentUser && turnPlayer.id === currentUser.uid;
+            const card = data.currentCard;
 
-            // Verificar si este usuario fue expulsado por el anfitrión
-            if (currentUser && currentRoomCode && players.length > 0 && !players.some(p => p.id === currentUser.uid)) {
-                showToast("Has sido expulsado de la sala", "🚪");
-                leaveRoomLocal();
-                return;
-            }
-
-            // Mostrar reacciones flotantes si hay una nueva
-            if (data.lastReaction && data.lastReaction.id !== lastReactionId) {
-                if (lastReactionId !== null) {
-                    spawnFloatingEmoji(data.lastReaction.emoji, data.lastReaction.sender);
-                }
-                lastReactionId = data.lastReaction.id;
-            }
-
-            if (data.status === 'lobby') {
-                showScreen('lobby');
-                document.getElementById('lobby-room-code').textContent = data.code;
-                document.getElementById('lobby-player-count').textContent = players.length;
-
-                const isHost = currentUser && data.hostId === currentUser.uid;
-                const list = document.getElementById('lobby-players-list');
-                list.innerHTML = "";
-                players.forEach((p, idx) => {
-                    const isMe = currentUser && p.id === currentUser.uid;
-                    const item = document.createElement('div');
-                    item.className = "flex items-center justify-between p-3 rounded-2xl bg-black/30 border border-white/10";
-                    item.innerHTML = `
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">${p.avatar || "😎"}</span>
-                            <div>
-                                <div class="font-bold text-sm text-white flex items-center gap-1.5">
-                                    ${escapeHtml(p.name)}
-                                    ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Tú</span>' : ''}
-                                </div>
-                                <div class="text-[11px] text-slate-400">${p.id === data.hostId ? 'Anfitrión' : 'Jugador'}</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            ${(isHost && !isMe) ? `<button data-kick-id="${p.id}" data-kick-name="${escapeHtml(p.name)}" class="btn-kick px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 text-rose-300 text-[11px] font-bold transition">Sacar</button>` : ''}
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                        </div>
-                    `;
-                    list.appendChild(item);
-                });
-
-                if (isHost) {
-                    list.querySelectorAll('.btn-kick').forEach(btn => {
-                        btn.addEventListener('click', () => kickPlayer(btn.dataset.kickId, btn.dataset.kickName));
-                    });
-                }
-
-                // Sincronizar checkboxes de categorías
-                const activeCats = data.categories || ['divertido', 'picante', 'parejas'];
-                if (activeCats.includes('secreta')) {
-                    secretUnlocked = true;
-                }
-                updateSecretCategoryUI();
-                document.querySelectorAll('.category-toggle').forEach(cb => {
-                    cb.checked = activeCats.includes(cb.value);
-                });
-
-                // Contador de cartas personalizadas
-                const customList = data.customPrompts || [];
-                const customCountEl = document.getElementById('custom-count');
-                if (customCountEl) customCountEl.textContent = customList.length;
-            } else {
-                showScreen('game');
-                document.getElementById('game-room-code').textContent = data.code;
-                document.getElementById('game-player-count').textContent = `${players.length} ${players.length === 1 ? 'jugador' : 'jugadores'}`;
-
-                if (players.length === 0) return;
-
-                const turnIdx = (data.turnIndex || 0) % players.length;
-                const turnPlayer = players[turnIdx];
-                const isMyTurn = currentUser && turnPlayer.id === currentUser.uid;
-
-                document.getElementById('turn-avatar').textContent = turnPlayer.avatar || "😎";
-                document.getElementById('turn-name').textContent = turnPlayer.name;
-                document.getElementById('turn-you-badge').classList.toggle('hidden', !isMyTurn);
-
-                const stageMyTurn = document.getElementById('stage-my-turn');
-                const stageWaiting = document.getElementById('stage-waiting');
-                const stageCard = document.getElementById('stage-card');
-
+            if (stageMyTurn && stageWaiting && stageCard) {
                 stageMyTurn.classList.add('hidden');
                 stageWaiting.classList.add('hidden');
                 stageCard.classList.add('hidden');
-                stageMyTurn.classList.remove('flex');
-                stageWaiting.classList.remove('flex');
-                stageCard.classList.remove('flex');
 
-                if (data.currentCard) {
-                    // Mostrar carta revelada para TODOS
+                if (card) {
                     stageCard.classList.remove('hidden');
                     stageCard.classList.add('flex');
-
-                    const card = data.currentCard;
                     const cardBox = document.getElementById('active-card-box');
                     const typeBadge = document.getElementById('card-type-badge');
                     const catBadge = document.getElementById('card-cat-badge');
 
-                    if (card.type === 'verdad') {
+                    if (card.isPenalty) {
+                        cardBox.className = "rounded-3xl p-6 text-center bg-gradient-to-br from-red-900/60 via-rose-900/50 to-amber-900/40 border-2 border-red-500/80 shadow-[0_0_40px_rgba(239,68,68,0.45)] relative overflow-hidden animate-pulse";
+                        typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-red-600 text-white shadow";
+                        typeBadge.textContent = "🚨 PENALIZACIÓN";
+                    } else if (card.type === 'verdad') {
                         cardBox.className = "rounded-3xl p-6 text-center glass-card-truth relative overflow-hidden";
                         typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-cyan-500 text-white shadow";
                         typeBadge.textContent = "VERDAD";
@@ -1499,7 +1496,13 @@
                     document.getElementById('card-player-name').textContent = card.playerName;
 
                     // Iniciar o sincronizar temporizador de 60s
-                    if (activeCardTimestamp !== card.createdAt) {
+                    if (card.isPenalty) {
+                        stopCardTimer();
+                        const timerBadge = document.getElementById('card-timer-badge');
+                        const timerBar = document.getElementById('card-timer-bar');
+                        if (timerBadge) timerBadge.textContent = "🚨 ¡Castigo!";
+                        if (timerBar) timerBar.style.width = "0%";
+                    } else if (activeCardTimestamp !== card.createdAt) {
                         activeCardTimestamp = card.createdAt;
                         startCardTimer(card.createdAt);
                     }
@@ -1552,11 +1555,8 @@
                             const imgHtml = m.image
                                 ? `<img src="${m.image}" alt="Foto enviada" class="mt-1.5 max-h-40 rounded-lg border border-white/10 cursor-pointer object-cover" onclick="document.getElementById('lightbox-img').src=this.src; document.getElementById('image-lightbox').classList.remove('hidden');">`
                                 : '';
-                            const audioHtml = m.audio
-                                ? `<audio controls src="${m.audio}" class="mt-1.5 w-full h-8 rounded-lg"></audio>`
-                                : '';
                             const textHtml = m.text ? `<span class="text-slate-200">${escapeHtml(m.text)}</span>` : '';
-                            row.innerHTML = `<strong class="text-cyan-300">${escapeHtml(m.sender)}:</strong> ${textHtml}${imgHtml}${audioHtml}`;
+                            row.innerHTML = `<strong class="text-cyan-300">${escapeHtml(m.sender)}:</strong> ${textHtml}${imgHtml}`;
                             chatList.appendChild(row);
                         });
                         chatList.scrollTop = chatList.scrollHeight;
@@ -1575,12 +1575,46 @@
             const tick = () => {
                 const elapsed = Math.floor((Date.now() - createdAt) / 1000);
                 const left = Math.max(0, total - elapsed);
-                if (badge) badge.textContent = left > 0 ? `⏱️ ${left}s` : `⏰ ¡Tiempo!`;
+                if (badge) badge.textContent = left > 0 ? `⏱️ ${left}s` : `🚨 ¡Penalización!`;
                 if (bar) bar.style.width = `${(left / total) * 100}%`;
-                if (left <= 0) clearInterval(timerInterval);
+                if (left <= 0) {
+                    clearInterval(timerInterval);
+                    triggerTimePenalty();
+                }
             };
             tick();
             timerInterval = setInterval(tick, 1000);
+        }
+
+        async function triggerTimePenalty() {
+            if (!currentRoomData || !currentRoomCode || !currentUser) return;
+            const card = currentRoomData.currentCard;
+            if (!card || card.isPenalty) return;
+
+            // Solo el jugador del turno o el anfitrión dispara el cambio en Firestore para evitar duplicados
+            const isOwnerOrHost = (currentUser.uid === card.playerId) || (currentUser.uid === currentRoomData.hostId);
+            if (!isOwnerOrHost) return;
+
+            const isSecretRoom = (currentRoomData.categories || []).includes('secreta') && card.categoryKey === 'secreta';
+            const pool = isSecretRoom ? PENALTIES_DB.secreta : PENALTIES_DB.general;
+            const penaltyText = pool[Math.floor(Math.random() * pool.length)];
+
+            const updatedCard = {
+                ...card,
+                isPenalty: true,
+                type: 'penalizacion',
+                categoryLabel: isSecretRoom ? 'Castigo +18' : 'Tiempo Agotado',
+                categoryEmoji: '🚨',
+                text: penaltyText,
+                originalText: card.text,
+                penalizedAt: Date.now()
+            };
+
+            showToast("¡Se acabó el tiempo! Penalización activada", "🚨");
+            await updateDoc(getRoomDocRef(currentRoomCode), {
+                currentCard: updatedCard,
+                updatedAt: Date.now()
+            });
         }
 
         function stopCardTimer() {
@@ -1823,86 +1857,6 @@
             }
         }
 
-        function stopAudioRecording() {
-            clearInterval(audioRecTimer);
-            const recBar = document.getElementById('audio-recording-bar');
-            const micBtn = document.getElementById('btn-chat-audio');
-            if (recBar) recBar.classList.add('hidden');
-            if (micBtn) micBtn.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-500/30');
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                mediaRecorder.stop();
-            }
-        }
-
-        async function toggleAudioRecording() {
-            if (!currentRoomCode || !currentRoomData || !currentUser) return;
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                stopAudioRecording();
-                return;
-            }
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                return showToast("Tu navegador no soporta grabación de audio", "⚠️");
-            }
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
-                const mimeType = preferredTypes.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
-                const options = mimeType ? { mimeType, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 };
-
-                mediaRecorder = new MediaRecorder(stream, options);
-                audioChunks = [];
-                audioRecSeconds = 0;
-
-                const recBar = document.getElementById('audio-recording-bar');
-                const recTime = document.getElementById('audio-rec-time');
-                const micBtn = document.getElementById('btn-chat-audio');
-                if (recBar) recBar.classList.remove('hidden');
-                if (recTime) recTime.textContent = '0s';
-                if (micBtn) micBtn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-500/30');
-
-                mediaRecorder.ondataavailable = (ev) => {
-                    if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
-                };
-
-                mediaRecorder.onstop = async () => {
-                    stream.getTracks().forEach(t => t.stop());
-                    const blob = new Blob(audioChunks, { type: mimeType || 'audio/webm' });
-                    if (blob.size === 0) return;
-                    if (blob.size > 600 * 1024) {
-                        return showToast("El audio es muy pesado, intenta uno más corto", "⚠️");
-                    }
-                    const reader = new FileReader();
-                    reader.onloadend = async () => {
-                        try {
-                            showToast("Enviando audio...", "🎤");
-                            const chat = Array.isArray(currentRoomData.chat) ? [...currentRoomData.chat] : [];
-                            chat.push({ sender: localPlayerName || "Alguien", text: "", audio: reader.result, at: Date.now() });
-                            await updateDoc(getRoomDocRef(currentRoomCode), { chat: chat.slice(-20) });
-                        } catch (err) {
-                            console.error("Error enviando audio:", err);
-                            showToast("No se pudo enviar el audio", "⚠️");
-                        }
-                    };
-                    reader.readAsDataURL(blob);
-                };
-
-                mediaRecorder.start();
-                audioRecTimer = setInterval(() => {
-                    audioRecSeconds++;
-                    if (recTime) recTime.textContent = `${audioRecSeconds}s`;
-                    if (audioRecSeconds >= 15) {
-                        stopAudioRecording();
-                    }
-                }, 1000);
-            } catch (err) {
-                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-                    showToast("Permiso de micrófono denegado. Actívalo en tu navegador o app.", "🎤");
-                } else {
-                    showToast("No se pudo acceder al micrófono.", "⚠️");
-                }
-            }
-        }
-
         async function sendReaction(emoji) {
             if (!currentRoomCode || !currentUser) return;
             const reactionObj = {
@@ -1985,8 +1939,6 @@
         document.getElementById('chat-form').addEventListener('submit', sendChatMessage);
         document.getElementById('chat-camera-input').addEventListener('change', sendChatImage);
         document.getElementById('chat-image-input').addEventListener('change', sendChatImage);
-        document.getElementById('btn-chat-audio').addEventListener('click', toggleAudioRecording);
-        document.getElementById('btn-stop-audio').addEventListener('click', stopAudioRecording);
 
         // Iniciar inmediatamente al cargar el módulo (no esperar a window.load)
         if (document.readyState === 'loading') {
