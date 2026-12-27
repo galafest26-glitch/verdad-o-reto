@@ -1,0 +1,10 @@
+Empaquetado Android para Control de Gastos y Metas (Bs. / USD)
+
+OPCION A - Instalacion rapida (PWA / TWA sin Android Studio):
+1. Sube el contenido de la carpeta "www" a un hosting HTTPS (por ejemplo GitHub Pages).
+2. Abre la URL en Chrome en Android y toca "Instalar aplicacion" o "Agregar a pantalla de inicio".
+
+OPCION B - Compilar APK / AAB nativo con Capacitor + Android Studio:
+1. Instala Node.js LTS y Android Studio (con Android SDK).
+2. Ejecuta preparar_android.bat (en Windows) o preparar_android.sh.
+3. Abre la carpeta "android" en Android Studio y usa Build -> Build Bundle(s) / APK(s) -> Build APK(s).
