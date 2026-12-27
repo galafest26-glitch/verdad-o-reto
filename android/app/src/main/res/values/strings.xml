@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">android_finanzas_pwa</string>
-    <string name="title_activity_main">android_finanzas_pwa</string>
-    <string name="package_name">com.finanzas.app</string>
-    <string name="custom_url_scheme">com.finanzas.app</string>
+    <string name="app_name">mi_Cafe</string>
+    <string name="title_activity_main">mi_Cafe</string>
+    <string name="package_name">com.mi.cafe.app</string>
+    <string name="custom_url_scheme">com.mi.cafe.app</string>
 </resources>
