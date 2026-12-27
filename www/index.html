@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verdad o Reto - Multijugador en Vivo</title>
+    <title>Verdad o Reto - Multijugador y Local</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fuente Inter -->
@@ -14,6 +14,8 @@
         body {
             font-family: 'Inter', sans-serif;
             background: radial-gradient(circle at top left, #2d1238, #14081f 50%, #090410 100%);
+            color: #ffffff;
+            overflow-x: hidden;
         }
 
         /* Efectos Glassmorphism */
@@ -25,27 +27,27 @@
         }
 
         .glass-card-truth {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.15));
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            box-shadow: 0 0 35px rgba(14, 165, 233, 0.2);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.16));
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 0 35px rgba(14, 165, 233, 0.22);
         }
 
         .glass-card-dare {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(249, 115, 22, 0.15));
-            border: 1px solid rgba(251, 113, 133, 0.4);
-            box-shadow: 0 0 35px rgba(244, 63, 94, 0.25);
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(249, 115, 22, 0.16));
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            box-shadow: 0 0 35px rgba(244, 63, 94, 0.26);
         }
 
         /* Animación de entrada de cartas */
         @keyframes cardReveal {
-            0% { transform: scale(0.85) translateY(20px); opacity: 0; }
+            0% { transform: scale(0.88) translateY(18px); opacity: 0; }
             100% { transform: scale(1) translateY(0); opacity: 1; }
         }
         .animate-card {
-            animation: cardReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Animación de emojis flotantes (reacciones en vivo) */
+        /* Animación de emojis flotantes */
         @keyframes floatUp {
             0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
             15% { opacity: 1; transform: translateY(-20px) scale(1.2) rotate(-10deg); }
@@ -79,7 +81,13 @@
         .avatar-selected {
             border-color: #f43f5e !important;
             background: rgba(244, 63, 94, 0.25) !important;
-            transform: scale(1.1);
+            transform: scale(1.08);
+        }
+
+        .mode-active {
+            border-color: rgba(244, 63, 94, 0.85) !important;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(6, 182, 212, 0.14)) !important;
+            box-shadow: 0 0 24px rgba(244, 63, 94, 0.22);
         }
     </style>
 </head>
@@ -102,9 +110,11 @@
         <!-- Cabecera / Logo -->
         <header class="text-center mb-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-semibold text-pink-300 mb-3">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                MULTIJUGADOR EN VIVO
+                <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="header-mode-label">MODO INTERACTIVO</span>
+                <span id="demo-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[10px] uppercase">Demo</span>
             </div>
+
             <!-- Logo SVG Verdad o Reto -->
             <div class="flex justify-center mb-2">
                 <div class="relative flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500/20 via-purple-500/20 to-rose-500/20 border border-white/15 shadow-2xl shadow-pink-500/20">
@@ -119,10 +129,8 @@
                                 <stop offset="100%" stop-color="#f97316" />
                             </linearGradient>
                         </defs>
-                        <!-- Burbuja / Verdad (izquierda) -->
                         <path d="M12 24C12 16.268 18.268 10 26 10H38C45.732 10 52 16.268 52 24V34C52 41.732 45.732 48 38 48H28L16 56V46.3C13.5 43.3 12 39 12 34V24Z" fill="url(#gradTruth)" opacity="0.95"/>
                         <text x="32" y="37" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="24">?</text>
-                        <!-- Llama / Reto (derecha superpuesta) -->
                         <path d="M51 24C54 29 63 34.5 63 45.5C63 54.6 56.2 61 48 61C40.5 61 35 55.4 35 48.2C35 43.3 37.8 39.2 41 36.5C40.8 40 42.6 42.2 44.5 42.5C43.5 36 47 29.5 51 24Z" fill="url(#gradDare)" stroke="#14081f" stroke-width="2.5" stroke-linejoin="round"/>
                         <path d="M48 56C51.2 56 53.5 53.6 53.5 50.4C53.5 47.4 51.3 45.2 49.5 43.2C48.1 45.3 46.5 46.8 45.5 48.8C44.5 51.2 45.4 56 48 56Z" fill="#fde047"/>
                     </svg>
@@ -131,18 +139,68 @@
             <h1 class="text-4xl font-black tracking-tight bg-gradient-to-r from-cyan-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">
                 Verdad o Reto
             </h1>
-            <p class="text-slate-400 text-sm mt-1">Conecta con amigos o tu pareja desde cualquier lugar</p>
+            <p id="header-subtitle" class="text-slate-400 text-sm mt-1">Elige cómo quieres jugar hoy</p>
         </header>
 
         <!-- Pantalla de carga inicial -->
         <div id="screen-loading" class="flex-1 flex flex-col items-center justify-center py-20">
             <div class="w-12 h-12 border-4 border-pink-500/30 border-t-pink-500 rounded-full animate-spin mb-4"></div>
-            <p class="text-slate-300 font-medium animate-pulse">Conectando al servidor en tiempo real...</p>
+            <p class="text-slate-300 font-medium animate-pulse">Preparando modos de juego...</p>
         </div>
 
-        <!-- ==================== PANTALLA 1: INICIO ==================== -->
+        <!-- ==================== PANTALLA 0: MENÚ INTERACTIVO DE MODOS ==================== -->
+        <section id="screen-mode-menu" class="hidden flex-1 flex flex-col gap-4 animate-card">
+            <div class="glass-panel rounded-3xl p-5 shadow-2xl">
+                <p class="text-xs font-bold uppercase tracking-widest text-pink-300 mb-3">Selecciona un modo</p>
+                <div class="grid grid-cols-1 gap-3">
+                    <button type="button" id="mode-card-online" class="mode-option mode-active text-left p-4 rounded-2xl bg-black/35 border border-white/15 transition flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl shrink-0">
+                            🌐
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-base text-white">Multijugador en Línea</span>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">Salas</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Crea o únete con un código de sala, juega a distancia y usa el chat en vivo con fotos.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" id="mode-card-local" class="mode-option text-left p-4 rounded-2xl bg-black/35 border border-white/15 transition flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-2xl shrink-0">
+                            📱
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-base text-white">Modo Local (Mismo Dispositivo)</span>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">Presencial</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Agrega a todos tus amigos o pareja en este mismo dispositivo y pásense el turno sin internet.
+                            </p>
+                        </div>
+                    </button>
+                </div>
+
+                <button type="button" id="btn-continue-mode" class="mt-5 w-full py-4 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-orange-500 hover:from-pink-500 hover:to-orange-400 active:scale-[0.98] transition font-extrabold text-white shadow-lg shadow-rose-500/30 flex items-center justify-center gap-2 text-base pulse-glow">
+                    Continuar al Modo Elegido
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== PANTALLA 1: INICIO (ONLINE) ==================== -->
         <main id="screen-home" class="hidden flex-1 flex flex-col gap-5 animate-card">
             <div class="glass-panel rounded-3xl p-6 shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Modo En Línea</span>
+                    <button type="button" class="btn-back-to-menu text-xs text-slate-300 hover:text-white underline underline-offset-4">
+                        Cambiar modo
+                    </button>
+                </div>
+
                 <!-- Nombre del jugador -->
                 <div class="mb-5">
                     <label for="player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
@@ -157,9 +215,7 @@
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                         Elige tu Avatar
                     </label>
-                    <div id="avatar-grid" class="grid grid-cols-6 gap-2">
-                        <!-- Generado por JS -->
-                    </div>
+                    <div id="avatar-grid" class="grid grid-cols-6 gap-2"></div>
                 </div>
 
                 <!-- Botón Crear Sala -->
@@ -186,15 +242,131 @@
                 </div>
             </div>
 
-            <!-- Nota informativa -->
             <div class="text-center text-xs text-slate-500 px-4">
-                Comparte el código de sala con tus amigos o pareja. Todos verán las cartas, turnos y reacciones al instante.
+                Comparte el código de sala con tus amigos o pareja. En vista previa sin Firebase activo, las salas se sincronizan entre pestañas y en tu navegador.
             </div>
         </main>
 
-        <!-- ==================== PANTALLA 2: LOBBY / SALA DE ESPERA ==================== -->
+        <!-- ==================== PANTALLA 1B: CONFIGURACIÓN LOCAL ==================== -->
+        <section id="screen-local-setup" class="hidden flex-1 flex flex-col gap-5 animate-card">
+            <div class="glass-panel rounded-3xl p-6 shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Modo Local · Mismo Dispositivo</span>
+                    <button type="button" class="btn-back-to-menu text-xs text-slate-300 hover:text-white underline underline-offset-4">
+                        Cambiar modo
+                    </button>
+                </div>
+
+                <div class="mb-4">
+                    <label for="local-player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        Agregar Jugador
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="local-player-name" maxlength="16" placeholder="Nombre del jugador..."
+                            class="flex-1 px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 transition text-sm font-medium">
+                        <button type="button" id="btn-add-local-player" class="px-4 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 active:scale-95 transition font-bold text-sm text-white flex items-center gap-1.5">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                        Avatar para el nuevo jugador
+                    </label>
+                    <div id="local-avatar-grid" class="grid grid-cols-6 gap-2"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Jugadores en la ronda (<span id="local-player-count">0</span>)
+                        </span>
+                        <span class="text-[11px] text-slate-400">Mínimo 2 jugadores</span>
+                    </div>
+                    <div id="local-players-list" class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- Categorías locales -->
+            <div class="glass-panel rounded-3xl p-5">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
+                    <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+                    Categorías Activas
+                </h2>
+                <div class="grid grid-cols-1 gap-2.5">
+                    <label class="flex items-center justify-between p-3.5 rounded-2xl bg-black/30 border border-white/10 cursor-pointer hover:border-cyan-400/50 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">😂</span>
+                            <div>
+                                <div class="font-bold text-sm text-white">Divertido / Rompehielos</div>
+                                <div class="text-xs text-slate-400">Graciosas, anécdotas y retos casuales</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" value="divertido" class="local-category-toggle w-5 h-5 accent-cyan-400 rounded" checked>
+                    </label>
+
+                    <label class="flex items-center justify-between p-3.5 rounded-2xl bg-black/30 border border-white/10 cursor-pointer hover:border-orange-400/50 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🔥</span>
+                            <div>
+                                <div class="font-bold text-sm text-white">Picante / Confianza</div>
+                                <div class="text-xs text-slate-400">Secretos, confesiones y retos</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" value="picante" class="local-category-toggle w-5 h-5 accent-orange-500 rounded" checked>
+                    </label>
+
+                    <label class="flex items-center justify-between p-3.5 rounded-2xl bg-black/30 border border-white/10 cursor-pointer hover:border-pink-400/50 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">❤️</span>
+                            <div>
+                                <div class="font-bold text-sm text-white">Parejas / Romántico</div>
+                                <div class="text-xs text-slate-400">Ideal para jugar juntos en persona</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" value="parejas" class="local-category-toggle w-5 h-5 accent-pink-500 rounded" checked>
+                    </label>
+
+                    <label id="local-secret-cat-label" class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-purple-500/30 cursor-pointer hover:border-purple-400/60 transition">
+                        <div class="flex items-center gap-3">
+                            <span id="local-secret-cat-emoji" class="text-2xl">🔒</span>
+                            <div>
+                                <div class="font-bold text-sm text-purple-200 flex items-center gap-1.5">
+                                    Secreta / Exclusiva (+18)
+                                    <span id="local-secret-cat-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30 uppercase">Bloqueada</span>
+                                </div>
+                                <div id="local-secret-cat-desc" class="text-xs text-slate-400">Solo parejas +18 · Clave: pegasus</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" value="secreta" id="local-secret-cat-checkbox" class="local-category-toggle w-5 h-5 accent-purple-500 rounded">
+                    </label>
+                </div>
+
+                <div id="local-secret-unlock-box" class="hidden mt-3 p-3.5 rounded-2xl bg-purple-950/50 border border-purple-400/40 flex flex-col gap-2">
+                    <label for="local-secret-code-input" class="text-xs font-bold text-purple-200">Ingresa la clave secreta:</label>
+                    <div class="flex gap-2">
+                        <input type="password" id="local-secret-code-input" placeholder="•••••••" autocomplete="off"
+                            class="flex-1 px-3 py-2 rounded-xl bg-black/50 border border-purple-400/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+                        <button type="button" id="btn-local-unlock-secret" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+                            Desbloquear
+                        </button>
+                        <button type="button" id="btn-local-cancel-secret" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold transition">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-start-local-game" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] transition font-extrabold text-white text-lg shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                Comenzar Partida Local
+            </button>
+        </section>
+
+        <!-- ==================== PANTALLA 2: LOBBY / SALA DE ESPERA (ONLINE) ==================== -->
         <section id="screen-lobby" class="hidden flex-1 flex flex-col gap-5 animate-card">
-            <!-- Tarjeta del código de sala -->
             <div class="glass-panel rounded-3xl p-5 text-center border border-pink-500/30 shadow-xl">
                 <p class="text-xs font-bold uppercase tracking-widest text-pink-300 mb-1">Código de la Sala</p>
                 <div class="flex items-center justify-center gap-3 my-2">
@@ -207,7 +379,6 @@
                 <p class="text-xs text-slate-400">Envía este código a quienes quieran jugar contigo</p>
             </div>
 
-            <!-- Lista de jugadores conectados -->
             <div class="glass-panel rounded-3xl p-5">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
@@ -218,12 +389,9 @@
                         Salir
                     </button>
                 </div>
-                <div id="lobby-players-list" class="flex flex-col gap-2.5 max-h-48 overflow-y-auto pr-1">
-                    <!-- Lista dinámica -->
-                </div>
+                <div id="lobby-players-list" class="flex flex-col gap-2.5 max-h-48 overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Selector de categorías -->
             <div class="glass-panel rounded-3xl p-5">
                 <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
                     <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
@@ -271,14 +439,13 @@
                                     Secreta / Exclusiva (+18)
                                     <span id="secret-cat-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30 uppercase">Bloqueada</span>
                                 </div>
-                                <div id="secret-cat-desc" class="text-xs text-slate-400">Solo parejas +18 · Requiere código secreto</div>
+                                <div id="secret-cat-desc" class="text-xs text-slate-400">Solo parejas +18 · Clave: pegasus</div>
                             </div>
                         </div>
                         <input type="checkbox" value="secreta" id="secret-cat-checkbox" class="category-toggle w-5 h-5 accent-purple-500 rounded">
                     </label>
                 </div>
 
-                <!-- Mini modal inline para pedir el código secreto -->
                 <div id="secret-unlock-box" class="hidden mt-3 p-3.5 rounded-2xl bg-purple-950/50 border border-purple-400/40 flex flex-col gap-2">
                     <label for="secret-code-input" class="text-xs font-bold text-purple-200">Ingresa la clave secreta:</label>
                     <div class="flex gap-2">
@@ -294,7 +461,6 @@
                 </div>
             </div>
 
-            <!-- Agregar Pregunta o Reto Personalizado -->
             <div class="glass-panel rounded-3xl p-5">
                 <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
                     <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i>
@@ -315,20 +481,19 @@
                 </div>
             </div>
 
-            <!-- Botón Iniciar Juego -->
             <button id="btn-start-game" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] transition font-extrabold text-white text-lg shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
                 <i data-lucide="play" class="w-5 h-5 fill-current"></i>
                 Iniciar Juego
             </button>
         </section>
 
-        <!-- ==================== PANTALLA 3: JUEGO EN VIVO ==================== -->
+        <!-- ==================== PANTALLA 3: JUEGO (ONLINE Y LOCAL COMPARTIDA) ==================== -->
         <section id="screen-game" class="hidden flex-1 flex flex-col gap-4 animate-card pb-20">
 
             <!-- Barra superior del juego -->
             <div class="flex items-center justify-between glass-panel px-4 py-2.5 rounded-2xl text-xs font-semibold">
                 <div class="flex items-center gap-2">
-                    <span class="text-slate-400">Sala:</span>
+                    <span id="game-mode-tag" class="text-slate-400">Sala:</span>
                     <span id="game-room-code" class="font-mono font-bold text-pink-300 tracking-wider">-----</span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -351,10 +516,19 @@
                 </div>
             </div>
 
+            <!-- Barra rápida de reacciones flotantes -->
+            <div class="flex items-center justify-center gap-2">
+                <button type="button" class="reaction-btn px-3 py-1.5 rounded-full glass-panel hover:bg-white/15 active:scale-90 transition text-lg" data-emoji="🔥">🔥</button>
+                <button type="button" class="reaction-btn px-3 py-1.5 rounded-full glass-panel hover:bg-white/15 active:scale-90 transition text-lg" data-emoji="😂">😂</button>
+                <button type="button" class="reaction-btn px-3 py-1.5 rounded-full glass-panel hover:bg-white/15 active:scale-90 transition text-lg" data-emoji="❤️">❤️</button>
+                <button type="button" class="reaction-btn px-3 py-1.5 rounded-full glass-panel hover:bg-white/15 active:scale-90 transition text-lg" data-emoji="😱">😱</button>
+                <button type="button" class="reaction-btn px-3 py-1.5 rounded-full glass-panel hover:bg-white/15 active:scale-90 transition text-lg" data-emoji="👏">👏</button>
+            </div>
+
             <!-- Área Central de Acción / Carta -->
             <div id="game-stage" class="flex-1 flex flex-col justify-center min-h-[290px]">
 
-                <!-- Estado A: Es MI turno y aún no he elegido Verdad o Reto -->
+                <!-- Estado A: Es MI turno (o turno local) -->
                 <div id="stage-my-turn" class="hidden flex-col gap-3 animate-card">
                     <p class="text-center text-sm font-medium text-pink-200 mb-1">
                         ¡Te toca! Elige tu destino:
@@ -377,10 +551,8 @@
 
                 <!-- Estado B: Esperando a que OTRO jugador elija -->
                 <div id="stage-waiting" class="hidden glass-panel rounded-3xl p-8 text-center flex-col items-center justify-center gap-4">
-                    <div class="relative">
-                        <div class="w-16 h-16 rounded-full bg-pink-500/20 border-2 border-pink-400/40 flex items-center justify-center text-3xl animate-bounce">
-                            <span id="waiting-avatar">⏳</span>
-                        </div>
+                    <div class="w-16 h-16 rounded-full bg-pink-500/20 border-2 border-pink-400/40 flex items-center justify-center text-3xl animate-bounce">
+                        <span id="waiting-avatar">⏳</span>
                     </div>
                     <div>
                         <p class="text-lg font-bold text-white" id="waiting-text">Esperando a...</p>
@@ -388,11 +560,10 @@
                     </div>
                 </div>
 
-                <!-- Estado C: Carta Revelada (Visible para TODOS) -->
+                <!-- Estado C: Carta Revelada -->
                 <div id="stage-card" class="hidden flex-col gap-4 animate-card">
                     <div id="active-card-box" class="rounded-3xl p-6 text-center glass-card-truth relative overflow-hidden">
-                        <!-- Etiquetas superiores -->
-                        <div class="flex items-center justify-center gap-2 mb-4">
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
                             <span id="card-type-badge" class="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-cyan-500 text-white shadow">
                                 VERDAD
                             </span>
@@ -404,22 +575,17 @@
                             </span>
                         </div>
 
-                        <!-- Barra de progreso del temporizador -->
                         <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-3">
                             <div id="card-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-1000" style="width: 100%;"></div>
                         </div>
 
-                        <!-- Pregunta o Reto -->
-                        <p id="card-prompt" class="text-xl sm:text-2xl font-bold leading-snug text-white my-4">
-                            ...
-                        </p>
+                        <p id="card-prompt" class="text-xl sm:text-2xl font-bold leading-snug text-white my-4">...</p>
 
                         <p class="text-xs text-slate-300/80 mt-4">
                             Para: <strong id="card-player-name" class="text-white">Jugador</strong>
                         </p>
                     </div>
 
-                    <!-- Controles de turno (Siguiente / Paso) -->
                     <div class="grid grid-cols-3 gap-2.5">
                         <button id="btn-skip-turn" class="col-span-1 py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-sm active:scale-95 transition flex items-center justify-center gap-1.5">
                             <i data-lucide="skip-forward" class="w-4 h-4"></i>
@@ -445,8 +611,8 @@
                 </div>
             </div>
 
-            <!-- Chat Rápido en Vivo -->
-            <div class="glass-panel rounded-3xl p-4 mt-1">
+            <!-- Chat Rápido en Vivo (Online) -->
+            <div id="online-chat-panel" class="glass-panel rounded-3xl p-4 mt-1">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-2">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5 text-cyan-400"></i>
                     Chat en Vivo
@@ -478,11 +644,10 @@
     </div>
 
     <!-- Modal Lightbox para ver imágenes del chat en grande -->
-    <div id="image-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <div id="image-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[90vh] rounded-2xl border border-white/20 shadow-2xl object-contain">
     </div>
 
-    <!-- Script Principal con Firebase Firestore en Tiempo Real -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -491,7 +656,7 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ============================================================
-        // 1. BANCO DE PREGUNTAS Y RETOS (Adaptado para jugar a distancia)
+        // 1. BANCO DE PREGUNTAS, RETOS Y PENALIZACIONES
         // ============================================================
         const PROMPTS_DB = {
             divertido: {
@@ -500,151 +665,20 @@
                 verdad: [
                     "¿Cuál es la mentira más tonta que has dicho para no salir de casa o zafarte de un plan?",
                     "Si pudieras borrar un recuerdo vergonzoso de tu memoria, ¿cuál sería?",
-                    "¿Quién de los que está en esta sala sobreviviría menos en un apocalipsis zombie y por qué?",
+                    "¿Quién sobreviviría menos en un apocalipsis zombie y por qué?",
                     "¿Cuál es tu 'gusto culposo' en música o películas que casi nadie sabe?",
                     "¿Qué es lo más raro que has buscado en Google en los últimos días?",
                     "¿Alguna vez te reíste en un momento súper serio donde no debías?",
                     "¿Cuál es la compra más inútil que has hecho por impulso?",
-                    "¿Qué es lo primero que haces apenas te despiertas por la mañana?",
-                    "¿Cuál es el apodo más vergonzoso que te han puesto en tu vida?",
-                    "¿Alguna vez fingiste estar dormido/a para no hablar con alguien o evitar hacer algo?",
-                    "¿Qué cosa completamente infantil sigues haciendo en secreto?",
-                    "¿Cuál ha sido tu peor corte de pelo o cambio de look?",
-                    "¿Alguna vez saludaste con entusiasmo a alguien que no te estaba saludando a ti?",
-                    "¿Qué canción te sabes entera y cantarías a grito herido en un karaoke?",
-                    "¿Cuál es la excusa más creativa que has inventado para llegar tarde?",
-                    "Si tuvieras que comer una sola comida por el resto de tu vida, ¿cuál sería?",
-                    "¿Qué es lo más tonto que has hecho por no leer las instrucciones?",
-                    "¿Alguna vez has hablado solo/a en voz alta y alguien te descubrió?",
-                    "¿Cuál es tu talento más inútil pero del que te sientes orgulloso/a?",
-                    "¿Qué es lo más raro que tienes guardado en tu galería de fotos ahora mismo?",
-                    "¿Alguna vez te has quedado dormido/a en un lugar súper inapropiado?",
-                    "Si pudieras cambiar de vida con alguien de esta sala por un día, ¿con quién sería?",
-                    "¿Cuál es la película que todo el mundo ama pero a ti te parece aburridísima?",
-                    "¿Qué es algo que te da muchísimo miedo aunque sepas que es ridículo?",
-                    "¿Cuál es la historia más graciosa de cuando eras niño/a?",
-                    "¿Qué es lo más raro que has comido por curiosidad o por hambre?",
-                    "¿Alguna vez te has reído tan fuerte que te dio dolor de estómago o te salió algo por la nariz?",
-                    "¿Qué palabra siempre pronuncias mal o te cuesta escribir?",
-                    "¿Alguna vez entraste al baño equivocado por distracción?",
-                    "¿Cuál es el sueño más absurdo y sin sentido que recuerdas haber tenido?",
-                    "¿Qué cosa compraste por internet y te llegó completamente diferente a la foto?",
-                    "¿Alguna vez te tropezaste en público y fingiste que no pasó nada o te pusiste a trotar?",
-                    "¿Cuál es tu excusa favorita cuando no quieres contestar una llamada?",
-                    "¿Qué es lo más vergonzoso que has hecho frente a alguien que te caía bien?",
-                    "¿Alguna vez le pusiste nombre a un objeto inanimado (carro, planta, peluche)?",
-                    "¿Cuál es la serie que viste de maratón aunque te arrepentiste al final?",
-                    "¿Alguna vez te quedaste sin papel higiénico en un lugar ajeno? ¿Cómo lo resolviste?",
-                    "¿Qué es lo más raro que has hecho cuando estás completamente solo/a en casa?",
-                    "¿Cuál es tu teoría conspirativa favorita o la más graciosa que has oído?",
-                    "¿Alguna vez le enviaste un meme a la persona sobre la que trataba el meme?",
-                    "¿Qué sonido o ruido cotidiano te pone los pelos de punta?",
-                    "¿Cuál es la moda del pasado que usaste y ahora te da muchísima vergüenza ver en fotos?",
-                    "¿Alguna vez te dormiste con la boca abierta y babeaste en público (bus, clase, oficina)?",
-                    "¿Qué es lo más tonto por lo que has llorado?",
-                    "¿Si fueras un fantasma, a quién asustarías primero solo por diversión?",
-                    "¿Cuál es tu superhéroe favorito y qué poder completamente inútil pedirías?",
-                    "¿Alguna vez inventaste una historia para parecer más interesante?",
-                    "¿Qué es lo más largo que has durado sin bañarte en vacaciones o fines de semana?",
-                    "¿Alguna vez te reíste de un chiste que no entendiste solo para no quedar mal?",
-                    "¿Cuál es tu comida de madrugada favorita cuando nadie te ve?",
-                    "¿Qué es lo más extraño que has encontrado en el suelo o en tu bolsillo?",
-                    "¿Alguna vez te chocaste con una puerta de vidrio creyendo que estaba abierta?",
-                    "¿Cuál es el video de YouTube o TikTok más random que te hace reír siempre?",
-                    "¿Qué personaje de caricatura se parece más a tu personalidad?",
-                    "¿Alguna vez cantaste a todo pulmón con audífonos puestos sin darte cuenta de que alguien te oía?",
-                    "¿Cuál es tu mayor 'manía' de limpieza o de orden (o desorden)?",
-                    "¿Qué es lo más tonto que has roto en casa de otra persona?",
-                    "¿Alguna vez te olvidaste del nombre de alguien justo después de que se presentó?",
-                    "¿Cuál es el regalo más raro o feo que has recibido en tu vida?",
-                    "¿Si tu vida tuviera una canción de fondo cada vez que entras a un cuarto, cuál sería?",
-                    "¿Alguna vez te hiciste el/la enfermo/a para no ir a estudiar o trabajar?",
-                    "¿Qué es lo primero que harías si ganaras un millón de dólares hoy mismo?",
-                    "¿Cuál es la foto más vieja que tienes en tu teléfono?",
-                    "¿Alguna vez te peleaste con una máquina expendedora o un cajero automático?",
-                    "¿Qué cosa crees que haces súper bien pero tus amigos dicen que no?",
-                    "¿Cuál es tu récord de horas seguidas viendo una pantalla?",
-                    "¿Alguna vez se te cayó el celular en la cara estando acostado/a?",
-                    "¿Qué es lo más vergonzoso que aparece en tu autocompletar del navegador?",
-                    "¿Si pudieras hablar con un animal por 5 minutos, qué le preguntarías?",
-                    "¿Cuál es la peor comida que has intentado cocinar?",
-                    "¿Alguna vez saludaste a un espejo o a tu propio reflejo?",
-                    "¿Qué es lo más extraño que coleccionaste de niño/a?",
-                    "¿Cuál es el chiste más malo que igual siempre te hace reír?",
-                    "¿Alguna vez te subiste al transporte equivocado y terminaste lejísimos?",
-                    "¿Cuál es tu emoji más usado recientemente?"
+                    "¿Qué es lo primero que haces apenas te despiertas por la mañana?"
                 ],
                 reto: [
-                    "Manda un audio al grupo (o a tu pareja) hablando con acento argentino, español o mexicano durante 10 segundos.",
-                    "Manda una foto de cómo estás vestido/a ahora mismo o de lo que tienes enfrente sin hacer trampa.",
-                    "Haz tu mejor imitación de un famoso o de alguien de la sala en un audio de 10 segundos.",
-                    "Escribe con el codo un mensaje corto en el chat del grupo y mándalo tal como salga.",
-                    "Toma un vaso de agua sin usar las manos (manda prueba en foto o video rápido).",
-                    "Cambia tu estado de WhatsApp por una frase graciosa que el grupo elija durante 30 minutos.",
-                    "Manda un audio cantando el coro de una canción infantil con voz dramática de ópera.",
-                    "Envía una foto de tu cara más fea o graciosa (sin filtros).",
-                    "Manda un audio diciendo un trabalenguas rápido sin equivocarte; si fallas, inténtalo de nuevo.",
-                    "Escribe una frase en el chat usando solo emojis y deja que los demás adivinen qué significa.",
-                    "Manda una foto de lo primero que haya a tu izquierda ahora mismo.",
-                    "Habla como robot en un audio de 10 segundos contando qué hiciste hoy.",
-                    "Envía una captura de tu pantalla de inicio del teléfono tal cual está.",
-                    "Manda un audio imitando el sonido de 3 animales diferentes seguidos.",
-                    "Escribe tu nombre completo en el chat con la nariz y envíalo.",
-                    "Toma una foto artística de tus zapatos o pies y mándala al chat.",
-                    "Manda un audio riéndote como villano de película durante 8 segundos.",
-                    "Envía una foto de lo que hay dentro de tu nevera en este momento.",
-                    "Manda un audio presentando el clima como si fueras reportero de noticias muy emocionado.",
-                    "Escribe un poema de 4 líneas sobre el último jugador que habló en el chat.",
-                    "Manda una selfie guiñando un ojo y sacando la lengua.",
-                    "Graba un audio de 10 segundos hablando en cámara lenta.",
-                    "Envía una foto del objeto más raro que tengas en tu habitación.",
-                    "Manda un audio narrando en modo partido de fútbol lo que estás haciendo ahora mismo.",
-                    "Escribe en el chat una palabra al revés y haz que todos la adivinen.",
-                    "Manda una foto de tu mano haciendo la pose más dramática posible.",
-                    "Envía un audio diciendo 'hola, soy un pato muy elegante' con voz súper seria.",
-                    "Manda una foto de tu techo o lámpara ahora mismo.",
-                    "Graba un audio susurrando como en un video ASMR qué cenaste o qué vas a cenar.",
-                    "Manda una selfie con una cuchara en la nariz (o sobre la cabeza).",
-                    "Envía una captura de los últimos 5 emojis que usaste.",
-                    "Manda un audio imitando a un comentarista de documentales de naturaleza.",
-                    "Escribe una frase en el chat sin usar la letra 'A'.",
-                    "Manda una foto de tu cama o sofá ahora mismo (sin ordenarlo antes).",
-                    "Envía un audio diciendo el abecedario de la A a la M lo más rápido posible.",
-                    "Manda una foto de tu bebida o botella de agua actual.",
-                    "Graba un audio haciendo un comercial de TV vendiendo una almohada.",
-                    "Envía una selfie intentando tocarte la nariz con la lengua.",
-                    "Manda un audio estornudando de mentira lo más exagerado posible.",
-                    "Escribe en el chat 3 cosas buenas del jugador que tiene el siguiente turno.",
-                    "Manda una foto de tus medias/calcetines actuales.",
-                    "Envía un audio imitando el tono de espera de una llamada telefónica.",
-                    "Manda una foto del último libro, cuaderno o objeto que tocaste.",
-                    "Graba un audio diciendo 'me gusta el pan con mantequilla' en 3 tonos emocionales distintos.",
-                    "Envía una selfie fingiendo que estás llorando por un drama de telenovela.",
-                    "Manda un audio imitando a un pirata pidiendo pizza.",
-                    "Escribe en el chat un dato curioso inventado pero que suene muy real.",
-                    "Manda una foto de tu vista desde la ventana en este momento.",
-                    "Graba un audio contando hasta 20 en dos respiraciones.",
-                    "Envía una selfie haciendo cara de sorpresa extrema.",
-                    "Manda un audio diciendo una frase motivacional súper exagerada.",
-                    "Escribe una receta absurda de cocina con 3 ingredientes aleatorios.",
-                    "Manda una foto de tu teclado o pantalla de PC/TV.",
-                    "Envía un audio tarareando una canción famosa para que el grupo la adivine.",
-                    "Manda una selfie con gafas de sol o cualquier cosa que sirva de sombrero.",
-                    "Graba un audio imitando a un GPS dando direcciones hacia la cocina.",
-                    "Escribe un mensaje en el chat solo con palabras que empiecen con la letra 'M'.",
-                    "Manda una foto de tu reloj o la hora en otro dispositivo.",
-                    "Envía un audio imitando el sonido de un carro encendiendo y acelerando.",
-                    "Manda una selfie sonriendo sin mostrar los dientes.",
-                    "Graba un audio hablando como si tuvieras la nariz tapada durante 10 segundos.",
-                    "Envía una captura de tu porcentaje de batería actual.",
-                    "Manda una foto de un objeto de color azul que esté cerca de ti.",
-                    "Graba un audio presentando a la siguiente persona del turno como si fuera una celebridad.",
-                    "Escribe un chiste corto en el chat; si nadie se ríe, manda otro.",
-                    "Manda una selfie haciendo 'pato' (trompita) muy exagerado.",
-                    "Envía un audio diciendo 'sí' de 5 formas distintas (dudoso, feliz, molesto, sorprendido, coqueto).",
-                    "Manda una foto de tu rincón favorito de tu casa.",
-                    "Graba un audio leyendo un mensaje anterior del chat con voz de misterio.",
-                    "Envía una selfie con un objeto cualquiera equilibrado en tu cabeza."
+                    "Habla con acento argentino, español o mexicano durante 10 segundos.",
+                    "Haz tu mejor imitación de un famoso o de alguien presente durante 10 segundos.",
+                    "Escribe con el codo una frase corta y muéstrala.",
+                    "Di un trabalenguas rápido sin equivocarte.",
+                    "Imita el sonido de 3 animales diferentes seguidos.",
+                    "Narra como comentarista deportivo lo que estás haciendo ahora."
                 ]
             },
             picante: {
@@ -655,143 +689,14 @@
                     "¿Qué es lo primero que te atrae físicamente de una persona?",
                     "¿Cuál ha sido la peor cita que has tenido en tu vida?",
                     "¿Alguna vez has revisado el teléfono de alguien a escondidas?",
-                    "¿Cuál es tu secreto mejor guardado que casi nadie de los presentes sabe?",
-                    "¿Alguna vez has enviado un mensaje comprometido a la persona equivocada?",
-                    "¿Has tenido algún sueño subido de tono con alguien que conoces?",
-                    "¿Cuál ha sido el lugar más arriesgado o raro donde te has besado con alguien?",
-                    "¿Alguna vez le has mentido a un/a ex sobre tus sentimientos para no herirlo/a?",
-                    "¿Quién de tus contactos es la persona más tóxica a la que igual le respondes?",
-                    "¿Alguna vez has stalkeado a alguien en redes y se te ha escapado un 'me gusta' viejo?",
-                    "¿Qué es lo más atrevido que has hecho estando un poco pasado/a de copas?",
-                    "¿Has vuelto a hablar con un/a ex a escondidas de tus amigos?",
-                    "¿Cuál es tu mayor red flag en una relación (y cuál es la tuya propia)?",
-                    "¿Alguna vez te has arrepentido de rechazar a alguien?",
-                    "¿Qué es lo más locamente espontáneo que has hecho por alguien que te gustaba?",
-                    "¿Alguna vez has besado a dos personas diferentes el mismo día?",
-                    "¿A quién de tu lista de 'mejores amigos' en Instagram ocultarías tus historias hoy?",
-                    "¿Cuál es la mentira más grande que has dicho en una cita para impresionar?",
-                    "¿Alguna vez te han atrapado haciendo algo que no debías?",
-                    "¿Qué es algo que te prende o te gusta muchísimo pero te da pena admitir?",
-                    "¿Has fingido que te gustaba un regalo o una comida para quedar bien?",
-                    "¿Cuál es el rumor más falso o loco que has escuchado sobre ti?",
-                    "¿De qué ex pareja te costó más trabajo olvidarte?",
-                    "¿Cuál ha sido tu momento más atrevido en una fiesta?",
-                    "¿Alguna vez te has sentido atraído/a por un profesor/a, jefe o colega?",
-                    "¿Qué es lo más rápido que te has enamorado o ilusionado de alguien?",
-                    "¿Alguna vez has ghosteado a alguien sin dar explicaciones? ¿Por qué?",
-                    "¿Cuál es el mensaje más picante o coqueto que has enviado en tu vida?",
-                    "¿Alguna vez has mentido sobre tu edad para caerle bien a alguien?",
-                    "¿Qué es algo que jamás perdonarías en una relación?",
-                    "¿Alguna vez te has quedado a dormir en casa de alguien que apenas conocías?",
-                    "¿Has tenido alguna relación o amorío secreto que nadie supo nunca?",
-                    "¿Qué es lo primero que miras en el perfil de alguien que te atrae?",
-                    "¿Alguna vez te han pillado mintiendo con las manos en la masa?",
-                    "¿Cuál es tu fantasía o cita más atrevida que aún no has cumplido?",
-                    "¿Alguna vez has sentido celos de un amigo/a por cómo le hablaba a tu crush?",
-                    "¿Has usado alguna app de citas? ¿Cuál fue tu experiencia más loca?",
-                    "¿Cuál es la parte del cuerpo que más te cuesta ignorar en alguien atractivo?",
-                    "¿Alguna vez te has arrepentido de enviar una foto o video apenas le diste enviar?",
-                    "¿Qué es lo más impulsivo que has hecho por celos?",
-                    "¿Alguna vez le has caído mal a los amigos o familia de tu pareja/crush?",
-                    "¿Cuál fue tu peor 'bateo' o rechazo amoroso?",
-                    "¿Alguna vez has besado a alguien por un reto o apuesta?",
-                    "¿Qué es lo más raro que alguien te ha pedido en una cita o relación?",
-                    "¿Alguna vez has fingido no ver a alguien en la calle para evitar saludar?",
-                    "¿Has mantenido contacto con alguien solo porque te gustaba la atención que te daba?",
-                    "¿Cuál es el secreto que le contarías a tu mejor amigo/a pero nunca a tus padres?",
-                    "¿Alguna vez te has enamorado de alguien que no era correspondido?",
-                    "¿Qué es lo más coqueto que te han dicho y que te dejó sin palabras?",
-                    "¿Alguna vez has revisado los chats archivados de alguien?",
-                    "¿Has tenido que borrar conversaciones por miedo a que alguien las viera?",
-                    "¿Cuál es tu tipo de beso favorito?",
-                    "¿Alguna vez te ha gustado una persona mucho mayor o mucho menor que tú?",
-                    "¿Qué es algo que te desenamora al instante en una primera cita?",
-                    "¿Alguna vez has llorado por alguien que ni siquiera era tu pareja oficial?",
-                    "¿Cuál ha sido la broma más pesada que te han hecho (o que hiciste)?",
-                    "¿Alguna vez te has quedado con ganas de besar a alguien y no te atreviste?",
-                    "¿Qué es lo más atrevido que tienes en tu lista de deseos?",
-                    "¿Alguna vez has coqueteado con alguien solo para conseguir algo gratis?",
-                    "¿Cuál es la historia más loca que tienes en una discoteca o bar?",
-                    "¿Alguna vez te han mandado un mensaje de texto a las 3 a.m. que cambió todo?",
-                    "¿Has tenido un crush con un personaje ficticio? ¿Quién?",
-                    "¿Cuál es el cumplido más picante que has recibido?",
-                    "¿Alguna vez has dicho 'te quiero' sin sentirlo de verdad?",
-                    "¿Qué es algo que te da mucha curiosidad probar pero aún no te animas?",
-                    "¿Alguna vez te has peleado con alguien por un malentendido amoroso?",
-                    "¿Cuál es tu peor hábito cuando estás empezando a salir con alguien?",
-                    "¿Alguna vez te has sentido observado/a mientras hacías algo indebido?",
-                    "¿Qué es lo más arriesgado que has hecho por ver a alguien que te gustaba?",
-                    "¿Alguna vez has bloqueado a alguien y luego lo desbloqueaste para ver su perfil?",
-                    "¿Cuál es tu 'playlist' o tipo de música ideal para un momento íntimo o romántico?",
-                    "¿Alguna vez te han descubierto hablando mal de alguien justo detrás de ti?",
-                    "¿Qué es lo que más te gusta que te susurren al oído?"
+                    "¿Has stalkeado a alguien en redes y se te ha escapado un 'me gusta' viejo?",
+                    "¿Cuál es tu mayor red flag en una relación?"
                 ],
                 reto: [
-                    "Toma una captura de pantalla de tus últimos 3 chats de WhatsApp (puedes tapar si hay datos sensibles) y mándala.",
-                    "Envía un emoji de fuego 🔥 a la tercera persona en tu lista de chats recientes (o explica por qué no te atreves).",
-                    "Lee en voz alta o manda captura de lo último que buscaste en YouTube o TikTok.",
-                    "Manda un audio susurrando un cumplido muy exagerado a la última persona que habló.",
-                    "Deja que el grupo elija una foto de tu galería para poner de foto de perfil por 15 minutos.",
-                    "Manda un audio diciendo con voz súper seductora cuál es tu comida favorita.",
-                    "Envía una foto de tus labios tirando un beso coqueto al chat.",
-                    "Manda una captura de tu historial de búsqueda reciente de Google (o explica qué fue lo último).",
-                    "Di en el chat la inicial de tu crush o ex más reciente.",
-                    "Manda un audio confesando algo un poquito vergonzoso que nunca le hayas dicho al grupo.",
-                    "Envía un mensaje de 'hola, ¿qué haces?' a alguien con quien no hablas hace meses (y muestra prueba si te atreves).",
-                    "Manda una selfie mostrando tu mejor mirada coqueta/seductora.",
-                    "Graba un audio de 8 segundos gimiendo dramáticamente de cansancio (pero exagerado).",
-                    "Envía una foto de la última prenda de ropa que te compraste o tu favorita.",
-                    "Manda un audio leyendo la última notificación que te llegó al teléfono.",
-                    "Escribe en el chat una 'confesión anónima' real sobre ti en tercera persona.",
-                    "Envía una selfie mordiéndote el labio de forma exagerada o graciosa.",
-                    "Manda un audio diciendo 'no puedo dejar de pensar en ti' con voz misteriosa.",
-                    "Envía una captura de las apps que más usaste hoy en tu teléfono.",
-                    "Manda un audio diciendo qué es lo primero que harías si estuvieras en la misma habitación que quien elijas del grupo.",
-                    "Escribe en el chat a quién de esta sala le darías un beso en la mejilla ahora mismo.",
-                    "Manda una foto de tu cuello o clavícula con pose de modelo.",
-                    "Graba un audio susurrando el nombre del último jugador que tuvo turno.",
-                    "Envía una captura de tu álbum de 'favoritas' (o describe las últimas 3 fotos).",
-                    "Manda un audio diciendo un piropo bien picante pero gracioso.",
-                    "Publica un punto '.' en tus estados de WhatsApp y no le respondas a nadie por 15 minutos.",
-                    "Manda una selfie guiñando un ojo con pose de conquista.",
-                    "Graba un audio confesando tu mayor red flag en menos de 10 segundos.",
-                    "Envía una foto de un tatuaje, lunar o marca especial que tengas (que se pueda mostrar).",
-                    "Manda un audio imitando el tono de voz cuando te pones celoso/a.",
-                    "Escribe en el chat el nombre de una canción que pondrías en una noche especial.",
-                    "Manda una foto de tu perfume o colonia favorita.",
-                    "Graba un audio leyendo un piropo súper cursi como si fuera muy serio.",
-                    "Envía una captura de tu lista de canciones más escuchadas recientemente.",
-                    "Manda un audio diciendo qué te gusta más de la personalidad de quien mandó el último mensaje.",
-                    "Escribe en el chat un secreto pequeño que no sea tan grave, pero que sorprenda.",
-                    "Manda una selfie recién despeinado/a o sacudiéndote el cabello.",
-                    "Graba un audio diciendo 'te extraño' con la voz más intensa que puedas.",
-                    "Envía una foto de tu mano sobre una superficie con pose estética.",
-                    "Manda un audio describiendo en 10 segundos cómo es tu beso ideal.",
-                    "Escribe en el chat una pregunta picante para el siguiente jugador.",
-                    "Manda una selfie sin filtros mirando fijamente a la cámara durante la toma.",
-                    "Graba un audio susurrando 3 palabras que describan tu humor de hoy.",
-                    "Envía una captura de los últimos 3 stickers que usaste en WhatsApp.",
-                    "Manda un audio fingiendo que le coqueteas a un mesero/a en un restaurante.",
-                    "Escribe en el chat si alguna vez perdonarías una infidelidad y por qué.",
-                    "Manda una foto de tu cama con pose dramática (o solo tu mano en la almohada).",
-                    "Graba un audio diciendo 'ven aquí' en 3 tonos diferentes.",
-                    "Envía un mensaje con un emoji de 👀 a un amigo cercano y cuenta qué te responde.",
-                    "Manda una selfie haciendo tu pose más segura y atractiva.",
-                    "Graba un audio diciendo el nombre de tu celebridad crush y qué le dirías.",
-                    "Escribe en el chat qué color de ropa interior o pijama usas ahora (o responde 'paso' y haz otro reto).",
-                    "Manda un audio susurrando un secreto inventado que suene muy real.",
-                    "Envía una foto de tus ojos bien de cerca.",
-                    "Manda un audio diciendo qué parte de tu cuerpo te gusta más.",
-                    "Escribe en el chat 3 cosas que te conquistan rápido de alguien.",
-                    "Graba un audio fingiendo un mensaje de buzón de voz muy coqueto.",
-                    "Envía una selfie levantando una ceja en plan 'interesante'.",
-                    "Manda un audio diciendo en voz baja qué te gustaría estar haciendo ahora.",
-                    "Escribe en el chat el apodo más atrevido que aceptarías que te pongan.",
-                    "Manda una foto de tu sombra o silueta en la pared.",
-                    "Graba un audio diciendo 'qué peligro' con voz dramática.",
-                    "Envía una captura de tu último me gusta en Instagram o TikTok (o descríbelo).",
-                    "Manda un audio confesando cuál fue la última vez que te sonrojaste.",
-                    "Escribe en el chat un reto picante pero divertido para que alguien lo cumpla después."
+                    "Susurra un cumplido muy exagerado a la persona a tu derecha.",
+                    "Muestra la última foto de tu galería que te dé permiso de enseñar.",
+                    "Di la inicial de tu crush o ex más reciente.",
+                    "Confiesa algo un poquito vergonzoso en menos de 10 segundos."
                 ]
             },
             parejas: {
@@ -802,147 +707,12 @@
                     "¿Qué es eso que tu pareja hace sin darse cuenta y te vuelve loco/a de amor?",
                     "¿Cuál es tu recuerdo favorito juntos hasta ahora?",
                     "Si pudieras planear nuestra cita perfecta mañana mismo, ¿qué haríamos?",
-                    "¿Qué es algo que siempre has querido que hagamos en pareja y aún no hemos hecho?",
-                    "¿Cuál fue tu primera impresión real la primera vez que nos vimos?",
-                    "¿Qué canción te recuerda inmediatamente a tu pareja?",
-                    "¿Qué es lo que más extrañas de tu pareja cuando están lejos?",
-                    "¿Cuál es la foto favorita que tienes de los dos juntos?",
-                    "¿Hay alguna pequeña manía de tu pareja que en secreto te dé ternura o risa?",
-                    "¿Qué es lo más romántico que tu pareja ha hecho por ti?",
-                    "¿En qué momento te sentiste más orgulloso/a de tu pareja?",
-                    "¿Qué viaje o lugar sueñas con visitar algún día con tu pareja?",
-                    "Si tuvieras que describir nuestra relación en tres palabras, ¿cuáles serían?",
-                    "¿Qué es algo que te daba miedo al principio de la relación y ahora te hace feliz?",
-                    "¿Cuál es el apodo cariñoso que más te gusta que te diga tu pareja?",
-                    "¿Qué comida o bebida te recuerda inmediatamente a una cita que tuvimos?",
-                    "¿Cuál es la parte del cuerpo de tu pareja que más te encanta?",
-                    "¿Recuerdas exactamente qué llevabas puesto el día que nos dimos nuestro primer beso?",
-                    "¿Qué es algo nuevo que aprendiste de ti gracias a estar con tu pareja?",
-                    "Si pudieras revivir un solo día que hayamos pasado juntos, ¿cuál elegirías?",
-                    "¿Qué detalle pequeño de tu pareja siempre te alegra un mal día?",
-                    "¿Qué meta o sueño personal te gustaría cumplir acompañado/a de tu pareja?",
-                    "¿Cuál es la prenda de ropa que mejor le queda a tu pareja?",
-                    "¿Qué es lo más gracioso que nos ha pasado estando juntos?",
-                    "¿Cuándo te sentiste más amado/a o cuidado/a por tu pareja?",
-                    "¿Qué aroma o perfume te recuerda inmediatamente a tu pareja?",
-                    "¿Si pudiéramos vivir en cualquier ciudad del mundo por un año juntos, cuál elegirías?",
-                    "¿Cuál es tu forma favorita de recibir cariño de tu pareja (abrazos, palabras, regalos, tiempo)?",
-                    "¿Qué es algo que tu pareja cocina o pide que te encanta compartir?",
-                    "¿Alguna vez te pusiste nervioso/a antes de decir algo importante a tu pareja?",
-                    "¿Qué película o serie te encanta ver abrazado/a con tu pareja?",
-                    "¿Cuál es el mensaje más lindo que tu pareja te ha escrito y aún recuerdas?",
-                    "¿Qué es lo primero que piensas cuando ves una llamada entrante de tu pareja?",
-                    "¿Qué actividad sencilla (como caminar o ir al mercado) disfrutas muchísimo si es con tu pareja?",
-                    "¿Cuál es el hábito que más te gustaría que construyamos juntos este año?",
-                    "¿Si tu pareja fuera un sabor de helado, cuál sería y por qué?",
-                    "¿Qué momento difícil superamos juntos y nos hizo más fuertes?",
-                    "¿Qué es lo que más te gusta de la risa o la voz de tu pareja?",
-                    "¿Cuál es la promesa más linda que nos hemos hecho?",
-                    "¿Si pudieras congelar un instante exacto junto a tu pareja, cuál sería?",
-                    "¿Qué es lo primero que quieres hacer la próxima vez que nos veamos en persona?",
-                    "¿Cuál es la mayor enseñanza que te ha dejado nuestra historia?",
-                    "¿Qué color te recuerda más a la energía de tu pareja?",
-                    "¿Alguna vez le has contado a tus amigos algo súper tierno que hizo tu pareja?",
-                    "¿Qué es lo que más admiras de la personalidad o forma de ser de tu pareja?",
-                    "¿Cuál es el plan casero perfecto que nunca falla para nosotros?",
-                    "¿Qué es algo que te gustaría preguntarme hoy con total sinceridad?",
-                    "¿En qué te pareces más a tu pareja ahora que antes de conocernos?",
-                    "¿Qué gesto tuyo crees que le encanta más a tu pareja?",
-                    "¿Cuál es tu abrazo favorito (por detrás, apretado, en el sofá, al despedirse)?",
-                    "¿Qué canción pondrías como la banda sonora de nuestra historia?",
-                    "¿Cuál es la sorpresa más bonita que te gustaría darle a tu pareja algún día?",
-                    "¿Qué momento del día es tu favorito para hablar conmigo?",
-                    "¿Cuál es el chiste interno nuestro que nadie más entiende?",
-                    "¿Qué cosa pequeña te hace pensar 'definitivamente elegí bien'?",
-                    "¿Cuál es el lugar donde más te gusta que te bese tu pareja?",
-                    "¿Qué te gustaría mejorar o cuidar aún más en nuestra relación?",
-                    "¿Si tuvieras que escribirme una nota en una servilleta ahora mismo, qué diría?",
-                    "¿Cuál es tu plan soñado para un aniversario juntos?",
-                    "¿Qué expresión o frase mía se te ha pegado sin querer?",
-                    "¿Cuál es el mejor consejo que te he dado hasta ahora?",
-                    "¿Qué es lo más tierno que he hecho por ti cuando estás triste o cansado/a?",
-                    "¿Si nos perdemos juntos en una isla desierta, qué sería lo primero que haríamos?",
-                    "¿Qué es lo que más te gusta cuando nos quedamos mirándonos a los ojos?",
-                    "¿Cuál es el futuro que imaginas cuando piensas en los dos juntos?",
-                    "¿Qué recuerdo nuestro te hace sonreír incluso en medio de una reunión seria?",
-                    "¿Cuál es el mejor cumplido que te ha hecho tu pareja?",
-                    "¿Qué es algo que te emociona muchísimo hacer conmigo pronto?",
-                    "¿Si pudieras darme un superpoder por un día, cuál me darías?",
-                    "¿Qué es lo que hace que nuestra relación sea única comparada con todo lo demás?",
-                    "¿Cuál es la palabra que mejor describe lo que sientes por tu pareja hoy?",
-                    "¿Qué canción te gustaría que bailáramos juntos algún día?"
+                    "¿Qué es lo más romántico que tu pareja ha hecho por ti?"
                 ],
                 reto: [
-                    "Mándale ahora mismo un audio diciéndole 3 cosas que te encantan de él/ella con voz romántica.",
-                    "Mándale una selfie haciéndole tu mejor cara de enamorado/a o tirándole un beso.",
-                    "Escríbele un mensaje largo y sincero sobre lo que más agradeces de tenerlo/a en tu vida.",
-                    "Propón ahora mismo el plan o la apuesta para la próxima vez que se vean en persona.",
-                    "Mándale un audio susurrándole al micrófono qué es lo que más extrañas hacer cuando están juntos.",
-                    "Mándale una foto haciendo un corazón con las manos.",
-                    "Graba un audio cantándole un pedacito de su canción romántica favorita.",
-                    "Escríbele en el chat 5 razones por las que te enamoras cada día más de él/ella.",
-                    "Mándale una selfie sonriendo mientras piensas en un recuerdo bonito de los dos.",
-                    "Graba un audio diciéndole 'te amo' o 'te quiero muchísimo' en 3 idiomas distintos.",
-                    "Envíale una foto de tu objeto favorito que él/ella te haya regalado (o uno que te lo recuerde).",
-                    "Escribe en el chat una 'carta de amor' de exactamente 10 palabras.",
-                    "Mándale un audio contándole cuál fue la primera cosa que pensaste hoy al despertar sobre él/ella.",
-                    "Envía una selfie abrazando una almohada como si fuera tu pareja.",
-                    "Propón 3 citas diferentes que te gustaría tener este mes y deja que él/ella elija una.",
-                    "Mándale un audio diciéndole qué es lo primero que vas a besarle cuando se vean.",
-                    "Escribe en el chat el título que le pondrías a una película sobre nuestra historia.",
-                    "Mándale una foto de tu mano como si estuvieras esperando agarrar la suya.",
-                    "Graba un audio con voz de locutor de radio dedicándole una canción especial.",
-                    "Envíale un mensaje con una promesa tierna que cumplirás la próxima vez que se vean.",
-                    "Mándale una selfie con tu mejor pose para su fondo de pantalla.",
-                    "Escribe en el chat 3 cosas que te encantan de su personalidad.",
-                    "Graba un audio susurrando qué te gusta más de sus abrazos.",
-                    "Envíale un emoji que resuma cuánto lo/a extrañas ahora mismo y explica por qué.",
-                    "Mándale una foto de algo lindo que veas hoy y dedícaselo.",
-                    "Graba un audio describiendo en 10 segundos tu plan perfecto de domingo en pareja.",
-                    "Escribe en el chat un apodo nuevo y súper tierno para usarlo hoy.",
-                    "Mándale una selfie haciéndole ojitos de 'dame un beso'.",
-                    "Graba un audio recordándole en voz baja un momento súper bonito que pasaron juntos.",
-                    "Envíale una lista de 3 comidas que quieres que comamos juntos pronto.",
-                    "Mándale una foto de tu cara cuando te llega un mensaje suyo.",
-                    "Graba un audio diciéndole por qué te sientes afortunado/a de tenerlo/a.",
-                    "Escribe en el chat un deseo que quieras que cumplamos juntos este año.",
-                    "Mándale una selfie con la mano en el corazón.",
-                    "Graba un audio mandándole 3 besos sonoros al micrófono.",
-                    "Envíale un poema corto (aunque sea gracioso o rimado simple) dedicado a él/ella.",
-                    "Mándale una foto de tu lugar de la cama o sofá donde lo/a imaginas a tu lado.",
-                    "Graba un audio diciendo con voz dulce qué es lo que más te gusta de su voz.",
-                    "Escribe en el chat el recuerdo de los dos que más te hace reír.",
-                    "Mándale una selfie sacando la lengua y guiñando un ojo solo para él/ella.",
-                    "Graba un audio diciendo 'buenos días' o 'buenas noches' como si estuvieran acostados juntos.",
-                    "Envíale un vale digital escrito en el chat (ej. 'vale por un masaje de 15 min').",
-                    "Mándale una foto de tus ojos diciéndole que solo tienen mirada para él/ella.",
-                    "Graba un audio diciendo qué canción quieres escuchar la próxima vez que vayan en carro juntos.",
-                    "Escribe en el chat una pregunta romántica que siempre hayas querido hacerle.",
-                    "Mándale una selfie con cara de 'te necesito aquí ya'.",
-                    "Graba un audio diciendo 3 adjetivos hermosos para describir a tu pareja.",
-                    "Envíale una foto de tu bebida favorita como si brindaras con él/ella a la distancia.",
-                    "Escribe en el chat un recuerdo de nuestra primera cita que nunca olvidarás.",
-                    "Mándale una selfie tapándote medio rostro con pose misteriosa y romántica.",
-                    "Graba un audio diciéndole qué es lo más tierno que te parece de sus gestos.",
-                    "Envíale un mensaje diciéndole qué país o playa te gustaría visitar juntos.",
-                    "Mándale una foto de cualquier corazón, flor o cosa bonita que encuentres cerca.",
-                    "Graba un audio recordándole cuánto te gusta su risa.",
-                    "Escribe en el chat el nombre de una película que prometes ver juntos pronto.",
-                    "Mándale una selfie haciendo una reverencia o saludo elegante a 'tu rey/reina'.",
-                    "Graba un audio susurrándole una frase atrevida o romántica para cuando se vean.",
-                    "Envíale una lista de 3 cosas que te encanta hacer cuando están solos.",
-                    "Mándale una foto del cielo o la ventana pensándolo/a a la distancia.",
-                    "Graba un audio diciendo una palabra mágica secreta que solo ustedes dos usen hoy.",
-                    "Escribe en el chat qué fue lo que más te gustó de nuestra última conversación.",
-                    "Mándale una selfie con tus mejores gafas o pose de cita formal.",
-                    "Graba un audio contándole en 10 segundos tu fantasía de vacaciones ideales juntos.",
-                    "Envíale un vale en el chat por su postre o comida favorita la próxima vez que se vean.",
-                    "Mándale una foto de tu mano abierta simulando un 'choca esos cinco' de equipo.",
-                    "Graba un audio diciendo 'gracias por estar en mi vida' con total sinceridad.",
-                    "Escribe en el chat 3 emojis que definan nuestra historia de amor.",
-                    "Mándale una selfie haciendo la pose de 'te tengo en mi corazón'.",
-                    "Graba un audio deseándole lo más lindo para el día de mañana.",
-                    "Escribe en el chat el mejor recuerdo que tienes de un abrazo suyo."
+                    "Di 3 cosas que te encantan de tu pareja con voz romántica.",
+                    "Dale un abrazo de 10 segundos o hazle tu mejor pose de enamorado/a.",
+                    "Propón ahora mismo el plan para la próxima cita."
                 ]
             },
             secreta: {
@@ -951,268 +721,201 @@
                 verdad: [
                     "¿Qué parte de mi cuerpo te gusta más besar cuando estamos a solas?",
                     "¿Cuál ha sido el momento más apasionado que hemos vivido juntos?",
-                    "¿Qué prenda mía te encanta verme puesta... y cuál te gusta más quitarme?",
                     "¿En qué lugar de la casa todavía no hemos estado y te gustaría probar?",
-                    "¿Qué es lo primero que te gustaría hacerme cuando nos quedemos solos hoy?",
-                    "¿Cuál es tu fantasía más atrevida que todavía no me has contado?",
-                    "¿Te gusta que te hablen al oído o prefieres el silencio y la respiración cerca?",
-                    "¿Cuál es la caricia mía que te hace perder la concentración al instante?",
-                    "¿Prefieres los besos lentos y profundos o los intensos y desesperados?",
-                    "¿Qué perfume o aroma mío te enciende más cuando me acerco a ti?",
-                    "¿Cuál es el mejor recuerdo de una noche juntos que aún te saca una sonrisa?",
-                    "¿Qué tipo de música pondrías de fondo para una noche inolvidable conmigo?",
-                    "¿Te atreverías a pasar una noche entera en un hotel solo para nosotros dos?",
-                    "¿Qué mensaje mío te ha dado más ganas de verme en persona inmediatamente?",
-                    "¿Cuál es tu zona más sensible al tacto o a los besos?",
-                    "¿Te gusta más tomar el control o dejarte llevar por mí?",
-                    "¿Qué es lo más atrevido que te gustaría intentar conmigo en la intimidad?",
-                    "¿Qué detalle de mi mirada te hace saber que te deseo?",
-                    "¿Cuál es tu postura o forma favorita de abrazarnos en la cama?",
-                    "¿Te gusta más la luz encendida, tenue con velas o total oscuridad?",
-                    "¿Qué es lo más espontáneo que te gustaría hacer conmigo en pareja?",
-                    "¿Cuál ha sido la vez que más te costó contener las ganas de besarme en público?",
-                    "¿Qué fantasía de película romántica o apasionada te gustaría recrear conmigo?",
-                    "¿Prefieres que empiece besándote el cuello o los labios?",
-                    "¿Cuál es el secreto para volverte loco/a en una sola noche?",
-                    "¿Te gusta más el juego previo largo o ir directo a la pasión?",
-                    "¿Qué palabra o frase te encanta que te susurre al oído?",
-                    "¿Alguna vez has soñado algo muy intenso conmigo? ¿Qué pasó?",
-                    "¿Cuál es el lugar más loco o arriesgado donde te gustaría darnos un beso largo?",
-                    "¿Te gustaría probar un masaje con aceites aromáticos antes de dormir?",
-                    "¿Qué es lo que más disfrutas de despertar a mi lado?",
-                    "¿Cuál es la parte de tu cuerpo donde más disfrutas que te acaricie?",
-                    "¿Te gusta que te muerdan suavemente el labio o el cuello?",
-                    "¿Qué color de ropa interior te parece más atractivo en mí?",
-                    "¿Cuál es tu plan perfecto de 'cita en casa' para encender la noche?",
-                    "¿Qué es lo que más te gusta de cómo te beso?",
-                    "¿Te atreverías a jugar con vendaje de ojos para aumentar la sensibilidad?",
-                    "¿Cuál es la hora del día en la que tienes más ganas de estar conmigo?",
-                    "¿Qué es lo más provocador que te he dicho en una conversación?",
-                    "¿Te gusta más que te abracen por detrás o de frente cuando nos besamos?",
-                    "¿Cuál es la canción más sensual que te recuerda a nosotros?",
-                    "¿Qué te provoca cuando te miro fijamente a los ojos sin decir nada?",
-                    "¿Te gustaría que hiciéramos una escapada de fin de semana sin decirle a nadie?",
-                    "¿Cuál es el gesto mío que más te enciende sin que yo me dé cuenta?",
-                    "¿Prefieres una noche salvaje y rápida o lenta y que dure horas?",
-                    "¿Qué es algo nuevo que te daría curiosidad explorar juntos?",
-                    "¿Cuál ha sido la despedida más difícil porque te quedaste con ganas de más?",
-                    "¿Te gusta recibir audios atrevidos durante el día para calentarnos antes de vernos?",
-                    "¿Qué te hace sentir más deseado/a por mí?",
-                    "¿Cuál es tu fantasía favorita con el agua (ducha, jacuzzi, piscina, playa)?",
-                    "¿Qué es lo más irresistible de mi voz cuando te hablo bajito?",
-                    "¿Te gusta que te guíe con las manos mientras nos besamos?",
-                    "¿Cuál es el recuerdo más caliente que tienes de nosotros?",
-                    "¿Qué prenda te gustaría que me pusiera la próxima vez que nos veamos?",
-                    "¿Prefieres sorprenderme o que yo te sorprenda a ti?",
-                    "¿Qué es lo más atrevido que hemos hecho hasta ahora como pareja?",
-                    "¿Te gustaría probar una noche de juegos con dados o retos en persona?",
-                    "¿Qué parte de mi espalda o cintura te encanta agarrar?",
-                    "¿Cuál es la primera cosa que imaginas cuando te digo 'ven aquí'?",
-                    "¿Te gusta que te despierten con besos y caricias?",
-                    "¿Qué es lo que más te enamora y te enciende de mí al mismo tiempo?",
-                    "¿Te gustaría que nos tomáramos una ducha juntos a la luz de las velas?",
-                    "¿Cuál es la frase más atrevida que te gustaría que te escribiera ahora?",
-                    "¿Qué es lo que más disfrutas de nuestras manos entrelazadas en la intimidad?",
-                    "¿Alguna vez te has puesto nervioso/a por lo mucho que te atraigo?",
-                    "¿Cuál es tu bebida favorita para acompañar una noche romántica e intensa?",
-                    "¿Te gusta que nos quedemos conversando abrazados después de estar juntos?",
-                    "¿Qué tipo de caricia te relaja pero al mismo tiempo te enciende?",
-                    "¿Cuál es el cumplido más picante que te gustaría que te dijera hoy?",
-                    "¿Te atreverías a tener una cita donde no podamos usar el teléfono toda la noche?",
-                    "¿Qué es lo más sensual que has pensado de mí hoy?",
-                    "¿Prefieres la playa de noche o una cabaña en la montaña para escaparnos?",
-                    "¿Cuál es el beso mío que nunca vas a olvidar?",
-                    "¿Te gusta el suspenso y que te hagan esperar un poco antes del beso?",
-                    "¿Qué te gustaría que hiciéramos la próxima vez que estemos a solas por más de dos horas?",
-                    "¿Cuál es tu parte favorita de mi sonrisa cuando estoy en modo coqueto/a?",
-                    "¿Te gustaría que hiciéramos un baile lento muy pegados en la sala?",
-                    "¿Qué es algo que te da un poquito de pena pedirme pero sabes que te encantaría?",
-                    "¿Cuál es la temperatura o el clima perfecto para quedarnos en la cama todo el día?",
-                    "¿Te gusta que te acaricien el cabello mientras estás sobre mí?",
-                    "¿Qué es lo más intenso que has sentido al mirarme a los ojos?",
-                    "¿Te gustaría que escribiéramos juntos una lista de fantasías por cumplir?",
-                    "¿Cuál es el detalle más sexy que notas en una persona?",
-                    "¿Qué es lo que más te gusta de nuestra química física?",
-                    "¿Prefieres un beso sorpresa en el cuello o una mordidita en la oreja?",
-                    "¿Cuál es la película más sensual que te gustaría ver abrazado/a a mí?",
-                    "¿Te gusta que te sostengan suavemente de la cintura al besarte?",
-                    "¿Qué es lo primero que me quitarías si estuviéramos en la misma habitación ahora?",
-                    "¿Cuál es tu lugar favorito para una escapada apasionada?",
-                    "¿Te gustaría que probáramos algo diferente la próxima vez que estemos juntos?",
-                    "¿Qué es lo más tierno pero atrevido que te gusta que te haga?",
-                    "¿Alguna vez te has quedado pensando en una noche nuestra durante todo el día siguiente?",
-                    "¿Qué es lo que más te gusta de sentir mi respiración cerca de tu piel?",
-                    "¿Prefieres los besos en el pecho, el cuello o los hombros?",
-                    "¿Cuál es tu fantasía más dulce y a la vez más apasionada conmigo?",
-                    "¿Te gustaría que tuviéramos una 'palabra secreta' para avisarnos cuando nos deseamos?",
-                    "¿Qué es lo que hace que nuestra intimidad sea diferente a todo lo demás?",
-                    "¿Cuál es la promesa picante que te gustaría que nos hiciéramos esta noche?",
-                    "¿Si tuvieras que calificar nuestra química del 1 al 10, qué número nos das y por qué?",
-                    "¿Cuál es la siguiente aventura +18 que deberíamos agregar a nuestra lista?"
+                    "¿Cuál es tu fantasía más atrevida que todavía no me has contado?"
                 ],
                 reto: [
-                    "Manda un audio susurrando exactamente qué harías si estuvieras a solas con quien elijas de la sala.",
-                    "Envía una foto muy cerca de tu cuello, labios o mirada con pose misteriosa.",
-                    "Graba un audio de 8 segundos diciendo la frase más intensa que se te ocurra ahora mismo.",
-                    "Escribe en el chat una confesión que solo te atrevas a decir hoy.",
-                    "Manda un audio leyendo en voz baja el mensaje más atrevido que imaginarías recibir esta noche.",
-                    "Envía una selfie con tu mirada más intensa y un emoji 😈.",
-                    "Propón un reto secreto en el chat para el siguiente turno sin explicar el porqué.",
-                    "Graba un audio diciendo 'no sabes lo que me provocas' con voz muy baja y seria.",
-                    "Escribe en el chat una palabra clave secreta que solo los que están hoy aquí entenderán.",
-                    "Manda un audio de 5 segundos con una risa cómplice y misteriosa.",
-                    "Envía una foto de tus labios mordiendo suavemente el labio inferior.",
-                    "Graba un audio susurrando cuál es la parte del cuerpo de tu pareja que más te vuelve loco/a.",
-                    "Escribe en el chat exactamente qué es lo primero que le harías si apareciera ahora mismo en tu cuarto.",
-                    "Manda una selfie mostrando tu clavícula o cuello con luz tenue.",
-                    "Graba un audio diciendo 'ven aquí y cállame con un beso' con tu voz más seductora.",
-                    "Envía una foto de tu mano apoyada en tu cama o almohada con un mensaje provocador.",
-                    "Escribe en el chat 3 cosas que te encanta que te hagan en la intimidad.",
-                    "Graba un audio respirando suavemente cerca del micrófono durante 5 segundos y di su nombre.",
-                    "Manda una selfie con pose recién levantado/a o despeinado/a.",
-                    "Escribe un 'vale +18' en el chat para canjear la próxima vez que se vean en persona.",
-                    "Graba un audio diciendo en voz baja dónde te gustaría que te besaran ahora mismo.",
-                    "Envía una foto de la prenda de ropa que traes puesta (o solo un detalle de ella).",
-                    "Escribe en el chat la fantasía más inocente que se convirtió en picante contigo.",
-                    "Graba un audio diciendo 'esta noche no dormimos' con voz coqueta.",
-                    "Manda una selfie tapándote los ojos con una mano y sonriendo con picardía.",
-                    "Escribe en el chat el mensaje más atrevido que te gustaría despertar leyendo mañana.",
-                    "Graba un audio imitando el tono con el que pides 'más' cuando están a solas.",
-                    "Envía una foto de tu cintura o cadera sobre la ropa con pose estética.",
-                    "Escribe en el chat un lugar de la casa que te gustaría 'estrenar' juntos.",
-                    "Graba un audio susurrando un cumplido muy caliente para tu pareja.",
-                    "Manda una selfie guiñando un ojo y tirando un beso lento.",
-                    "Escribe en el chat qué color de ropa interior te gustaría verle puesta la próxima vez.",
-                    "Graba un audio diciendo 'me encantas demasiado' con una pausa intensa.",
-                    "Envía una foto de tus piernas o pies bajo las sábanas.",
-                    "Escribe en el chat una 'orden' tierna o atrevida para que tu pareja cumpla hoy.",
-                    "Graba un audio contando en 10 segundos tu recuerdo más apasionado juntos.",
-                    "Manda una selfie mirando por encima del hombro.",
-                    "Escribe en el chat qué canción pondrías ahora mismo si estuviéramos a solas.",
-                    "Graba un audio diciendo 'no me hagas esperar más' en tono bajo.",
-                    "Envía una foto de tu espalda (sobre la ropa) o de tu hombro descubierto.",
-                    "Escribe en el chat el apodo más atrevido que te gustaría que te dijeran en la intimidad.",
-                    "Graba un audio dando 3 besos lentos y sonoros cerca del micrófono.",
-                    "Manda una selfie con la luz apagada iluminada solo por la pantalla del celular.",
-                    "Escribe en el chat un deseo picante que quieras cumplir antes de fin de mes.",
-                    "Graba un audio susurrando 'te quiero cerca de mí ya' dos veces.",
-                    "Envía una foto de dos dedos sobre tus labios haciendo señal de silencio.",
-                    "Escribe en el chat una regla para su próxima noche a solas.",
-                    "Graba un audio diciendo con voz ronca 'qué bien te ves hoy'.",
-                    "Manda una selfie sosteniendo un vaso o bebida con mirada coqueta.",
-                    "Escribe en el chat si prefieres empezar suave o intenso esta noche.",
-                    "Graba un audio diciendo 'te voy a dejar sin aliento' en tono juguetón.",
-                    "Envía una foto de tu silueta o sombra en la pared con luz tenue.",
-                    "Escribe en el chat la parte de tu cuerpo donde eres más cosquilloso/a o sensible.",
-                    "Graba un audio susurrando cuál es tu tipo de beso favorito (lento, mordidita, cuello).",
-                    "Manda una selfie pasando una mano por tu cabello.",
-                    "Escribe en el chat un plan de escapada de una sola noche para los dos.",
-                    "Graba un audio diciendo 'cierra la puerta' con voz misteriosa.",
-                    "Envía una foto de tu perfume favorito diciendo dónde te gusta que te lo huelan.",
-                    "Escribe en el chat qué te da más curiosidad probar con tu pareja.",
-                    "Graba un audio fingiendo que le hablas al oído en medio de una fiesta llena de gente.",
-                    "Manda una selfie con cara de 'estoy pensando en algo muy malo'.",
-                    "Escribe en el chat el tiempo máximo que podrías aguantar sin besar a tu pareja en persona.",
-                    "Graba un audio diciendo 'eres mi debilidad' con mucha sinceridad.",
-                    "Envía una foto de tu mano acariciando tu almohada.",
-                    "Escribe en el chat un reto físico para cumplir la próxima vez que se abracen.",
-                    "Graba un audio susurrando 'dime qué quieres que te haga'.",
-                    "Manda una selfie mordiendo suavemente un bolígrafo, dedo o popote.",
-                    "Escribe en el chat qué es lo más rápido que te enciende de una persona.",
-                    "Graba un audio diciendo 'apaga la luz' en tono suave.",
-                    "Envía una foto de tu cama con un mensaje que diga 'te falta tu lado'.",
-                    "Escribe en el chat una pregunta +18 directa para el próximo turno.",
-                    "Graba un audio diciendo 'hoy mando yo' con actitud segura.",
-                    "Manda una selfie levantando una ceja y sonriendo de lado.",
-                    "Escribe en el chat el momento del día en que más piensas en estar con tu pareja.",
-                    "Graba un audio susurrando 'no te imaginas lo que estoy pensando'.",
-                    "Envía una foto de tu mirada bien de cerca (solo los ojos).",
-                    "Escribe en el chat si te gusta que te sorprendan con besos en el cuello.",
-                    "Graba un audio diciendo 'me vuelves loco/a' bien bajito.",
-                    "Manda una selfie tirando la cabeza un poco hacia atrás.",
-                    "Escribe en el chat una apuesta picante: quien pierda la próxima partida cumple un deseo.",
-                    "Graba un audio contando del 1 al 5 lo más lento y sensual que puedas.",
-                    "Envía una foto de tu cuello con el cabello recogido o apartado.",
-                    "Escribe en el chat qué prenda mía te gusta más ver en el suelo.",
-                    "Graba un audio susurrando 'tengo ganas de verte'.",
-                    "Manda una selfie haciendo puchero coqueto.",
-                    "Escribe en el chat la palabra que mejor describe nuestra química.",
-                    "Graba un audio diciendo '¿estás listo/a para lo que sigue?'.",
-                    "Envía una foto estética de tus manos juntas o sobre tus piernas.",
-                    "Escribe en el chat un masaje de cuántos minutos prometes dar la próxima vez.",
-                    "Graba un audio diciendo 'acércate un poquito más' en tono bajo.",
-                    "Manda una selfie con una sonrisa pícara.",
-                    "Escribe en el chat qué fue lo último que soñaste o imaginaste con tu pareja.",
-                    "Graba un audio susurrando 'solo nosotros dos'.",
-                    "Envía una foto de tu lugar favorito de la habitación para estar a solas.",
-                    "Escribe en el chat una señal secreta para indicar 'quiero un beso ya'.",
-                    "Graba un audio diciendo 'no me provoques si no vas a cumplir'.",
-                    "Manda una selfie enviando un guiño cómplice.",
-                    "Escribe en el chat si te gustaría jugar con hielo o chocolate la próxima vez.",
-                    "Graba un audio diciendo 'te pienso más de lo que debería'.",
-                    "Escribe en el chat tu veredicto: del 1 al 10, qué tan caliente está el juego hoy."
+                    "Susurra al oído qué harías si se quedaran a solas ahora mismo.",
+                    "Haz una pose misteriosa y di una frase intensa en voz baja."
                 ]
             }
         };
 
         const AVATARS = ["😎", "😍", "😈", "🥳", "🤠", "👻", "🐱", "🐼", "🦊", "👑", "🔥", "💖"];
 
-        // Banco de penalizaciones mayores cuando se acaba el tiempo (60s)
         const PENALTIES_DB = {
             general: [
-                "¡Se acabó el tiempo! Como penalización, manda DOS audios seguidos: uno cantando una canción romántica con voz súper exagerada y otro haciendo un piropo ridículo al anfitrión.",
-                "¡Tiempo agotado! Penalización mayor: publica un estado de WhatsApp con la frase que elija el grupo y déjalo por 30 minutos (manda captura de prueba).",
-                "¡Se te acabó el tiempo! Penalización: manda una foto de tu cara más graciosa/fea SIN filtros y ponla de foto de perfil del chat de este grupo o de WhatsApp por 15 minutos.",
-                "¡Tiempo fuera! Penalización doble: responde la pregunta anterior + manda un audio de 15 segundos declarando tu amor eterno a un objeto que tengas cerca.",
-                "¡Tarde! Penalización mayor: escribe un mensaje de 'tengo algo importante que contarte' al 3er contacto de tu lista reciente y manda captura de su respuesta.",
-                "¡Se acabó el tiempo! Penalización: deja que el grupo elija a quién debes mandarle un audio diciendo 'te extraño' con voz dramática.",
-                "¡Tiempo agotado! Penalización mayor: cumple el reto/pregunta anterior ahora mismo Y además manda un audio susurrando 3 secretos pequeños sobre ti.",
-                "¡Se te venció el reloj! Penalización: envía captura de tus últimas 5 búsquedas en Google o YouTube sin borrar nada."
+                "¡Se acabó el tiempo! Como penalización, canta una canción romántica con voz exagerada.",
+                "¡Tiempo agotado! Haz tu cara más graciosa sin filtros durante 10 segundos.",
+                "¡Tarde! Responde la pregunta anterior y di un cumplido exagerado a quien elija el grupo."
             ],
             secreta: [
-                "¡Se acabó el tiempo +18! Penalización mayor: manda un audio de 10 segundos susurrando tu fantasía más atrevida con tu pareja.",
-                "¡Tiempo agotado! Penalización intensa: envía un 'vale +18 doble' al chat para canjear la próxima vez que se vean en persona (tu pareja elige los detalles).",
-                "¡Se te acabó el tiempo! Penalización mayor: manda una selfie muy cerca de tu cuello, labios o mirada con luz tenue + un audio diciendo 'esta noche mando yo... o tú'.",
-                "¡Tiempo fuera +18! Penalización doble: responde lo que te tocó antes Y además describe en el chat exactamente qué es lo primero que le quitarías a tu pareja si estuviera aquí."
+                "¡Se acabó el tiempo +18! Penalización mayor: inventa un vale +18 doble para canjear en su próxima cita.",
+                "¡Tiempo agotado! Susurra tu fantasía más atrevida o cumple el reto anterior ahora mismo."
             ]
         };
 
         // ============================================================
-        // 2. INICIALIZACIÓN DE FIREBASE
+        // 2. FIREBASE + MOCK/DEMO FALLBACK EN TIEMPO REAL
         // ============================================================
         const firebaseConfig = (typeof __firebase_config !== 'undefined')
             ? JSON.parse(__firebase_config)
             : { apiKey: "", authDomain: "", projectId: "" };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        const hasFirebaseConfig = Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
+        let auth = null;
+        let db = null;
         const appId = (typeof __app_id !== 'undefined') ? __app_id : 'default-app-id';
 
+        if (hasFirebaseConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (err) {
+                console.warn('Firebase init fallback:', err);
+            }
+        }
+
+        // Adaptador de salas: usa Firestore si está configurado, o localStorage + BroadcastChannel en Demo
+        const DEMO_ROOMS_KEY = 'vor_demo_rooms_v1';
+        const demoChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('vor_demo_sync') : null;
+        const demoListeners = new Map();
+
+        function readDemoRooms() {
+            try {
+                return JSON.parse(localStorage.getItem(DEMO_ROOMS_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function writeDemoRooms(rooms) {
+            try {
+                localStorage.setItem(DEMO_ROOMS_KEY, JSON.stringify(rooms));
+            } catch {}
+        }
+
+        function notifyDemoListeners(code) {
+            const rooms = readDemoRooms();
+            const data = rooms[code] || null;
+            const callbacks = demoListeners.get(code) || [];
+            callbacks.forEach(cb => cb({ exists: () => Boolean(data), data: () => data }));
+            if (demoChannel) {
+                demoChannel.postMessage({ code });
+            }
+        }
+
+        if (demoChannel) {
+            demoChannel.onmessage = (ev) => {
+                const code = ev.data && ev.data.code;
+                if (!code) return;
+                const rooms = readDemoRooms();
+                const data = rooms[code] || null;
+                const callbacks = demoListeners.get(code) || [];
+                callbacks.forEach(cb => cb({ exists: () => Boolean(data), data: () => data }));
+            };
+        }
+
+        function getRoomDocRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'salas', String(code).trim().toUpperCase());
+        }
+
+        async function roomGet(code) {
+            const norm = String(code).trim().toUpperCase();
+            if (hasFirebaseConfig && db) {
+                return await getDoc(getRoomDocRef(norm));
+            }
+            const rooms = readDemoRooms();
+            const data = rooms[norm] || null;
+            return { exists: () => Boolean(data), data: () => data };
+        }
+
+        async function roomSet(code, roomData) {
+            const norm = String(code).trim().toUpperCase();
+            if (hasFirebaseConfig && db) {
+                return await setDoc(getRoomDocRef(norm), roomData);
+            }
+            const rooms = readDemoRooms();
+            rooms[norm] = roomData;
+            writeDemoRooms(rooms);
+            notifyDemoListeners(norm);
+        }
+
+        async function roomUpdate(code, patch) {
+            const norm = String(code).trim().toUpperCase();
+            if (hasFirebaseConfig && db) {
+                return await updateDoc(getRoomDocRef(norm), patch);
+            }
+            const rooms = readDemoRooms();
+            if (!rooms[norm]) return;
+            rooms[norm] = { ...rooms[norm], ...patch };
+            writeDemoRooms(rooms);
+            notifyDemoListeners(norm);
+        }
+
+        function roomSubscribe(code, callback) {
+            const norm = String(code).trim().toUpperCase();
+            if (hasFirebaseConfig && db) {
+                return onSnapshot(getRoomDocRef(norm), callback);
+            }
+            const list = demoListeners.get(norm) || [];
+            list.push(callback);
+            demoListeners.set(norm, list);
+            // Emitir estado inicial
+            const rooms = readDemoRooms();
+            const data = rooms[norm] || null;
+            callback({ exists: () => Boolean(data), data: () => data });
+            return () => {
+                const updated = (demoListeners.get(norm) || []).filter(cb => cb !== callback);
+                demoListeners.set(norm, updated);
+            };
+        }
+
+        // ============================================================
+        // 3. ESTADO GLOBAL
+        // ============================================================
         const CUSTOM_STORAGE_KEY = 'verdad_o_reto_custom_prompts_v1';
         const SECRET_CODE = 'pegasus';
 
-        let currentUser = null;
+        let currentMode = 'online';
+        let pendingModeSelection = 'online';
+
+        let currentUser = { uid: 'demo-' + Math.random().toString(36).slice(2, 8) };
         let currentRoomCode = null;
         let currentRoomData = null;
         let roomUnsubscribe = null;
         let localPlayerName = '';
         let selectedAvatar = AVATARS[0];
         let secretUnlocked = false;
+        let lastReactionId = null;
+
+        let localPlayers = [
+            { id: 'loc-1', name: 'Jugador 1', avatar: '😎', score: 0 },
+            { id: 'loc-2', name: 'Jugador 2', avatar: '😍', score: 0 }
+        ];
+        let localSelectedAvatar = AVATARS[1];
+        let localTurnIndex = 0;
+        let localCurrentCard = null;
+        let localHistory = [];
+        let localSecretUnlocked = false;
+
         let timerInterval = null;
         let activeCardTimestamp = null;
 
-        function getRoomDocRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'salas', String(code).trim().toUpperCase());
-        }
-
         function showScreen(screenId) {
-            ['screen-loading', 'screen-home', 'screen-lobby', 'screen-game'].forEach(id => {
+            ['screen-loading', 'screen-mode-menu', 'screen-home', 'screen-local-setup', 'screen-lobby', 'screen-game'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
             const target = document.getElementById(screenId);
             if (target) target.classList.remove('hidden');
+        }
+
+        function updateHeaderForMode(mode) {
+            const label = document.getElementById('header-mode-label');
+            const subtitle = document.getElementById('header-subtitle');
+            const demoBadge = document.getElementById('demo-badge');
+            demoBadge.classList.toggle('hidden', hasFirebaseConfig);
+            if (mode === 'local') {
+                label.textContent = 'MODO LOCAL · MISMO DISPOSITIVO';
+                subtitle.textContent = 'Pásense el dispositivo y jueguen por turnos';
+            } else {
+                label.textContent = 'MULTIJUGADOR EN VIVO';
+                subtitle.textContent = hasFirebaseConfig
+                    ? 'Conecta con amigos o tu pareja desde cualquier lugar'
+                    : 'Vista previa interactiva · Salas sincronizadas en tu navegador';
+            }
         }
 
         let toastTimer = null;
@@ -1240,31 +943,27 @@
                 const list = loadCustomPromptsLocal();
                 list.push(promptObj);
                 localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(list));
-            } catch {
-                // Ignorar errores de almacenamiento
-            }
+            } catch {}
         }
 
         function generateRoomCode() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
             let code = '';
-            for (let i = 0; i < 5; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
+            for (let i = 0; i < 5; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
             return code;
         }
 
-        function renderAvatarGrid() {
-            const grid = document.getElementById('avatar-grid');
+        function renderAvatarGrid(containerId, onSelect, selectedEmoji) {
+            const grid = document.getElementById(containerId);
             if (!grid) return;
             grid.innerHTML = '';
-            AVATARS.forEach((emoji, idx) => {
+            AVATARS.forEach((emoji) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `aspect-square rounded-2xl bg-black/30 border border-white/10 text-2xl flex items-center justify-center hover:bg-white/10 transition ${idx === 0 ? 'avatar-selected' : ''}`;
+                btn.className = `aspect-square rounded-2xl bg-black/30 border border-white/10 text-2xl flex items-center justify-center hover:bg-white/10 transition ${emoji === selectedEmoji ? 'avatar-selected' : ''}`;
                 btn.textContent = emoji;
                 btn.addEventListener('click', () => {
-                    selectedAvatar = emoji;
+                    onSelect(emoji);
                     grid.querySelectorAll('button').forEach(b => b.classList.remove('avatar-selected'));
                     btn.classList.add('avatar-selected');
                 });
@@ -1272,31 +971,144 @@
             });
         }
 
-        async function initApp() {
-            renderAvatarGrid();
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+        function renderLocalPlayersList() {
+            const list = document.getElementById('local-players-list');
+            const count = document.getElementById('local-player-count');
+            if (!list || !count) return;
+            count.textContent = localPlayers.length;
+            list.innerHTML = '';
+            localPlayers.forEach((p, idx) => {
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between p-2.5 rounded-2xl bg-black/30 border border-white/10";
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">${p.avatar}</span>
+                        <div>
+                            <div class="text-sm font-bold text-white">${escapeHtml(p.name)}</div>
+                            <div class="text-[11px] text-slate-400">Turno #${idx + 1} · ${p.score || 0} pts</div>
+                        </div>
+                    </div>
+                `;
+                if (localPlayers.length > 2) {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = "px-2.5 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold transition";
+                    delBtn.textContent = "Quitar";
+                    delBtn.addEventListener('click', () => {
+                        localPlayers = localPlayers.filter(item => item.id !== p.id);
+                        renderLocalPlayersList();
+                    });
+                    row.appendChild(delBtn);
                 }
-            } catch (err) {
-                console.warn('Auth warning:', err);
-            }
-
-            onAuthStateChanged(auth, (user) => {
-                currentUser = user;
-                if (!currentRoomCode) {
-                    showScreen('screen-home');
-                }
+                list.appendChild(row);
             });
         }
 
+        async function initApp() {
+            renderAvatarGrid('avatar-grid', (emoji) => { selectedAvatar = emoji; }, selectedAvatar);
+            renderAvatarGrid('local-avatar-grid', (emoji) => { localSelectedAvatar = emoji; }, localSelectedAvatar);
+            renderLocalPlayersList();
+            updateHeaderForMode('online');
+
+            if (hasFirebaseConfig && auth) {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (err) {
+                    console.warn('Auth warning:', err);
+                }
+                onAuthStateChanged(auth, (user) => {
+                    if (user) currentUser = user;
+                });
+            }
+
+            showScreen('screen-mode-menu');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ============================================================
+        // 4. MENÚ DE MODOS Y MODO LOCAL
+        // ============================================================
+        function selectPendingMode(mode) {
+            pendingModeSelection = mode;
+            document.getElementById('mode-card-online').classList.toggle('mode-active', mode === 'online');
+            document.getElementById('mode-card-local').classList.toggle('mode-active', mode === 'local');
+        }
+
+        function continueFromModeMenu() {
+            currentMode = pendingModeSelection;
+            updateHeaderForMode(currentMode);
+            if (currentMode === 'local') {
+                stopCardTimer();
+                showScreen('screen-local-setup');
+            } else {
+                showScreen('screen-home');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function addLocalPlayer() {
+            const input = document.getElementById('local-player-name');
+            const name = (input.value || '').trim();
+            if (!name) return showToast("Escribe un nombre para agregar", "✍️");
+            localPlayers.push({
+                id: `loc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name,
+                avatar: localSelectedAvatar,
+                score: 0
+            });
+            input.value = '';
+            renderLocalPlayersList();
+            showToast(`${name} agregado al modo local`, "🎉");
+        }
+
+        function getLocalCategories() {
+            const checked = Array.from(document.querySelectorAll('.local-category-toggle:checked')).map(cb => cb.value);
+            return checked.length > 0 ? checked : ['divertido'];
+        }
+
+        function startLocalGame() {
+            if (localPlayers.length < 2) return showToast("Agrega al menos 2 jugadores", "👥");
+            localTurnIndex = 0;
+            localCurrentCard = null;
+            localHistory = [];
+            stopCardTimer();
+            document.getElementById('online-chat-panel').classList.add('hidden');
+            document.getElementById('game-mode-tag').textContent = 'Modo:';
+            document.getElementById('game-room-code').textContent = 'LOCAL';
+            document.getElementById('btn-game-to-lobby').textContent = 'Jugadores';
+            showScreen('screen-game');
+            renderLocalGameState();
+        }
+
+        function renderLocalGameState() {
+            const players = localPlayers;
+            const turnPlayer = players[localTurnIndex % players.length];
+            document.getElementById('game-player-count').textContent = `${players.length} jugadores`;
+            document.getElementById('turn-avatar').textContent = turnPlayer.avatar;
+            document.getElementById('turn-name').textContent = turnPlayer.name;
+            const youBadge = document.getElementById('turn-you-badge');
+            youBadge.textContent = 'Turno local';
+            youBadge.classList.remove('hidden');
+
+            renderStageAndHistory({
+                turnPlayer,
+                isMyTurn: true,
+                showWaiting: false,
+                card: localCurrentCard,
+                history: localHistory
+            });
+        }
+
+        // ============================================================
+        // 5. MODO ONLINE (FIREBASE + DEMO SYNC)
+        // ============================================================
         async function createRoom() {
-            const nameInput = document.getElementById('player-name');
-            const name = (nameInput.value || '').trim();
+            const name = (document.getElementById('player-name').value || '').trim();
             if (!name) return showToast("Escribe tu nombre primero", "✍️");
-            if (!currentUser) return showToast("Conectando al servidor, intenta en un segundo...", "⏳");
 
             localPlayerName = name;
             const code = generateRoomCode();
@@ -1311,57 +1123,58 @@
                 turnIndex: 0,
                 currentCard: null,
                 history: [],
-                chat: [],
+                chat: [
+                    { sender: 'Sistema', text: `Sala ${code} lista. ¡Comparte el código para invitar!`, at: Date.now() }
+                ],
                 customPrompts,
                 createdAt: Date.now(),
                 updatedAt: Date.now()
             };
 
             try {
-                await setDoc(getRoomDocRef(code), roomData);
+                await roomSet(code, roomData);
                 subscribeToRoom(code);
                 showToast(`Sala ${code} creada`, "🎉");
             } catch (err) {
                 console.error("Error creando sala:", err);
-                showToast("Error de permisos o conexión con Firebase", "⚠️");
+                showToast("Error de permisos o conexión", "⚠️");
             }
         }
 
         async function joinRoom() {
-            const nameInput = document.getElementById('player-name');
-            const codeInput = document.getElementById('room-code-input');
-            const name = (nameInput.value || '').trim();
-            const code = (codeInput.value || '').trim().toUpperCase();
-
+            const name = (document.getElementById('player-name').value || '').trim();
+            const code = (document.getElementById('room-code-input').value || '').trim().toUpperCase();
             if (!name) return showToast("Escribe tu nombre primero", "✍️");
             if (!code) return showToast("Ingresa el código de la sala", "🔑");
-            if (!currentUser) return showToast("Conectando al servidor, intenta en un segundo...", "⏳");
 
             localPlayerName = name;
             try {
-                const docRef = getRoomDocRef(code);
-                const snap = await getDoc(docRef);
-                if (!snap.exists()) {
-                    return showToast("No se encontró ninguna sala con ese código", "❌");
-                }
+                const snap = await roomGet(code);
+                if (!snap.exists()) return showToast("No se encontró ninguna sala con ese código", "❌");
                 const data = snap.data();
                 const players = Array.isArray(data.players) ? [...data.players] : [];
                 if (!players.some(p => p.id === currentUser.uid)) {
                     players.push({ id: currentUser.uid, name, avatar: selectedAvatar, score: 0 });
-                    await updateDoc(docRef, { players, updatedAt: Date.now() });
+                    await roomUpdate(code, { players, updatedAt: Date.now() });
                 }
                 subscribeToRoom(code);
                 showToast(`Te uniste a la sala ${code}`, "🎉");
             } catch (err) {
                 console.error("Error uniéndose a sala:", err);
-                showToast("Error de permisos o conexión con Firebase", "⚠️");
+                showToast("Error de permisos o conexión", "⚠️");
             }
         }
 
         function subscribeToRoom(code) {
             if (roomUnsubscribe) roomUnsubscribe();
+            currentMode = 'online';
+            updateHeaderForMode('online');
             currentRoomCode = code;
-            roomUnsubscribe = onSnapshot(getRoomDocRef(code), (snap) => {
+            document.getElementById('online-chat-panel').classList.remove('hidden');
+            document.getElementById('game-mode-tag').textContent = 'Sala:';
+            document.getElementById('btn-game-to-lobby').textContent = 'Lobby';
+
+            roomUnsubscribe = roomSubscribe(code, (snap) => {
                 if (!snap.exists()) {
                     leaveRoomLocal();
                     showToast("La sala ya no existe", "⚠️");
@@ -1369,15 +1182,19 @@
                 }
                 const data = snap.data();
                 currentRoomData = data;
-
                 const players = data.players || [];
+
                 if (currentUser && !players.some(p => p.id === currentUser.uid)) {
                     leaveRoomLocal();
                     showToast("Has sido expulsado de la sala", "🚪");
                     return;
                 }
 
-                // Actualizar Lobby UI
+                if (data.lastReaction && data.lastReaction.id !== lastReactionId) {
+                    lastReactionId = data.lastReaction.id;
+                    spawnFloatingEmoji(data.lastReaction.emoji);
+                }
+
                 document.getElementById('lobby-room-code').textContent = data.code || code;
                 document.getElementById('game-room-code').textContent = data.code || code;
                 document.getElementById('lobby-player-count').textContent = players.length;
@@ -1413,34 +1230,58 @@
                     list.appendChild(row);
                 });
 
-                // Sincronizar checkboxes de categorías
                 const activeCats = data.categories || ['divertido'];
                 document.querySelectorAll('.category-toggle').forEach(cb => {
                     cb.checked = activeCats.includes(cb.value);
                 });
                 if (activeCats.includes('secreta')) {
                     secretUnlocked = true;
-                    updateSecretCategoryUI();
+                    updateSecretCategoryUI('online');
                 }
 
-                // Actualizar banner de turno
                 const turnPlayer = players[(data.turnIndex || 0) % Math.max(1, players.length)] || { name: 'Jugador', avatar: '😎', id: '' };
                 document.getElementById('turn-avatar').textContent = turnPlayer.avatar || '😎';
                 document.getElementById('turn-name').textContent = turnPlayer.name;
                 const youBadge = document.getElementById('turn-you-badge');
-                if (currentUser && turnPlayer.id === currentUser.uid) {
-                    youBadge.classList.remove('hidden');
-                } else {
-                    youBadge.classList.add('hidden');
-                }
+                const isMyTurn = currentUser && turnPlayer.id === currentUser.uid;
+                youBadge.textContent = '¡Eres tú!';
+                youBadge.classList.toggle('hidden', !isMyTurn);
 
-                if (data.status === 'playing') {
-                    showScreen('screen-game');
-                } else {
-                    showScreen('screen-lobby');
-                }
+                showScreen(data.status === 'playing' ? 'screen-game' : 'screen-lobby');
 
-                renderRoomState(data);
+                renderStageAndHistory({
+                    turnPlayer,
+                    isMyTurn,
+                    showWaiting: true,
+                    card: data.currentCard,
+                    history: data.history || []
+                });
+
+                const chatList = document.getElementById('game-chat-list');
+                const chatMsgs = data.chat || [];
+                if (chatMsgs.length === 0) {
+                    chatList.innerHTML = '<p class="text-slate-500 text-center py-1">Saluda o comenta las respuestas aquí...</p>';
+                } else {
+                    chatList.innerHTML = "";
+                    chatMsgs.slice(-20).forEach(m => {
+                        const row = document.createElement('div');
+                        row.className = "px-2.5 py-1.5 rounded-xl bg-black/30 border border-white/5";
+                        const imgHtml = m.image
+                            ? `<img src="${m.image}" alt="Foto enviada" class="chat-thumb mt-1.5 max-h-40 rounded-lg border border-white/10 cursor-pointer object-cover">`
+                            : '';
+                        const textHtml = m.text ? `<span class="text-slate-200">${escapeHtml(m.text)}</span>` : '';
+                        row.innerHTML = `<strong class="text-cyan-300">${escapeHtml(m.sender)}:</strong> ${textHtml}${imgHtml}`;
+                        const imgEl = row.querySelector('.chat-thumb');
+                        if (imgEl) {
+                            imgEl.addEventListener('click', () => {
+                                document.getElementById('lightbox-img').src = m.image;
+                                document.getElementById('image-lightbox').classList.remove('hidden');
+                            });
+                        }
+                        chatList.appendChild(row);
+                    });
+                    chatList.scrollTop = chatList.scrollHeight;
+                }
             });
         }
 
@@ -1455,113 +1296,82 @@
             showScreen('screen-home');
         }
 
-        function renderRoomState(data) {
-            if (!data) return;
+        // ============================================================
+        // 6. RENDERIZADO COMPARTIDO DE CARTA, TEMPORIZADOR E HISTORIAL
+        // ============================================================
+        function renderStageAndHistory({ turnPlayer, isMyTurn, showWaiting, card, history }) {
             const stageMyTurn = document.getElementById('stage-my-turn');
             const stageWaiting = document.getElementById('stage-waiting');
             const stageCard = document.getElementById('stage-card');
-            const players = data.players || [];
-            const turnPlayer = players[(data.turnIndex || 0) % Math.max(1, players.length)] || { name: 'Jugador', avatar: '😎', id: '' };
-            const isMyTurn = currentUser && turnPlayer.id === currentUser.uid;
-            const card = data.currentCard;
 
-            if (stageMyTurn && stageWaiting && stageCard) {
-                stageMyTurn.classList.add('hidden');
-                stageWaiting.classList.add('hidden');
-                stageCard.classList.add('hidden');
+            stageMyTurn.classList.add('hidden');
+            stageWaiting.classList.add('hidden');
+            stageCard.classList.add('hidden');
 
-                if (card) {
-                    stageCard.classList.remove('hidden');
-                    stageCard.classList.add('flex');
-                    const cardBox = document.getElementById('active-card-box');
-                    const typeBadge = document.getElementById('card-type-badge');
-                    const catBadge = document.getElementById('card-cat-badge');
+            if (card) {
+                stageCard.classList.remove('hidden');
+                stageCard.classList.add('flex');
+                const cardBox = document.getElementById('active-card-box');
+                const typeBadge = document.getElementById('card-type-badge');
+                const catBadge = document.getElementById('card-cat-badge');
 
-                    if (card.isPenalty) {
-                        cardBox.className = "rounded-3xl p-6 text-center bg-gradient-to-br from-red-900/60 via-rose-900/50 to-amber-900/40 border-2 border-red-500/80 shadow-[0_0_40px_rgba(239,68,68,0.45)] relative overflow-hidden animate-pulse";
-                        typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-red-600 text-white shadow";
-                        typeBadge.textContent = "🚨 PENALIZACIÓN";
-                    } else if (card.type === 'verdad') {
-                        cardBox.className = "rounded-3xl p-6 text-center glass-card-truth relative overflow-hidden";
-                        typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-cyan-500 text-white shadow";
-                        typeBadge.textContent = "VERDAD";
-                    } else {
-                        cardBox.className = "rounded-3xl p-6 text-center glass-card-dare relative overflow-hidden";
-                        typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-rose-500 text-white shadow";
-                        typeBadge.textContent = "RETO";
-                    }
-
-                    catBadge.textContent = `${card.categoryEmoji} ${card.categoryLabel}`;
-                    document.getElementById('card-prompt').textContent = card.text;
-                    document.getElementById('card-player-name').textContent = card.playerName;
-
-                    // Iniciar o sincronizar temporizador de 60s
-                    if (card.isPenalty) {
-                        stopCardTimer();
-                        const timerBadge = document.getElementById('card-timer-badge');
-                        const timerBar = document.getElementById('card-timer-bar');
-                        if (timerBadge) timerBadge.textContent = "🚨 ¡Castigo!";
-                        if (timerBar) timerBar.style.width = "0%";
-                    } else if (activeCardTimestamp !== card.createdAt) {
-                        activeCardTimestamp = card.createdAt;
-                        startCardTimer(card.createdAt);
-                    }
+                if (card.isPenalty) {
+                    cardBox.className = "rounded-3xl p-6 text-center bg-gradient-to-br from-red-900/60 via-rose-900/50 to-amber-900/40 border-2 border-red-500/80 shadow-[0_0_40px_rgba(239,68,68,0.45)] relative overflow-hidden animate-pulse";
+                    typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-red-600 text-white shadow";
+                    typeBadge.textContent = "🚨 PENALIZACIÓN";
+                } else if (card.type === 'verdad') {
+                    cardBox.className = "rounded-3xl p-6 text-center glass-card-truth relative overflow-hidden";
+                    typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-cyan-500 text-white shadow";
+                    typeBadge.textContent = "VERDAD";
                 } else {
+                    cardBox.className = "rounded-3xl p-6 text-center glass-card-dare relative overflow-hidden";
+                    typeBadge.className = "px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-rose-500 text-white shadow";
+                    typeBadge.textContent = "RETO";
+                }
+
+                catBadge.textContent = `${card.categoryEmoji} ${card.categoryLabel}`;
+                document.getElementById('card-prompt').textContent = card.text;
+                document.getElementById('card-player-name').textContent = card.playerName;
+
+                if (card.isPenalty) {
                     stopCardTimer();
-                    if (isMyTurn) {
-                        stageMyTurn.classList.remove('hidden');
-                        stageMyTurn.classList.add('flex');
-                    } else {
-                        stageWaiting.classList.remove('hidden');
-                        stageWaiting.classList.add('flex');
-                        document.getElementById('waiting-avatar').textContent = turnPlayer.avatar || "⏳";
-                        document.getElementById('waiting-text').textContent = `Esperando a ${turnPlayer.name}...`;
-                    }
+                    document.getElementById('card-timer-badge').textContent = "🚨 ¡Castigo!";
+                    document.getElementById('card-timer-bar').style.width = "0%";
+                } else if (activeCardTimestamp !== card.createdAt) {
+                    activeCardTimestamp = card.createdAt;
+                    startCardTimer(card.createdAt);
                 }
+            } else {
+                stopCardTimer();
+                if (isMyTurn) {
+                    stageMyTurn.classList.remove('hidden');
+                    stageMyTurn.classList.add('flex');
+                } else if (showWaiting) {
+                    stageWaiting.classList.remove('hidden');
+                    stageWaiting.classList.add('flex');
+                    document.getElementById('waiting-avatar').textContent = turnPlayer.avatar || "⏳";
+                    document.getElementById('waiting-text').textContent = `Esperando a ${turnPlayer.name}...`;
+                }
+            }
 
-                // Renderizar historial reciente
-                const historyList = document.getElementById('game-history-list');
-                const history = data.history || [];
-                if (history.length === 0) {
-                    historyList.innerHTML = '<p class="text-slate-500 text-center py-2">Aún no hay jugadas en esta partida.</p>';
-                } else {
-                    historyList.innerHTML = "";
-                    history.slice(0, 8).forEach(h => {
-                        const row = document.createElement('div');
-                        row.className = "p-2.5 rounded-xl bg-black/30 border border-white/5 flex flex-col gap-1";
-                        const badgeColor = h.type === 'verdad' ? 'text-cyan-300' : 'text-rose-300';
-                        row.innerHTML = `
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold ${badgeColor} uppercase text-[10px] tracking-wider">${h.type} · ${escapeHtml(h.playerName)}</span>
-                                <span class="text-[10px] text-slate-400">${h.skipped ? '⏭️ Paso' : '✅ Cumplido'}</span>
-                            </div>
-                            <p class="text-slate-300 leading-snug">${escapeHtml(h.text)}</p>
-                        `;
-                        historyList.appendChild(row);
-                    });
-                }
-
-                // Renderizar chat en vivo
-                const chatList = document.getElementById('game-chat-list');
-                const chatMsgs = data.chat || [];
-                if (chatList) {
-                    if (chatMsgs.length === 0) {
-                        chatList.innerHTML = '<p class="text-slate-500 text-center py-1">Saluda o comenta las respuestas aquí...</p>';
-                    } else {
-                        chatList.innerHTML = "";
-                        chatMsgs.slice(-20).forEach(m => {
-                            const row = document.createElement('div');
-                            row.className = "px-2.5 py-1.5 rounded-xl bg-black/30 border border-white/5";
-                            const imgHtml = m.image
-                                ? `<img src="${m.image}" alt="Foto enviada" class="mt-1.5 max-h-40 rounded-lg border border-white/10 cursor-pointer object-cover" onclick="document.getElementById('lightbox-img').src=this.src; document.getElementById('image-lightbox').classList.remove('hidden');">`
-                                : '';
-                            const textHtml = m.text ? `<span class="text-slate-200">${escapeHtml(m.text)}</span>` : '';
-                            row.innerHTML = `<strong class="text-cyan-300">${escapeHtml(m.sender)}:</strong> ${textHtml}${imgHtml}`;
-                            chatList.appendChild(row);
-                        });
-                        chatList.scrollTop = chatList.scrollHeight;
-                    }
-                }
+            const historyList = document.getElementById('game-history-list');
+            if (!history || history.length === 0) {
+                historyList.innerHTML = '<p class="text-slate-500 text-center py-2">Aún no hay jugadas en esta partida.</p>';
+            } else {
+                historyList.innerHTML = "";
+                history.slice(0, 8).forEach(h => {
+                    const row = document.createElement('div');
+                    row.className = "p-2.5 rounded-xl bg-black/30 border border-white/5 flex flex-col gap-1";
+                    const badgeColor = h.type === 'verdad' ? 'text-cyan-300' : 'text-rose-300';
+                    row.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold ${badgeColor} uppercase text-[10px] tracking-wider">${h.type} · ${escapeHtml(h.playerName)}</span>
+                            <span class="text-[10px] text-slate-400">${h.skipped ? '⏭️ Paso' : '✅ Cumplido'}</span>
+                        </div>
+                        <p class="text-slate-300 leading-snug">${escapeHtml(h.text)}</p>
+                    `;
+                    historyList.appendChild(row);
+                });
             }
             if (window.lucide) lucide.createIcons();
         }
@@ -1587,32 +1397,39 @@
         }
 
         async function triggerTimePenalty() {
+            if (currentMode === 'local') {
+                if (!localCurrentCard || localCurrentCard.isPenalty) return;
+                const pool = localCurrentCard.categoryKey === 'secreta' ? PENALTIES_DB.secreta : PENALTIES_DB.general;
+                localCurrentCard = {
+                    ...localCurrentCard,
+                    isPenalty: true,
+                    type: 'penalizacion',
+                    categoryLabel: 'Tiempo Agotado',
+                    categoryEmoji: '🚨',
+                    text: pool[Math.floor(Math.random() * pool.length)]
+                };
+                showToast("¡Se acabó el tiempo! Penalización activada", "🚨");
+                renderLocalGameState();
+                return;
+            }
+
             if (!currentRoomData || !currentRoomCode || !currentUser) return;
             const card = currentRoomData.currentCard;
             if (!card || card.isPenalty) return;
-
-            // Solo el jugador del turno o el anfitrión dispara el cambio en Firestore para evitar duplicados
             const isOwnerOrHost = (currentUser.uid === card.playerId) || (currentUser.uid === currentRoomData.hostId);
             if (!isOwnerOrHost) return;
 
-            const isSecretRoom = (currentRoomData.categories || []).includes('secreta') && card.categoryKey === 'secreta';
-            const pool = isSecretRoom ? PENALTIES_DB.secreta : PENALTIES_DB.general;
-            const penaltyText = pool[Math.floor(Math.random() * pool.length)];
-
-            const updatedCard = {
-                ...card,
-                isPenalty: true,
-                type: 'penalizacion',
-                categoryLabel: isSecretRoom ? 'Castigo +18' : 'Tiempo Agotado',
-                categoryEmoji: '🚨',
-                text: penaltyText,
-                originalText: card.text,
-                penalizedAt: Date.now()
-            };
-
-            showToast("¡Se acabó el tiempo! Penalización activada", "🚨");
-            await updateDoc(getRoomDocRef(currentRoomCode), {
-                currentCard: updatedCard,
+            const pool = card.categoryKey === 'secreta' ? PENALTIES_DB.secreta : PENALTIES_DB.general;
+            await roomUpdate(currentRoomCode, {
+                currentCard: {
+                    ...card,
+                    isPenalty: true,
+                    type: 'penalizacion',
+                    categoryLabel: 'Tiempo Agotado',
+                    categoryEmoji: '🚨',
+                    text: pool[Math.floor(Math.random() * pool.length)],
+                    penalizedAt: Date.now()
+                },
                 updatedAt: Date.now()
             });
         }
@@ -1626,52 +1443,57 @@
         }
 
         // ============================================================
-        // 6. ACCIONES DE JUEGO (SINCRONIZADAS EN FIRESTORE)
+        // 7. ACCIONES DE JUEGO (ONLINE + LOCAL)
         // ============================================================
-        function updateSecretCategoryUI() {
-            const emojiEl = document.getElementById('secret-cat-emoji');
-            const badgeEl = document.getElementById('secret-cat-badge');
-            const descEl = document.getElementById('secret-cat-desc');
+        function updateSecretCategoryUI(scope) {
+            const isLocal = scope === 'local';
+            const unlocked = isLocal ? localSecretUnlocked : secretUnlocked;
+            const emojiEl = document.getElementById(isLocal ? 'local-secret-cat-emoji' : 'secret-cat-emoji');
+            const badgeEl = document.getElementById(isLocal ? 'local-secret-cat-badge' : 'secret-cat-badge');
+            const descEl = document.getElementById(isLocal ? 'local-secret-cat-desc' : 'secret-cat-desc');
             if (!emojiEl || !badgeEl || !descEl) return;
-            if (secretUnlocked) {
+
+            if (unlocked) {
                 emojiEl.textContent = '😈';
                 badgeEl.textContent = 'Desbloqueada';
                 badgeEl.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 uppercase';
-                descEl.textContent = 'Categoría exclusiva activa en la sala';
+                descEl.textContent = 'Categoría exclusiva activa';
             } else {
                 emojiEl.textContent = '🔒';
                 badgeEl.textContent = 'Bloqueada';
                 badgeEl.className = 'text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30 uppercase';
-                descEl.textContent = 'Requiere código secreto para desbloquear';
+                descEl.textContent = 'Solo parejas +18 · Clave: pegasus';
             }
         }
 
-        async function unlockSecretCategory() {
-            const input = document.getElementById('secret-code-input');
-            const box = document.getElementById('secret-unlock-box');
-            const cb = document.getElementById('secret-cat-checkbox');
+        async function unlockSecretCategory(scope = 'online') {
+            const isLocal = scope === 'local';
+            const input = document.getElementById(isLocal ? 'local-secret-code-input' : 'secret-code-input');
+            const box = document.getElementById(isLocal ? 'local-secret-unlock-box' : 'secret-unlock-box');
+            const cb = document.getElementById(isLocal ? 'local-secret-cat-checkbox' : 'secret-cat-checkbox');
             const val = (input.value || '').trim().toLowerCase();
+
             if (val === SECRET_CODE) {
-                secretUnlocked = true;
+                if (isLocal) localSecretUnlocked = true;
+                else secretUnlocked = true;
                 input.value = '';
                 box.classList.add('hidden');
                 cb.checked = true;
-                updateSecretCategoryUI();
+                updateSecretCategoryUI(scope);
                 showToast("Categoría secreta desbloqueada", "😈");
-                await toggleCategory();
+                if (!isLocal) await toggleCategory();
             } else {
                 input.value = '';
-                showToast("Clave incorrecta", "🔒");
+                showToast("Clave incorrecta (pista: pegasus)", "🔒");
             }
         }
 
         async function toggleCategory(e) {
             if (!currentRoomCode || !currentUser) return;
             const secretCb = document.getElementById('secret-cat-checkbox');
-            const unlockBox = document.getElementById('secret-unlock-box');
             if (e && e.target === secretCb && secretCb.checked && !secretUnlocked) {
                 secretCb.checked = false;
-                unlockBox.classList.remove('hidden');
+                document.getElementById('secret-unlock-box').classList.remove('hidden');
                 document.getElementById('secret-code-input').focus();
                 return;
             }
@@ -1681,54 +1503,39 @@
                 document.querySelector('.category-toggle[value="divertido"]').checked = true;
                 return;
             }
-            await updateDoc(getRoomDocRef(currentRoomCode), { categories: checked });
+            await roomUpdate(currentRoomCode, { categories: checked });
         }
 
         async function kickPlayer(playerId, playerName) {
             if (!currentRoomCode || !currentRoomData || !currentUser) return;
-            if (currentRoomData.hostId !== currentUser.uid) {
-                return showToast("Solo el anfitrión puede sacar jugadores", "🔒");
-            }
+            if (currentRoomData.hostId !== currentUser.uid) return showToast("Solo el anfitrión puede sacar jugadores", "🔒");
             const players = (currentRoomData.players || []).filter(p => p.id !== playerId);
-            await updateDoc(getRoomDocRef(currentRoomCode), {
-                players,
-                updatedAt: Date.now()
-            });
+            await roomUpdate(currentRoomCode, { players, updatedAt: Date.now() });
             showToast(`${playerName} fue expulsado de la sala`, "🚪");
         }
 
         async function startGame() {
             if (!currentRoomCode || !currentUser) return;
             const checked = Array.from(document.querySelectorAll('.category-toggle:checked')).map(cb => cb.value);
-            const categories = checked.length > 0 ? checked : ['divertido'];
-            await updateDoc(getRoomDocRef(currentRoomCode), {
+            await roomUpdate(currentRoomCode, {
                 status: 'playing',
-                categories,
+                categories: checked.length > 0 ? checked : ['divertido'],
                 turnIndex: 0,
                 currentCard: null,
                 updatedAt: Date.now()
             });
         }
 
-        async function pickCard(type) {
-            if (!currentRoomData || !currentRoomCode || !currentUser) return;
+        function buildCard(type, categories, customPool, turnPlayer) {
             const finalType = type === 'random' ? (Math.random() < 0.5 ? 'verdad' : 'reto') : type;
-
-            const cats = currentRoomData.categories && currentRoomData.categories.length > 0
-                ? currentRoomData.categories
-                : ['divertido'];
-            const customPool = (currentRoomData.customPrompts || []).filter(p => p.type === finalType);
+            const matchingCustom = (customPool || []).filter(p => p.type === finalType);
 
             let cardMeta;
-            if (customPool.length > 0 && Math.random() < 0.35) {
-                const chosen = customPool[Math.floor(Math.random() * customPool.length)];
-                cardMeta = {
-                    categoryKey: 'custom',
-                    categoryLabel: 'Personalizada',
-                    categoryEmoji: '⭐',
-                    text: chosen.text
-                };
+            if (matchingCustom.length > 0 && Math.random() < 0.35) {
+                const chosen = matchingCustom[Math.floor(Math.random() * matchingCustom.length)];
+                cardMeta = { categoryKey: 'custom', categoryLabel: 'Personalizada', categoryEmoji: '⭐', text: chosen.text };
             } else {
+                const cats = categories && categories.length > 0 ? categories : ['divertido'];
                 const chosenCatKey = cats[Math.floor(Math.random() * cats.length)];
                 const catObj = PROMPTS_DB[chosenCatKey] || PROMPTS_DB.divertido;
                 const pool = catObj[finalType];
@@ -1740,47 +1547,57 @@
                 };
             }
 
-            const players = currentRoomData.players || [];
-            const turnPlayer = players[(currentRoomData.turnIndex || 0) % players.length];
-
-            const card = {
+            return {
                 type: finalType,
                 ...cardMeta,
                 playerName: turnPlayer.name,
                 playerId: turnPlayer.id,
                 createdAt: Date.now()
             };
+        }
 
-            await updateDoc(getRoomDocRef(currentRoomCode), {
-                currentCard: card,
-                updatedAt: Date.now()
-            });
+        async function pickCard(type) {
+            if (currentMode === 'local') {
+                const turnPlayer = localPlayers[localTurnIndex % localPlayers.length];
+                localCurrentCard = buildCard(type, getLocalCategories(), loadCustomPromptsLocal(), turnPlayer);
+                renderLocalGameState();
+                return;
+            }
+            if (!currentRoomData || !currentRoomCode || !currentUser) return;
+            const players = currentRoomData.players || [];
+            const turnPlayer = players[(currentRoomData.turnIndex || 0) % players.length];
+            const card = buildCard(type, currentRoomData.categories, currentRoomData.customPrompts, turnPlayer);
+            await roomUpdate(currentRoomCode, { currentCard: card, updatedAt: Date.now() });
         }
 
         async function advanceTurn(skipped = false) {
+            if (currentMode === 'local') {
+                const idx = localTurnIndex % localPlayers.length;
+                if (!skipped && localPlayers[idx]) {
+                    localPlayers[idx].score = (localPlayers[idx].score || 0) + 1;
+                }
+                if (localCurrentCard) {
+                    localHistory.unshift({ ...localCurrentCard, skipped, completedAt: Date.now() });
+                }
+                localCurrentCard = null;
+                localTurnIndex = (idx + 1) % localPlayers.length;
+                renderLocalGameState();
+                return;
+            }
+
             if (!currentRoomData || !currentRoomCode || !currentUser) return;
             const players = Array.isArray(currentRoomData.players) ? [...currentRoomData.players] : [];
             if (players.length === 0) return;
 
             const turnIdx = (currentRoomData.turnIndex || 0) % players.length;
-            if (!skipped && players[turnIdx]) {
-                players[turnIdx].score = (players[turnIdx].score || 0) + 1;
-            }
+            if (!skipped && players[turnIdx]) players[turnIdx].score = (players[turnIdx].score || 0) + 1;
 
             const newHistory = Array.isArray(currentRoomData.history) ? [...currentRoomData.history] : [];
-            if (currentRoomData.currentCard) {
-                newHistory.unshift({
-                    ...currentRoomData.currentCard,
-                    skipped,
-                    completedAt: Date.now()
-                });
-            }
+            if (currentRoomData.currentCard) newHistory.unshift({ ...currentRoomData.currentCard, skipped, completedAt: Date.now() });
 
-            const nextIndex = (turnIdx + 1) % players.length;
-
-            await updateDoc(getRoomDocRef(currentRoomCode), {
+            await roomUpdate(currentRoomCode, {
                 players,
-                turnIndex: nextIndex,
+                turnIndex: (turnIdx + 1) % players.length,
                 currentCard: null,
                 history: newHistory.slice(0, 15),
                 updatedAt: Date.now()
@@ -1796,11 +1613,10 @@
 
             const newPrompt = { type, text, author: localPlayerName || "Jugador" };
             saveCustomPromptLocal(newPrompt);
-
             const list = Array.isArray(currentRoomData.customPrompts) ? [...currentRoomData.customPrompts] : [];
             list.push(newPrompt);
             input.value = "";
-            await updateDoc(getRoomDocRef(currentRoomCode), { customPrompts: list });
+            await roomUpdate(currentRoomCode, { customPrompts: list });
             showToast("Carta guardada y agregada a la sala", "⭐");
         }
 
@@ -1813,7 +1629,7 @@
             const chat = Array.isArray(currentRoomData.chat) ? [...currentRoomData.chat] : [];
             chat.push({ sender: localPlayerName || "Alguien", text, at: Date.now() });
             input.value = "";
-            await updateDoc(getRoomDocRef(currentRoomCode), { chat: chat.slice(-30) });
+            await roomUpdate(currentRoomCode, { chat: chat.slice(-30) });
         }
 
         function compressImageToDataUrl(file, maxWidth = 480, quality = 0.65) {
@@ -1842,42 +1658,36 @@
             const file = e.target.files && e.target.files[0];
             e.target.value = "";
             if (!file || !currentRoomCode || !currentRoomData || !currentUser) return;
-            if (!file.type.startsWith('image/')) {
-                return showToast("Por favor selecciona una imagen válida", "⚠️");
-            }
+            if (!file.type.startsWith('image/')) return showToast("Por favor selecciona una imagen válida", "⚠️");
             try {
                 showToast("Enviando imagen...", "📷");
                 const dataUrl = await compressImageToDataUrl(file);
                 const chat = Array.isArray(currentRoomData.chat) ? [...currentRoomData.chat] : [];
                 chat.push({ sender: localPlayerName || "Alguien", text: "", image: dataUrl, at: Date.now() });
-                await updateDoc(getRoomDocRef(currentRoomCode), { chat: chat.slice(-20) });
+                await roomUpdate(currentRoomCode, { chat: chat.slice(-20) });
             } catch (err) {
                 console.error("Error enviando imagen:", err);
                 showToast("No se pudo enviar la imagen", "⚠️");
             }
         }
 
-        async function sendReaction(emoji) {
-            if (!currentRoomCode || !currentUser) return;
-            const reactionObj = {
-                id: `${Date.now()}-${Math.random()}`,
-                emoji,
-                sender: localPlayerName || "Alguien"
-            };
-            await updateDoc(getRoomDocRef(currentRoomCode), {
-                lastReaction: reactionObj
-            });
-        }
-
-        function spawnFloatingEmoji(emoji, sender) {
+        function spawnFloatingEmoji(emoji) {
             const layer = document.getElementById('reactions-layer');
             const el = document.createElement('div');
             el.className = "floating-emoji flex flex-col items-center";
-            const leftPos = 15 + Math.random() * 70;
-            el.style.left = `${leftPos}%`;
+            el.style.left = `${15 + Math.random() * 70}%`;
             el.innerHTML = `<span>${emoji}</span>`;
             layer.appendChild(el);
             setTimeout(() => el.remove(), 2700);
+        }
+
+        async function sendReaction(emoji) {
+            spawnFloatingEmoji(emoji);
+            if (currentMode === 'online' && currentRoomCode) {
+                const reactionObj = { id: `${Date.now()}-${Math.random()}`, emoji, sender: localPlayerName || "Alguien" };
+                lastReactionId = reactionObj.id;
+                await roomUpdate(currentRoomCode, { lastReaction: reactionObj });
+            }
         }
 
         function copyRoomCode() {
@@ -1900,13 +1710,52 @@
         }
 
         // ============================================================
-        // 7. EVENT LISTENERS
+        // 8. EVENT LISTENERS
         // ============================================================
+        document.getElementById('mode-card-online').addEventListener('click', () => selectPendingMode('online'));
+        document.getElementById('mode-card-local').addEventListener('click', () => selectPendingMode('local'));
+        document.getElementById('btn-continue-mode').addEventListener('click', continueFromModeMenu);
+
+        document.querySelectorAll('.btn-back-to-menu').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+                stopCardTimer();
+                currentRoomCode = null;
+                showScreen('screen-mode-menu');
+            });
+        });
+
+        document.getElementById('btn-add-local-player').addEventListener('click', addLocalPlayer);
+        document.getElementById('local-player-name').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); addLocalPlayer(); }
+        });
+        document.getElementById('btn-start-local-game').addEventListener('click', startLocalGame);
+
+        document.querySelectorAll('.local-category-toggle').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const secretCb = document.getElementById('local-secret-cat-checkbox');
+                if (e.target === secretCb && secretCb.checked && !localSecretUnlocked) {
+                    secretCb.checked = false;
+                    document.getElementById('local-secret-unlock-box').classList.remove('hidden');
+                    document.getElementById('local-secret-code-input').focus();
+                }
+            });
+        });
+        document.getElementById('btn-local-unlock-secret').addEventListener('click', () => unlockSecretCategory('local'));
+        document.getElementById('btn-local-cancel-secret').addEventListener('click', () => {
+            document.getElementById('local-secret-unlock-box').classList.add('hidden');
+            document.getElementById('local-secret-code-input').value = '';
+        });
+
         document.getElementById('btn-create-room').addEventListener('click', createRoom);
         document.getElementById('btn-join-room').addEventListener('click', joinRoom);
         document.getElementById('btn-copy-code').addEventListener('click', copyRoomCode);
         document.getElementById('btn-leave-lobby').addEventListener('click', leaveRoomLocal);
         document.getElementById('btn-start-game').addEventListener('click', startGame);
+
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+            btn.addEventListener('click', () => sendReaction(btn.dataset.emoji));
+        });
 
         document.getElementById('btn-pick-truth').addEventListener('click', () => pickCard('verdad'));
         document.getElementById('btn-pick-dare').addEventListener('click', () => pickCard('reto'));
@@ -1915,24 +1764,24 @@
         document.getElementById('btn-next-turn').addEventListener('click', () => advanceTurn(false));
 
         document.getElementById('btn-game-to-lobby').addEventListener('click', async () => {
+            if (currentMode === 'local') {
+                stopCardTimer();
+                renderLocalPlayersList();
+                showScreen('screen-local-setup');
+                return;
+            }
             if (!currentRoomCode) return;
-            await updateDoc(getRoomDocRef(currentRoomCode), { status: 'lobby', currentCard: null });
+            await roomUpdate(currentRoomCode, { status: 'lobby', currentCard: null });
         });
 
-        document.querySelectorAll('.category-toggle').forEach(cb => {
-            cb.addEventListener('change', toggleCategory);
-        });
-
-        document.getElementById('btn-unlock-secret').addEventListener('click', unlockSecretCategory);
+        document.querySelectorAll('.category-toggle').forEach(cb => cb.addEventListener('change', toggleCategory));
+        document.getElementById('btn-unlock-secret').addEventListener('click', () => unlockSecretCategory('online'));
         document.getElementById('btn-cancel-secret').addEventListener('click', () => {
             document.getElementById('secret-unlock-box').classList.add('hidden');
             document.getElementById('secret-code-input').value = '';
         });
         document.getElementById('secret-code-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                unlockSecretCategory();
-            }
+            if (e.key === 'Enter') { e.preventDefault(); unlockSecretCategory('online'); }
         });
 
         document.getElementById('btn-add-custom').addEventListener('click', addCustomPrompt);
@@ -1940,7 +1789,10 @@
         document.getElementById('chat-camera-input').addEventListener('change', sendChatImage);
         document.getElementById('chat-image-input').addEventListener('change', sendChatImage);
 
-        // Iniciar inmediatamente al cargar el módulo (no esperar a window.load)
+        document.getElementById('image-lightbox').addEventListener('click', function () {
+            this.classList.add('hidden');
+        });
+
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initApp);
         } else {
