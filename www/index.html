@@ -101,9 +101,32 @@
 
         <!-- Cabecera / Logo -->
         <header class="text-center mb-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-semibold text-pink-300 mb-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-semibold text-pink-300 mb-3">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 MULTIJUGADOR EN VIVO
+            </div>
+            <!-- Logo SVG Verdad o Reto -->
+            <div class="flex justify-center mb-2">
+                <div class="relative flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500/20 via-purple-500/20 to-rose-500/20 border border-white/15 shadow-2xl shadow-pink-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="w-14 h-14 drop-shadow-lg">
+                        <defs>
+                            <linearGradient id="gradTruth" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22d3ee" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                            <linearGradient id="gradDare" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fb7185" />
+                                <stop offset="100%" stop-color="#f97316" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Burbuja / Verdad (izquierda) -->
+                        <path d="M12 24C12 16.268 18.268 10 26 10H38C45.732 10 52 16.268 52 24V34C52 41.732 45.732 48 38 48H28L16 56V46.3C13.5 43.3 12 39 12 34V24Z" fill="url(#gradTruth)" opacity="0.95"/>
+                        <text x="32" y="37" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="24">?</text>
+                        <!-- Llama / Reto (derecha superpuesta) -->
+                        <path d="M51 24C54 29 63 34.5 63 45.5C63 54.6 56.2 61 48 61C40.5 61 35 55.4 35 48.2C35 43.3 37.8 39.2 41 36.5C40.8 40 42.6 42.2 44.5 42.5C43.5 36 47 29.5 51 24Z" fill="url(#gradDare)" stroke="#14081f" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M48 56C51.2 56 53.5 53.6 53.5 50.4C53.5 47.4 51.3 45.2 49.5 43.2C48.1 45.3 46.5 46.8 45.5 48.8C44.5 51.2 45.4 56 48 56Z" fill="#fde047"/>
+                    </svg>
+                </div>
             </div>
             <h1 class="text-4xl font-black tracking-tight bg-gradient-to-r from-cyan-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">
                 Verdad o Reto
@@ -239,6 +262,35 @@
                         </div>
                         <input type="checkbox" value="parejas" class="category-toggle w-5 h-5 accent-pink-500 rounded" checked>
                     </label>
+
+                    <label id="secret-cat-label" class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-purple-500/30 cursor-pointer hover:border-purple-400/60 transition">
+                        <div class="flex items-center gap-3">
+                            <span id="secret-cat-emoji" class="text-2xl">🔒</span>
+                            <div>
+                                <div class="font-bold text-sm text-purple-200 flex items-center gap-1.5">
+                                    Secreta / Exclusiva (+18)
+                                    <span id="secret-cat-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30 uppercase">Bloqueada</span>
+                                </div>
+                                <div id="secret-cat-desc" class="text-xs text-slate-400">Solo parejas +18 · Requiere código secreto</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" value="secreta" id="secret-cat-checkbox" class="category-toggle w-5 h-5 accent-purple-500 rounded">
+                    </label>
+                </div>
+
+                <!-- Mini modal inline para pedir el código secreto -->
+                <div id="secret-unlock-box" class="hidden mt-3 p-3.5 rounded-2xl bg-purple-950/50 border border-purple-400/40 flex flex-col gap-2">
+                    <label for="secret-code-input" class="text-xs font-bold text-purple-200">Ingresa la clave secreta:</label>
+                    <div class="flex gap-2">
+                        <input type="password" id="secret-code-input" placeholder="•••••••" autocomplete="off"
+                            class="flex-1 px-3 py-2 rounded-xl bg-black/50 border border-purple-400/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+                        <button type="button" id="btn-unlock-secret" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+                            Desbloquear
+                        </button>
+                        <button type="button" id="btn-cancel-secret" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold transition">
+                            Cancelar
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -403,40 +455,44 @@
                     <p class="text-slate-500 text-center py-1">Saluda o comenta las respuestas aquí...</p>
                 </div>
                 <form id="chat-form" class="flex items-center gap-2">
-                    <label for="chat-image-input" title="Enviar imagen"
+                    <label for="chat-camera-input" title="Tomar foto con la cámara"
+                        class="p-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 active:scale-95 transition text-pink-300 cursor-pointer flex items-center justify-center shrink-0">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                    </label>
+                    <input type="file" id="chat-camera-input" accept="image/*" capture="environment" class="hidden">
+                    <label for="chat-image-input" title="Enviar imagen de la galería"
                         class="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-cyan-300 cursor-pointer flex items-center justify-center shrink-0">
                         <i data-lucide="image" class="w-4 h-4"></i>
                     </label>
                     <input type="file" id="chat-image-input" accept="image/*" class="hidden">
+                    <button type="button" id="btn-chat-audio" title="Grabar nota de voz (máx. 15s)"
+                        class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 transition text-amber-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="mic" class="w-4 h-4"></i>
+                    </button>
                     <input type="text" id="chat-input" maxlength="100" placeholder="Escribe un mensaje..."
                         class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
                     <button type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition shrink-0">
                         Enviar
                     </button>
                 </form>
-            </div>
-
-            <!-- Modal para ver imágenes en grande -->
-            <div id="image-lightbox" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
-                <img id="lightbox-img" src="" alt="Imagen ampliada" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border border-white/20">
-            </div>
-
-            <!-- Barra flotante inferior de Reacciones en Vivo -->
-            <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-md z-40">
-                <div class="glass-panel rounded-full px-3 py-2 flex items-center justify-between shadow-2xl border border-white/20 bg-black/50">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 pl-2">Reaccionar</span>
-                    <div class="flex items-center gap-1.5">
-                        <button data-emoji="😂" class="btn-react text-xl w-10 h-10 rounded-full hover:bg-white/15 active:scale-125 transition flex items-center justify-center">😂</button>
-                        <button data-emoji="🔥" class="btn-react text-xl w-10 h-10 rounded-full hover:bg-white/15 active:scale-125 transition flex items-center justify-center">🔥</button>
-                        <button data-emoji="😱" class="btn-react text-xl w-10 h-10 rounded-full hover:bg-white/15 active:scale-125 transition flex items-center justify-center">😱</button>
-                        <button data-emoji="❤️" class="btn-react text-xl w-10 h-10 rounded-full hover:bg-white/15 active:scale-125 transition flex items-center justify-center">❤️</button>
-                        <button data-emoji="👏" class="btn-react text-xl w-10 h-10 rounded-full hover:bg-white/15 active:scale-125 transition flex items-center justify-center">👏</button>
-                    </div>
+                <div id="audio-recording-bar" class="hidden mt-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs text-rose-200">
+                    <span class="flex items-center gap-2 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                        Grabando audio... <span id="audio-rec-time">0s</span>/15s
+                    </span>
+                    <button type="button" id="btn-stop-audio" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition">
+                        Detener y enviar
+                    </button>
                 </div>
             </div>
 
         </section>
 
+    </div>
+
+    <!-- Modal Lightbox para ver imágenes del chat en grande -->
+    <div id="image-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+        <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[90vh] rounded-2xl border border-white/20 shadow-2xl object-contain">
     </div>
 
     <!-- Script Principal con Firebase Firestore en Tiempo Real -->
@@ -462,7 +518,74 @@
                     "¿Qué es lo más raro que has buscado en Google en los últimos días?",
                     "¿Alguna vez te reíste en un momento súper serio donde no debías?",
                     "¿Cuál es la compra más inútil que has hecho por impulso?",
-                    "¿Qué es lo primero que haces apenas te despiertas por la mañana?"
+                    "¿Qué es lo primero que haces apenas te despiertas por la mañana?",
+                    "¿Cuál es el apodo más vergonzoso que te han puesto en tu vida?",
+                    "¿Alguna vez fingiste estar dormido/a para no hablar con alguien o evitar hacer algo?",
+                    "¿Qué cosa completamente infantil sigues haciendo en secreto?",
+                    "¿Cuál ha sido tu peor corte de pelo o cambio de look?",
+                    "¿Alguna vez saludaste con entusiasmo a alguien que no te estaba saludando a ti?",
+                    "¿Qué canción te sabes entera y cantarías a grito herido en un karaoke?",
+                    "¿Cuál es la excusa más creativa que has inventado para llegar tarde?",
+                    "Si tuvieras que comer una sola comida por el resto de tu vida, ¿cuál sería?",
+                    "¿Qué es lo más tonto que has hecho por no leer las instrucciones?",
+                    "¿Alguna vez has hablado solo/a en voz alta y alguien te descubrió?",
+                    "¿Cuál es tu talento más inútil pero del que te sientes orgulloso/a?",
+                    "¿Qué es lo más raro que tienes guardado en tu galería de fotos ahora mismo?",
+                    "¿Alguna vez te has quedado dormido/a en un lugar súper inapropiado?",
+                    "Si pudieras cambiar de vida con alguien de esta sala por un día, ¿con quién sería?",
+                    "¿Cuál es la película que todo el mundo ama pero a ti te parece aburridísima?",
+                    "¿Qué es algo que te da muchísimo miedo aunque sepas que es ridículo?",
+                    "¿Cuál es la historia más graciosa de cuando eras niño/a?",
+                    "¿Qué es lo más raro que has comido por curiosidad o por hambre?",
+                    "¿Alguna vez te has reído tan fuerte que te dio dolor de estómago o te salió algo por la nariz?",
+                    "¿Qué palabra siempre pronuncias mal o te cuesta escribir?",
+                    "¿Alguna vez entraste al baño equivocado por distracción?",
+                    "¿Cuál es el sueño más absurdo y sin sentido que recuerdas haber tenido?",
+                    "¿Qué cosa compraste por internet y te llegó completamente diferente a la foto?",
+                    "¿Alguna vez te tropezaste en público y fingiste que no pasó nada o te pusiste a trotar?",
+                    "¿Cuál es tu excusa favorita cuando no quieres contestar una llamada?",
+                    "¿Qué es lo más vergonzoso que has hecho frente a alguien que te caía bien?",
+                    "¿Alguna vez le pusiste nombre a un objeto inanimado (carro, planta, peluche)?",
+                    "¿Cuál es la serie que viste de maratón aunque te arrepentiste al final?",
+                    "¿Alguna vez te quedaste sin papel higiénico en un lugar ajeno? ¿Cómo lo resolviste?",
+                    "¿Qué es lo más raro que has hecho cuando estás completamente solo/a en casa?",
+                    "¿Cuál es tu teoría conspirativa favorita o la más graciosa que has oído?",
+                    "¿Alguna vez le enviaste un meme a la persona sobre la que trataba el meme?",
+                    "¿Qué sonido o ruido cotidiano te pone los pelos de punta?",
+                    "¿Cuál es la moda del pasado que usaste y ahora te da muchísima vergüenza ver en fotos?",
+                    "¿Alguna vez te dormiste con la boca abierta y babeaste en público (bus, clase, oficina)?",
+                    "¿Qué es lo más tonto por lo que has llorado?",
+                    "¿Si fueras un fantasma, a quién asustarías primero solo por diversión?",
+                    "¿Cuál es tu superhéroe favorito y qué poder completamente inútil pedirías?",
+                    "¿Alguna vez inventaste una historia para parecer más interesante?",
+                    "¿Qué es lo más largo que has durado sin bañarte en vacaciones o fines de semana?",
+                    "¿Alguna vez te reíste de un chiste que no entendiste solo para no quedar mal?",
+                    "¿Cuál es tu comida de madrugada favorita cuando nadie te ve?",
+                    "¿Qué es lo más extraño que has encontrado en el suelo o en tu bolsillo?",
+                    "¿Alguna vez te chocaste con una puerta de vidrio creyendo que estaba abierta?",
+                    "¿Cuál es el video de YouTube o TikTok más random que te hace reír siempre?",
+                    "¿Qué personaje de caricatura se parece más a tu personalidad?",
+                    "¿Alguna vez cantaste a todo pulmón con audífonos puestos sin darte cuenta de que alguien te oía?",
+                    "¿Cuál es tu mayor 'manía' de limpieza o de orden (o desorden)?",
+                    "¿Qué es lo más tonto que has roto en casa de otra persona?",
+                    "¿Alguna vez te olvidaste del nombre de alguien justo después de que se presentó?",
+                    "¿Cuál es el regalo más raro o feo que has recibido en tu vida?",
+                    "¿Si tu vida tuviera una canción de fondo cada vez que entras a un cuarto, cuál sería?",
+                    "¿Alguna vez te hiciste el/la enfermo/a para no ir a estudiar o trabajar?",
+                    "¿Qué es lo primero que harías si ganaras un millón de dólares hoy mismo?",
+                    "¿Cuál es la foto más vieja que tienes en tu teléfono?",
+                    "¿Alguna vez te peleaste con una máquina expendedora o un cajero automático?",
+                    "¿Qué cosa crees que haces súper bien pero tus amigos dicen que no?",
+                    "¿Cuál es tu récord de horas seguidas viendo una pantalla?",
+                    "¿Alguna vez se te cayó el celular en la cara estando acostado/a?",
+                    "¿Qué es lo más vergonzoso que aparece en tu autocompletar del navegador?",
+                    "¿Si pudieras hablar con un animal por 5 minutos, qué le preguntarías?",
+                    "¿Cuál es la peor comida que has intentado cocinar?",
+                    "¿Alguna vez saludaste a un espejo o a tu propio reflejo?",
+                    "¿Qué es lo más extraño que coleccionaste de niño/a?",
+                    "¿Cuál es el chiste más malo que igual siempre te hace reír?",
+                    "¿Alguna vez te subiste al transporte equivocado y terminaste lejísimos?",
+                    "¿Cuál es tu emoji más usado recientemente?"
                 ],
                 reto: [
                     "Manda un audio al grupo (o a tu pareja) hablando con acento argentino, español o mexicano durante 10 segundos.",
@@ -470,7 +593,71 @@
                     "Haz tu mejor imitación de un famoso o de alguien de la sala en un audio de 10 segundos.",
                     "Escribe con el codo un mensaje corto en el chat del grupo y mándalo tal como salga.",
                     "Toma un vaso de agua sin usar las manos (manda prueba en foto o video rápido).",
-                    "Cambia tu estado de WhatsApp por una frase graciosa que el grupo elija durante 30 minutos."
+                    "Cambia tu estado de WhatsApp por una frase graciosa que el grupo elija durante 30 minutos.",
+                    "Manda un audio cantando el coro de una canción infantil con voz dramática de ópera.",
+                    "Envía una foto de tu cara más fea o graciosa (sin filtros).",
+                    "Manda un audio diciendo un trabalenguas rápido sin equivocarte; si fallas, inténtalo de nuevo.",
+                    "Escribe una frase en el chat usando solo emojis y deja que los demás adivinen qué significa.",
+                    "Manda una foto de lo primero que haya a tu izquierda ahora mismo.",
+                    "Habla como robot en un audio de 10 segundos contando qué hiciste hoy.",
+                    "Envía una captura de tu pantalla de inicio del teléfono tal cual está.",
+                    "Manda un audio imitando el sonido de 3 animales diferentes seguidos.",
+                    "Escribe tu nombre completo en el chat con la nariz y envíalo.",
+                    "Toma una foto artística de tus zapatos o pies y mándala al chat.",
+                    "Manda un audio riéndote como villano de película durante 8 segundos.",
+                    "Envía una foto de lo que hay dentro de tu nevera en este momento.",
+                    "Manda un audio presentando el clima como si fueras reportero de noticias muy emocionado.",
+                    "Escribe un poema de 4 líneas sobre el último jugador que habló en el chat.",
+                    "Manda una selfie guiñando un ojo y sacando la lengua.",
+                    "Graba un audio de 10 segundos hablando en cámara lenta.",
+                    "Envía una foto del objeto más raro que tengas en tu habitación.",
+                    "Manda un audio narrando en modo partido de fútbol lo que estás haciendo ahora mismo.",
+                    "Escribe en el chat una palabra al revés y haz que todos la adivinen.",
+                    "Manda una foto de tu mano haciendo la pose más dramática posible.",
+                    "Envía un audio diciendo 'hola, soy un pato muy elegante' con voz súper seria.",
+                    "Manda una foto de tu techo o lámpara ahora mismo.",
+                    "Graba un audio susurrando como en un video ASMR qué cenaste o qué vas a cenar.",
+                    "Manda una selfie con una cuchara en la nariz (o sobre la cabeza).",
+                    "Envía una captura de los últimos 5 emojis que usaste.",
+                    "Manda un audio imitando a un comentarista de documentales de naturaleza.",
+                    "Escribe una frase en el chat sin usar la letra 'A'.",
+                    "Manda una foto de tu cama o sofá ahora mismo (sin ordenarlo antes).",
+                    "Envía un audio diciendo el abecedario de la A a la M lo más rápido posible.",
+                    "Manda una foto de tu bebida o botella de agua actual.",
+                    "Graba un audio haciendo un comercial de TV vendiendo una almohada.",
+                    "Envía una selfie intentando tocarte la nariz con la lengua.",
+                    "Manda un audio estornudando de mentira lo más exagerado posible.",
+                    "Escribe en el chat 3 cosas buenas del jugador que tiene el siguiente turno.",
+                    "Manda una foto de tus medias/calcetines actuales.",
+                    "Envía un audio imitando el tono de espera de una llamada telefónica.",
+                    "Manda una foto del último libro, cuaderno o objeto que tocaste.",
+                    "Graba un audio diciendo 'me gusta el pan con mantequilla' en 3 tonos emocionales distintos.",
+                    "Envía una selfie fingiendo que estás llorando por un drama de telenovela.",
+                    "Manda un audio imitando a un pirata pidiendo pizza.",
+                    "Escribe en el chat un dato curioso inventado pero que suene muy real.",
+                    "Manda una foto de tu vista desde la ventana en este momento.",
+                    "Graba un audio contando hasta 20 en dos respiraciones.",
+                    "Envía una selfie haciendo cara de sorpresa extrema.",
+                    "Manda un audio diciendo una frase motivacional súper exagerada.",
+                    "Escribe una receta absurda de cocina con 3 ingredientes aleatorios.",
+                    "Manda una foto de tu teclado o pantalla de PC/TV.",
+                    "Envía un audio tarareando una canción famosa para que el grupo la adivine.",
+                    "Manda una selfie con gafas de sol o cualquier cosa que sirva de sombrero.",
+                    "Graba un audio imitando a un GPS dando direcciones hacia la cocina.",
+                    "Escribe un mensaje en el chat solo con palabras que empiecen con la letra 'M'.",
+                    "Manda una foto de tu reloj o la hora en otro dispositivo.",
+                    "Envía un audio imitando el sonido de un carro encendiendo y acelerando.",
+                    "Manda una selfie sonriendo sin mostrar los dientes.",
+                    "Graba un audio hablando como si tuvieras la nariz tapada durante 10 segundos.",
+                    "Envía una captura de tu porcentaje de batería actual.",
+                    "Manda una foto de un objeto de color azul que esté cerca de ti.",
+                    "Graba un audio presentando a la siguiente persona del turno como si fuera una celebridad.",
+                    "Escribe un chiste corto en el chat; si nadie se ríe, manda otro.",
+                    "Manda una selfie haciendo 'pato' (trompita) muy exagerado.",
+                    "Envía un audio diciendo 'sí' de 5 formas distintas (dudoso, feliz, molesto, sorprendido, coqueto).",
+                    "Manda una foto de tu rincón favorito de tu casa.",
+                    "Graba un audio leyendo un mensaje anterior del chat con voz de misterio.",
+                    "Envía una selfie con un objeto cualquiera equilibrado en tu cabeza."
                 ]
             },
             picante: {
@@ -483,14 +670,141 @@
                     "¿Alguna vez has revisado el teléfono de alguien a escondidas?",
                     "¿Cuál es tu secreto mejor guardado que casi nadie de los presentes sabe?",
                     "¿Alguna vez has enviado un mensaje comprometido a la persona equivocada?",
-                    "¿Has tenido algún sueño subido de tono con alguien que conoces?"
+                    "¿Has tenido algún sueño subido de tono con alguien que conoces?",
+                    "¿Cuál ha sido el lugar más arriesgado o raro donde te has besado con alguien?",
+                    "¿Alguna vez le has mentido a un/a ex sobre tus sentimientos para no herirlo/a?",
+                    "¿Quién de tus contactos es la persona más tóxica a la que igual le respondes?",
+                    "¿Alguna vez has stalkeado a alguien en redes y se te ha escapado un 'me gusta' viejo?",
+                    "¿Qué es lo más atrevido que has hecho estando un poco pasado/a de copas?",
+                    "¿Has vuelto a hablar con un/a ex a escondidas de tus amigos?",
+                    "¿Cuál es tu mayor red flag en una relación (y cuál es la tuya propia)?",
+                    "¿Alguna vez te has arrepentido de rechazar a alguien?",
+                    "¿Qué es lo más locamente espontáneo que has hecho por alguien que te gustaba?",
+                    "¿Alguna vez has besado a dos personas diferentes el mismo día?",
+                    "¿A quién de tu lista de 'mejores amigos' en Instagram ocultarías tus historias hoy?",
+                    "¿Cuál es la mentira más grande que has dicho en una cita para impresionar?",
+                    "¿Alguna vez te han atrapado haciendo algo que no debías?",
+                    "¿Qué es algo que te prende o te gusta muchísimo pero te da pena admitir?",
+                    "¿Has fingido que te gustaba un regalo o una comida para quedar bien?",
+                    "¿Cuál es el rumor más falso o loco que has escuchado sobre ti?",
+                    "¿De qué ex pareja te costó más trabajo olvidarte?",
+                    "¿Cuál ha sido tu momento más atrevido en una fiesta?",
+                    "¿Alguna vez te has sentido atraído/a por un profesor/a, jefe o colega?",
+                    "¿Qué es lo más rápido que te has enamorado o ilusionado de alguien?",
+                    "¿Alguna vez has ghosteado a alguien sin dar explicaciones? ¿Por qué?",
+                    "¿Cuál es el mensaje más picante o coqueto que has enviado en tu vida?",
+                    "¿Alguna vez has mentido sobre tu edad para caerle bien a alguien?",
+                    "¿Qué es algo que jamás perdonarías en una relación?",
+                    "¿Alguna vez te has quedado a dormir en casa de alguien que apenas conocías?",
+                    "¿Has tenido alguna relación o amorío secreto que nadie supo nunca?",
+                    "¿Qué es lo primero que miras en el perfil de alguien que te atrae?",
+                    "¿Alguna vez te han pillado mintiendo con las manos en la masa?",
+                    "¿Cuál es tu fantasía o cita más atrevida que aún no has cumplido?",
+                    "¿Alguna vez has sentido celos de un amigo/a por cómo le hablaba a tu crush?",
+                    "¿Has usado alguna app de citas? ¿Cuál fue tu experiencia más loca?",
+                    "¿Cuál es la parte del cuerpo que más te cuesta ignorar en alguien atractivo?",
+                    "¿Alguna vez te has arrepentido de enviar una foto o video apenas le diste enviar?",
+                    "¿Qué es lo más impulsivo que has hecho por celos?",
+                    "¿Alguna vez le has caído mal a los amigos o familia de tu pareja/crush?",
+                    "¿Cuál fue tu peor 'bateo' o rechazo amoroso?",
+                    "¿Alguna vez has besado a alguien por un reto o apuesta?",
+                    "¿Qué es lo más raro que alguien te ha pedido en una cita o relación?",
+                    "¿Alguna vez has fingido no ver a alguien en la calle para evitar saludar?",
+                    "¿Has mantenido contacto con alguien solo porque te gustaba la atención que te daba?",
+                    "¿Cuál es el secreto que le contarías a tu mejor amigo/a pero nunca a tus padres?",
+                    "¿Alguna vez te has enamorado de alguien que no era correspondido?",
+                    "¿Qué es lo más coqueto que te han dicho y que te dejó sin palabras?",
+                    "¿Alguna vez has revisado los chats archivados de alguien?",
+                    "¿Has tenido que borrar conversaciones por miedo a que alguien las viera?",
+                    "¿Cuál es tu tipo de beso favorito?",
+                    "¿Alguna vez te ha gustado una persona mucho mayor o mucho menor que tú?",
+                    "¿Qué es algo que te desenamora al instante en una primera cita?",
+                    "¿Alguna vez has llorado por alguien que ni siquiera era tu pareja oficial?",
+                    "¿Cuál ha sido la broma más pesada que te han hecho (o que hiciste)?",
+                    "¿Alguna vez te has quedado con ganas de besar a alguien y no te atreviste?",
+                    "¿Qué es lo más atrevido que tienes en tu lista de deseos?",
+                    "¿Alguna vez has coqueteado con alguien solo para conseguir algo gratis?",
+                    "¿Cuál es la historia más loca que tienes en una discoteca o bar?",
+                    "¿Alguna vez te han mandado un mensaje de texto a las 3 a.m. que cambió todo?",
+                    "¿Has tenido un crush con un personaje ficticio? ¿Quién?",
+                    "¿Cuál es el cumplido más picante que has recibido?",
+                    "¿Alguna vez has dicho 'te quiero' sin sentirlo de verdad?",
+                    "¿Qué es algo que te da mucha curiosidad probar pero aún no te animas?",
+                    "¿Alguna vez te has peleado con alguien por un malentendido amoroso?",
+                    "¿Cuál es tu peor hábito cuando estás empezando a salir con alguien?",
+                    "¿Alguna vez te has sentido observado/a mientras hacías algo indebido?",
+                    "¿Qué es lo más arriesgado que has hecho por ver a alguien que te gustaba?",
+                    "¿Alguna vez has bloqueado a alguien y luego lo desbloqueaste para ver su perfil?",
+                    "¿Cuál es tu 'playlist' o tipo de música ideal para un momento íntimo o romántico?",
+                    "¿Alguna vez te han descubierto hablando mal de alguien justo detrás de ti?",
+                    "¿Qué es lo que más te gusta que te susurren al oído?"
                 ],
                 reto: [
                     "Toma una captura de pantalla de tus últimos 3 chats de WhatsApp (puedes tapar si hay datos sensibles) y mándala.",
                     "Envía un emoji de fuego 🔥 a la tercera persona en tu lista de chats recientes (o explica por qué no te atreves).",
                     "Lee en voz alta o manda captura de lo último que buscaste en YouTube o TikTok.",
                     "Manda un audio susurrando un cumplido muy exagerado a la última persona que habló.",
-                    "Deja que el grupo elija una foto de tu galería para poner de foto de perfil por 15 minutos."
+                    "Deja que el grupo elija una foto de tu galería para poner de foto de perfil por 15 minutos.",
+                    "Manda un audio diciendo con voz súper seductora cuál es tu comida favorita.",
+                    "Envía una foto de tus labios tirando un beso coqueto al chat.",
+                    "Manda una captura de tu historial de búsqueda reciente de Google (o explica qué fue lo último).",
+                    "Di en el chat la inicial de tu crush o ex más reciente.",
+                    "Manda un audio confesando algo un poquito vergonzoso que nunca le hayas dicho al grupo.",
+                    "Envía un mensaje de 'hola, ¿qué haces?' a alguien con quien no hablas hace meses (y muestra prueba si te atreves).",
+                    "Manda una selfie mostrando tu mejor mirada coqueta/seductora.",
+                    "Graba un audio de 8 segundos gimiendo dramáticamente de cansancio (pero exagerado).",
+                    "Envía una foto de la última prenda de ropa que te compraste o tu favorita.",
+                    "Manda un audio leyendo la última notificación que te llegó al teléfono.",
+                    "Escribe en el chat una 'confesión anónima' real sobre ti en tercera persona.",
+                    "Envía una selfie mordiéndote el labio de forma exagerada o graciosa.",
+                    "Manda un audio diciendo 'no puedo dejar de pensar en ti' con voz misteriosa.",
+                    "Envía una captura de las apps que más usaste hoy en tu teléfono.",
+                    "Manda un audio diciendo qué es lo primero que harías si estuvieras en la misma habitación que quien elijas del grupo.",
+                    "Escribe en el chat a quién de esta sala le darías un beso en la mejilla ahora mismo.",
+                    "Manda una foto de tu cuello o clavícula con pose de modelo.",
+                    "Graba un audio susurrando el nombre del último jugador que tuvo turno.",
+                    "Envía una captura de tu álbum de 'favoritas' (o describe las últimas 3 fotos).",
+                    "Manda un audio diciendo un piropo bien picante pero gracioso.",
+                    "Publica un punto '.' en tus estados de WhatsApp y no le respondas a nadie por 15 minutos.",
+                    "Manda una selfie guiñando un ojo con pose de conquista.",
+                    "Graba un audio confesando tu mayor red flag en menos de 10 segundos.",
+                    "Envía una foto de un tatuaje, lunar o marca especial que tengas (que se pueda mostrar).",
+                    "Manda un audio imitando el tono de voz cuando te pones celoso/a.",
+                    "Escribe en el chat el nombre de una canción que pondrías en una noche especial.",
+                    "Manda una foto de tu perfume o colonia favorita.",
+                    "Graba un audio leyendo un piropo súper cursi como si fuera muy serio.",
+                    "Envía una captura de tu lista de canciones más escuchadas recientemente.",
+                    "Manda un audio diciendo qué te gusta más de la personalidad de quien mandó el último mensaje.",
+                    "Escribe en el chat un secreto pequeño que no sea tan grave, pero que sorprenda.",
+                    "Manda una selfie recién despeinado/a o sacudiéndote el cabello.",
+                    "Graba un audio diciendo 'te extraño' con la voz más intensa que puedas.",
+                    "Envía una foto de tu mano sobre una superficie con pose estética.",
+                    "Manda un audio describiendo en 10 segundos cómo es tu beso ideal.",
+                    "Escribe en el chat una pregunta picante para el siguiente jugador.",
+                    "Manda una selfie sin filtros mirando fijamente a la cámara durante la toma.",
+                    "Graba un audio susurrando 3 palabras que describan tu humor de hoy.",
+                    "Envía una captura de los últimos 3 stickers que usaste en WhatsApp.",
+                    "Manda un audio fingiendo que le coqueteas a un mesero/a en un restaurante.",
+                    "Escribe en el chat si alguna vez perdonarías una infidelidad y por qué.",
+                    "Manda una foto de tu cama con pose dramática (o solo tu mano en la almohada).",
+                    "Graba un audio diciendo 'ven aquí' en 3 tonos diferentes.",
+                    "Envía un mensaje con un emoji de 👀 a un amigo cercano y cuenta qué te responde.",
+                    "Manda una selfie haciendo tu pose más segura y atractiva.",
+                    "Graba un audio diciendo el nombre de tu celebridad crush y qué le dirías.",
+                    "Escribe en el chat qué color de ropa interior o pijama usas ahora (o responde 'paso' y haz otro reto).",
+                    "Manda un audio susurrando un secreto inventado que suene muy real.",
+                    "Envía una foto de tus ojos bien de cerca.",
+                    "Manda un audio diciendo qué parte de tu cuerpo te gusta más.",
+                    "Escribe en el chat 3 cosas que te conquistan rápido de alguien.",
+                    "Graba un audio fingiendo un mensaje de buzón de voz muy coqueto.",
+                    "Envía una selfie levantando una ceja en plan 'interesante'.",
+                    "Manda un audio diciendo en voz baja qué te gustaría estar haciendo ahora.",
+                    "Escribe en el chat el apodo más atrevido que aceptarías que te pongan.",
+                    "Manda una foto de tu sombra o silueta en la pared.",
+                    "Graba un audio diciendo 'qué peligro' con voz dramática.",
+                    "Envía una captura de tu último me gusta en Instagram o TikTok (o descríbelo).",
+                    "Manda un audio confesando cuál fue la última vez que te sonrojaste.",
+                    "Escribe en el chat un reto picante pero divertido para que alguien lo cumpla después."
                 ]
             },
             parejas: {
@@ -503,14 +817,263 @@
                     "Si pudieras planear nuestra cita perfecta mañana mismo, ¿qué haríamos?",
                     "¿Qué es algo que siempre has querido que hagamos en pareja y aún no hemos hecho?",
                     "¿Cuál fue tu primera impresión real la primera vez que nos vimos?",
-                    "¿Qué canción te recuerda inmediatamente a tu pareja?"
+                    "¿Qué canción te recuerda inmediatamente a tu pareja?",
+                    "¿Qué es lo que más extrañas de tu pareja cuando están lejos?",
+                    "¿Cuál es la foto favorita que tienes de los dos juntos?",
+                    "¿Hay alguna pequeña manía de tu pareja que en secreto te dé ternura o risa?",
+                    "¿Qué es lo más romántico que tu pareja ha hecho por ti?",
+                    "¿En qué momento te sentiste más orgulloso/a de tu pareja?",
+                    "¿Qué viaje o lugar sueñas con visitar algún día con tu pareja?",
+                    "Si tuvieras que describir nuestra relación en tres palabras, ¿cuáles serían?",
+                    "¿Qué es algo que te daba miedo al principio de la relación y ahora te hace feliz?",
+                    "¿Cuál es el apodo cariñoso que más te gusta que te diga tu pareja?",
+                    "¿Qué comida o bebida te recuerda inmediatamente a una cita que tuvimos?",
+                    "¿Cuál es la parte del cuerpo de tu pareja que más te encanta?",
+                    "¿Recuerdas exactamente qué llevabas puesto el día que nos dimos nuestro primer beso?",
+                    "¿Qué es algo nuevo que aprendiste de ti gracias a estar con tu pareja?",
+                    "Si pudieras revivir un solo día que hayamos pasado juntos, ¿cuál elegirías?",
+                    "¿Qué detalle pequeño de tu pareja siempre te alegra un mal día?",
+                    "¿Qué meta o sueño personal te gustaría cumplir acompañado/a de tu pareja?",
+                    "¿Cuál es la prenda de ropa que mejor le queda a tu pareja?",
+                    "¿Qué es lo más gracioso que nos ha pasado estando juntos?",
+                    "¿Cuándo te sentiste más amado/a o cuidado/a por tu pareja?",
+                    "¿Qué aroma o perfume te recuerda inmediatamente a tu pareja?",
+                    "¿Si pudiéramos vivir en cualquier ciudad del mundo por un año juntos, cuál elegirías?",
+                    "¿Cuál es tu forma favorita de recibir cariño de tu pareja (abrazos, palabras, regalos, tiempo)?",
+                    "¿Qué es algo que tu pareja cocina o pide que te encanta compartir?",
+                    "¿Alguna vez te pusiste nervioso/a antes de decir algo importante a tu pareja?",
+                    "¿Qué película o serie te encanta ver abrazado/a con tu pareja?",
+                    "¿Cuál es el mensaje más lindo que tu pareja te ha escrito y aún recuerdas?",
+                    "¿Qué es lo primero que piensas cuando ves una llamada entrante de tu pareja?",
+                    "¿Qué actividad sencilla (como caminar o ir al mercado) disfrutas muchísimo si es con tu pareja?",
+                    "¿Cuál es el hábito que más te gustaría que construyamos juntos este año?",
+                    "¿Si tu pareja fuera un sabor de helado, cuál sería y por qué?",
+                    "¿Qué momento difícil superamos juntos y nos hizo más fuertes?",
+                    "¿Qué es lo que más te gusta de la risa o la voz de tu pareja?",
+                    "¿Cuál es la promesa más linda que nos hemos hecho?",
+                    "¿Si pudieras congelar un instante exacto junto a tu pareja, cuál sería?",
+                    "¿Qué es lo primero que quieres hacer la próxima vez que nos veamos en persona?",
+                    "¿Cuál es la mayor enseñanza que te ha dejado nuestra historia?",
+                    "¿Qué color te recuerda más a la energía de tu pareja?",
+                    "¿Alguna vez le has contado a tus amigos algo súper tierno que hizo tu pareja?",
+                    "¿Qué es lo que más admiras de la personalidad o forma de ser de tu pareja?",
+                    "¿Cuál es el plan casero perfecto que nunca falla para nosotros?",
+                    "¿Qué es algo que te gustaría preguntarme hoy con total sinceridad?",
+                    "¿En qué te pareces más a tu pareja ahora que antes de conocernos?",
+                    "¿Qué gesto tuyo crees que le encanta más a tu pareja?",
+                    "¿Cuál es tu abrazo favorito (por detrás, apretado, en el sofá, al despedirse)?",
+                    "¿Qué canción pondrías como la banda sonora de nuestra historia?",
+                    "¿Cuál es la sorpresa más bonita que te gustaría darle a tu pareja algún día?",
+                    "¿Qué momento del día es tu favorito para hablar conmigo?",
+                    "¿Cuál es el chiste interno nuestro que nadie más entiende?",
+                    "¿Qué cosa pequeña te hace pensar 'definitivamente elegí bien'?",
+                    "¿Cuál es el lugar donde más te gusta que te bese tu pareja?",
+                    "¿Qué te gustaría mejorar o cuidar aún más en nuestra relación?",
+                    "¿Si tuvieras que escribirme una nota en una servilleta ahora mismo, qué diría?",
+                    "¿Cuál es tu plan soñado para un aniversario juntos?",
+                    "¿Qué expresión o frase mía se te ha pegado sin querer?",
+                    "¿Cuál es el mejor consejo que te he dado hasta ahora?",
+                    "¿Qué es lo más tierno que he hecho por ti cuando estás triste o cansado/a?",
+                    "¿Si nos perdemos juntos en una isla desierta, qué sería lo primero que haríamos?",
+                    "¿Qué es lo que más te gusta cuando nos quedamos mirándonos a los ojos?",
+                    "¿Cuál es el futuro que imaginas cuando piensas en los dos juntos?",
+                    "¿Qué recuerdo nuestro te hace sonreír incluso en medio de una reunión seria?",
+                    "¿Cuál es el mejor cumplido que te ha hecho tu pareja?",
+                    "¿Qué es algo que te emociona muchísimo hacer conmigo pronto?",
+                    "¿Si pudieras darme un superpoder por un día, cuál me darías?",
+                    "¿Qué es lo que hace que nuestra relación sea única comparada con todo lo demás?",
+                    "¿Cuál es la palabra que mejor describe lo que sientes por tu pareja hoy?",
+                    "¿Qué canción te gustaría que bailáramos juntos algún día?"
                 ],
                 reto: [
                     "Mándale ahora mismo un audio diciéndole 3 cosas que te encantan de él/ella con voz romántica.",
                     "Mándale una selfie haciéndole tu mejor cara de enamorado/a o tirándole un beso.",
                     "Escríbele un mensaje largo y sincero sobre lo que más agradeces de tenerlo/a en tu vida.",
                     "Propón ahora mismo el plan o la apuesta para la próxima vez que se vean en persona.",
-                    "Mándale un audio susurrándole al micrófono qué es lo que más extrañas hacer cuando están juntos."
+                    "Mándale un audio susurrándole al micrófono qué es lo que más extrañas hacer cuando están juntos.",
+                    "Mándale una foto haciendo un corazón con las manos.",
+                    "Graba un audio cantándole un pedacito de su canción romántica favorita.",
+                    "Escríbele en el chat 5 razones por las que te enamoras cada día más de él/ella.",
+                    "Mándale una selfie sonriendo mientras piensas en un recuerdo bonito de los dos.",
+                    "Graba un audio diciéndole 'te amo' o 'te quiero muchísimo' en 3 idiomas distintos.",
+                    "Envíale una foto de tu objeto favorito que él/ella te haya regalado (o uno que te lo recuerde).",
+                    "Escribe en el chat una 'carta de amor' de exactamente 10 palabras.",
+                    "Mándale un audio contándole cuál fue la primera cosa que pensaste hoy al despertar sobre él/ella.",
+                    "Envía una selfie abrazando una almohada como si fuera tu pareja.",
+                    "Propón 3 citas diferentes que te gustaría tener este mes y deja que él/ella elija una.",
+                    "Mándale un audio diciéndole qué es lo primero que vas a besarle cuando se vean.",
+                    "Escribe en el chat el título que le pondrías a una película sobre nuestra historia.",
+                    "Mándale una foto de tu mano como si estuvieras esperando agarrar la suya.",
+                    "Graba un audio con voz de locutor de radio dedicándole una canción especial.",
+                    "Envíale un mensaje con una promesa tierna que cumplirás la próxima vez que se vean.",
+                    "Mándale una selfie con tu mejor pose para su fondo de pantalla.",
+                    "Escribe en el chat 3 cosas que te encantan de su personalidad.",
+                    "Graba un audio susurrando qué te gusta más de sus abrazos.",
+                    "Envíale un emoji que resuma cuánto lo/a extrañas ahora mismo y explica por qué.",
+                    "Mándale una foto de algo lindo que veas hoy y dedícaselo.",
+                    "Graba un audio describiendo en 10 segundos tu plan perfecto de domingo en pareja.",
+                    "Escribe en el chat un apodo nuevo y súper tierno para usarlo hoy.",
+                    "Mándale una selfie haciéndole ojitos de 'dame un beso'.",
+                    "Graba un audio recordándole en voz baja un momento súper bonito que pasaron juntos.",
+                    "Envíale una lista de 3 comidas que quieres que comamos juntos pronto.",
+                    "Mándale una foto de tu cara cuando te llega un mensaje suyo.",
+                    "Graba un audio diciéndole por qué te sientes afortunado/a de tenerlo/a.",
+                    "Escribe en el chat un deseo que quieras que cumplamos juntos este año.",
+                    "Mándale una selfie con la mano en el corazón.",
+                    "Graba un audio mandándole 3 besos sonoros al micrófono.",
+                    "Envíale un poema corto (aunque sea gracioso o rimado simple) dedicado a él/ella.",
+                    "Mándale una foto de tu lugar de la cama o sofá donde lo/a imaginas a tu lado.",
+                    "Graba un audio diciendo con voz dulce qué es lo que más te gusta de su voz.",
+                    "Escribe en el chat el recuerdo de los dos que más te hace reír.",
+                    "Mándale una selfie sacando la lengua y guiñando un ojo solo para él/ella.",
+                    "Graba un audio diciendo 'buenos días' o 'buenas noches' como si estuvieran acostados juntos.",
+                    "Envíale un vale digital escrito en el chat (ej. 'vale por un masaje de 15 min').",
+                    "Mándale una foto de tus ojos diciéndole que solo tienen mirada para él/ella.",
+                    "Graba un audio diciendo qué canción quieres escuchar la próxima vez que vayan en carro juntos.",
+                    "Escribe en el chat una pregunta romántica que siempre hayas querido hacerle.",
+                    "Mándale una selfie con cara de 'te necesito aquí ya'.",
+                    "Graba un audio diciendo 3 adjetivos hermosos para describir a tu pareja.",
+                    "Envíale una foto de tu bebida favorita como si brindaras con él/ella a la distancia.",
+                    "Escribe en el chat un recuerdo de nuestra primera cita que nunca olvidarás.",
+                    "Mándale una selfie tapándote medio rostro con pose misteriosa y romántica.",
+                    "Graba un audio diciéndole qué es lo más tierno que te parece de sus gestos.",
+                    "Envíale un mensaje diciéndole qué país o playa te gustaría visitar juntos.",
+                    "Mándale una foto de cualquier corazón, flor o cosa bonita que encuentres cerca.",
+                    "Graba un audio recordándole cuánto te gusta su risa.",
+                    "Escribe en el chat el nombre de una película que prometes ver juntos pronto.",
+                    "Mándale una selfie haciendo una reverencia o saludo elegante a 'tu rey/reina'.",
+                    "Graba un audio susurrándole una frase atrevida o romántica para cuando se vean.",
+                    "Envíale una lista de 3 cosas que te encanta hacer cuando están solos.",
+                    "Mándale una foto del cielo o la ventana pensándolo/a a la distancia.",
+                    "Graba un audio diciendo una palabra mágica secreta que solo ustedes dos usen hoy.",
+                    "Escribe en el chat qué fue lo que más te gustó de nuestra última conversación.",
+                    "Mándale una selfie con tus mejores gafas o pose de cita formal.",
+                    "Graba un audio contándole en 10 segundos tu fantasía de vacaciones ideales juntos.",
+                    "Envíale un vale en el chat por su postre o comida favorita la próxima vez que se vean.",
+                    "Mándale una foto de tu mano abierta simulando un 'choca esos cinco' de equipo.",
+                    "Graba un audio diciendo 'gracias por estar en mi vida' con total sinceridad.",
+                    "Escribe en el chat 3 emojis que definan nuestra historia de amor.",
+                    "Mándale una selfie haciendo la pose de 'te tengo en mi corazón'.",
+                    "Graba un audio deseándole lo más lindo para el día de mañana.",
+                    "Escribe en el chat el mejor recuerdo que tienes de un abrazo suyo."
+                ]
+            },
+            secreta: {
+                label: "Exclusiva +18",
+                emoji: "😈",
+                verdad: [
+                    "¿Qué parte de mi cuerpo te gusta más besar cuando estamos a solas?",
+                    "¿Cuál ha sido el momento más apasionado que hemos vivido juntos?",
+                    "¿Qué prenda mía te encanta verme puesta... y cuál te gusta más quitarme?",
+                    "¿En qué lugar de la casa todavía no hemos estado y te gustaría probar?",
+                    "¿Qué es lo primero que te gustaría hacerme cuando nos quedemos solos hoy?",
+                    "¿Cuál es tu fantasía más atrevida que todavía no me has contado?",
+                    "¿Te gusta que te hablen al oído o prefieres el silencio y la respiración cerca?",
+                    "¿Cuál es la caricia mía que te hace perder la concentración al instante?",
+                    "¿Prefieres los besos lentos y profundos o los intensos y desesperados?",
+                    "¿Qué perfume o aroma mío te enciende más cuando me acerco a ti?",
+                    "¿Cuál es el mejor recuerdo de una noche juntos que aún te saca una sonrisa?",
+                    "¿Qué tipo de música pondrías de fondo para una noche inolvidable conmigo?",
+                    "¿Te atreverías a pasar una noche entera en un hotel solo para nosotros dos?",
+                    "¿Qué mensaje mío te ha dado más ganas de verme en persona inmediatamente?",
+                    "¿Cuál es tu zona más sensible al tacto o a los besos?",
+                    "¿Te gusta más tomar el control o dejarte llevar por mí?",
+                    "¿Qué es lo más atrevido que te gustaría intentar conmigo en la intimidad?",
+                    "¿Qué detalle de mi mirada te hace saber que te deseo?",
+                    "¿Cuál es tu postura o forma favorita de abrazarnos en la cama?",
+                    "¿Te gusta más la luz encendida, tenue con velas o total oscuridad?",
+                    "¿Qué es lo más espontáneo que te gustaría hacer conmigo en pareja?",
+                    "¿Cuál ha sido la vez que más te costó contener las ganas de besarme en público?",
+                    "¿Qué fantasía de película romántica o apasionada te gustaría recrear conmigo?",
+                    "¿Prefieres que empiece besándote el cuello o los labios?",
+                    "¿Cuál es el secreto para volverte loco/a en una sola noche?",
+                    "¿Te gusta más el juego previo largo o ir directo a la pasión?",
+                    "¿Qué palabra o frase te encanta que te susurre al oído?",
+                    "¿Alguna vez has soñado algo muy intenso conmigo? ¿Qué pasó?",
+                    "¿Cuál es el lugar más loco o arriesgado donde te gustaría darnos un beso largo?",
+                    "¿Te gustaría probar un masaje con aceites aromáticos antes de dormir?",
+                    "¿Qué es lo que más disfrutas de despertar a mi lado?",
+                    "¿Cuál es la parte de tu cuerpo donde más disfrutas que te acaricie?",
+                    "¿Te gusta que te muerdan suavemente el labio o el cuello?",
+                    "¿Qué color de ropa interior te parece más atractivo en mí?",
+                    "¿Cuál es tu plan perfecto de 'cita en casa' para encender la noche?",
+                    "¿Qué es lo que más te gusta de cómo te beso?",
+                    "¿Te atreverías a jugar con vendaje de ojos para aumentar la sensibilidad?",
+                    "¿Cuál es la hora del día en la que tienes más ganas de estar conmigo?",
+                    "¿Qué es lo más provocador que te he dicho en una conversación?",
+                    "¿Te gusta más que te abracen por detrás o de frente cuando nos besamos?",
+                    "¿Cuál es la canción más sensual que te recuerda a nosotros?",
+                    "¿Qué te provoca cuando te miro fijamente a los ojos sin decir nada?",
+                    "¿Te gustaría que hiciéramos una escapada de fin de semana sin decirle a nadie?",
+                    "¿Cuál es el gesto mío que más te enciende sin que yo me dé cuenta?",
+                    "¿Prefieres una noche salvaje y rápida o lenta y que dure horas?",
+                    "¿Qué es algo nuevo que te daría curiosidad explorar juntos?",
+                    "¿Cuál ha sido la despedida más difícil porque te quedaste con ganas de más?",
+                    "¿Te gusta recibir audios atrevidos durante el día para calentarnos antes de vernos?",
+                    "¿Qué te hace sentir más deseado/a por mí?",
+                    "¿Cuál es tu fantasía favorita con el agua (ducha, jacuzzi, piscina, playa)?",
+                    "¿Qué es lo más irresistible de mi voz cuando te hablo bajito?",
+                    "¿Te gusta que te guíe con las manos mientras nos besamos?",
+                    "¿Cuál es el recuerdo más caliente que tienes de nosotros?",
+                    "¿Qué prenda te gustaría que me pusiera la próxima vez que nos veamos?",
+                    "¿Prefieres sorprenderme o que yo te sorprenda a ti?",
+                    "¿Qué es lo más atrevido que hemos hecho hasta ahora como pareja?",
+                    "¿Te gustaría probar una noche de juegos con dados o retos en persona?",
+                    "¿Qué parte de mi espalda o cintura te encanta agarrar?",
+                    "¿Cuál es la primera cosa que imaginas cuando te digo 'ven aquí'?",
+                    "¿Te gusta que te despierten con besos y caricias?",
+                    "¿Qué es lo que más te enamora y te enciende de mí al mismo tiempo?",
+                    "¿Te gustaría que nos tomáramos una ducha juntos a la luz de las velas?",
+                    "¿Cuál es la frase más atrevida que te gustaría que te escribiera ahora?",
+                    "¿Qué es lo que más disfrutas de nuestras manos entrelazadas en la intimidad?",
+                    "¿Alguna vez te has puesto nervioso/a por lo mucho que te atraigo?",
+                    "¿Cuál es tu bebida favorita para acompañar una noche romántica e intensa?",
+                    "¿Te gusta que nos quedemos conversando abrazados después de estar juntos?",
+                    "¿Qué tipo de caricia te relaja pero al mismo tiempo te enciende?",
+                    "¿Cuál es el cumplido más picante que te gustaría que te dijera hoy?",
+                    "¿Te atreverías a tener una cita donde no podamos usar el teléfono toda la noche?",
+                    "¿Qué es lo más sensual que has pensado de mí hoy?",
+                    "¿Prefieres la playa de noche o una cabaña en la montaña para escaparnos?",
+                    "¿Cuál es el beso mío que nunca vas a olvidar?",
+                    "¿Te gusta el suspenso y que te hagan esperar un poco antes del beso?",
+                    "¿Qué te gustaría que hiciéramos la próxima vez que estemos a solas por más de dos horas?",
+                    "¿Cuál es tu parte favorita de mi sonrisa cuando estoy en modo coqueto/a?",
+                    "¿Te gustaría que hiciéramos un baile lento muy pegados en la sala?",
+                    "¿Qué es algo que te da un poquito de pena pedirme pero sabes que te encantaría?",
+                    "¿Cuál es la temperatura o el clima perfecto para quedarnos en la cama todo el día?",
+                    "¿Te gusta que te acaricien el cabello mientras estás sobre mí?",
+                    "¿Qué es lo más intenso que has sentido al mirarme a los ojos?",
+                    "¿Te gustaría que escribiéramos juntos una lista de fantasías por cumplir?",
+                    "¿Cuál es el detalle más sexy que notas en una persona?",
+                    "¿Qué es lo que más te gusta de nuestra química física?",
+                    "¿Prefieres un beso sorpresa en el cuello o una mordidita en la oreja?",
+                    "¿Cuál es la película más sensual que te gustaría ver abrazado/a a mí?",
+                    "¿Te gusta que te sostengan suavemente de la cintura al besarte?",
+                    "¿Qué es lo primero que me quitarías si estuviéramos en la misma habitación ahora?",
+                    "¿Cuál es tu lugar favorito para una escapada apasionada?",
+                    "¿Te gustaría que probáramos algo diferente la próxima vez que estemos juntos?",
+                    "¿Qué es lo más tierno pero atrevido que te gusta que te haga?",
+                    "¿Alguna vez te has quedado pensando en una noche nuestra durante todo el día siguiente?",
+                    "¿Qué es lo que más te gusta de sentir mi respiración cerca de tu piel?",
+                    "¿Prefieres los besos en el pecho, el cuello o los hombros?",
+                    "¿Cuál es tu fantasía más dulce y a la vez más apasionada conmigo?",
+                    "¿Te gustaría que tuviéramos una 'palabra secreta' para avisarnos cuando nos deseamos?",
+                    "¿Qué es lo que hace que nuestra intimidad sea diferente a todo lo demás?",
+                    "¿Cuál es la promesa picante que te gustaría que nos hiciéramos esta noche?",
+                    "¿Si tuvieras que calificar nuestra química del 1 al 10, qué número nos das y por qué?",
+                    "¿Cuál es la siguiente aventura +18 que deberíamos agregar a nuestra lista?"
+                ],
+                reto: [
+                    "Manda un audio susurrando exactamente qué harías si estuvieras a solas con quien elijas de la sala.",
+                    "Envía una foto muy cerca de tu cuello, labios o mirada con pose misteriosa.",
+                    "Graba un audio de 8 segundos diciendo la frase más intensa que se te ocurra ahora mismo.",
+                    "Escribe en el chat una confesión que solo te atrevas a decir hoy.",
+                    "Manda un audio leyendo en voz baja el mensaje más atrevido que imaginarías recibir esta noche.",
+                    "Envía una selfie con tu mirada más intensa y un emoji 😈.",
+                    "Propón un reto secreto en el chat para el siguiente turno sin explicar el porqué.",
+                    "Graba un audio diciendo 'no sabes lo que me provocas' con voz muy baja y seria.",
+                    "Escribe en el chat una palabra clave secreta que solo los que están hoy aquí entenderán.",
+                    "Manda un audio de 5 segundos con una risa cómplice y misteriosa."
                 ]
             }
         };
@@ -544,6 +1107,36 @@
         let localPlayerName = "";
         let timerInterval = null;
         let activeCardTimestamp = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioRecTimer = null;
+        let audioRecSeconds = 0;
+        let secretUnlocked = false;
+        const SECRET_CODE = "pegasus";
+        const CUSTOM_STORAGE_KEY = "verdad_o_reto_custom_prompts_v1";
+
+        function loadSavedCustomPrompts() {
+            try {
+                const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomPromptLocal(promptObj) {
+            try {
+                const current = loadSavedCustomPrompts();
+                const exists = current.some(p => p.type === promptObj.type && p.text === promptObj.text);
+                if (!exists) {
+                    current.push(promptObj);
+                    localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(current));
+                }
+            } catch (e) {
+                console.warn("No se pudo guardar en localStorage:", e);
+            }
+        }
 
         // Referencias del DOM
         const screens = {
@@ -660,7 +1253,7 @@
                 hostId: currentUser.uid,
                 status: 'lobby', // 'lobby' | 'playing'
                 categories: ['divertido', 'picante', 'parejas'],
-                customPrompts: [],
+                customPrompts: loadSavedCustomPrompts(),
                 chat: [],
                 players: [
                     { id: currentUser.uid, name: localPlayerName, avatar: selectedAvatar, score: 0, joinedAt: Date.now() }
@@ -677,7 +1270,7 @@
                 subscribeToRoom(code);
                 showToast(`Sala ${code} creada`, "🎉");
             } catch (err) {
-                console.error("Error creando sala:", err);
+                console.error("Error al crear la sala:", err);
                 if (err.code === 'permission-denied') {
                     showToast("Permisos denegados en Firestore. Revisa tus Reglas en Firebase.", "🔒");
                 } else {
@@ -789,6 +1382,13 @@
         function renderRoomState(data) {
             const players = data.players || [];
 
+            // Verificar si este usuario fue expulsado por el anfitrión
+            if (currentUser && currentRoomCode && players.length > 0 && !players.some(p => p.id === currentUser.uid)) {
+                showToast("Has sido expulsado de la sala", "🚪");
+                leaveRoomLocal();
+                return;
+            }
+
             // Mostrar reacciones flotantes si hay una nueva
             if (data.lastReaction && data.lastReaction.id !== lastReactionId) {
                 if (lastReactionId !== null) {
@@ -802,6 +1402,7 @@
                 document.getElementById('lobby-room-code').textContent = data.code;
                 document.getElementById('lobby-player-count').textContent = players.length;
 
+                const isHost = currentUser && data.hostId === currentUser.uid;
                 const list = document.getElementById('lobby-players-list');
                 list.innerHTML = "";
                 players.forEach((p, idx) => {
@@ -816,16 +1417,29 @@
                                     ${escapeHtml(p.name)}
                                     ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Tú</span>' : ''}
                                 </div>
-                                <div class="text-[11px] text-slate-400">${idx === 0 ? 'Anfitrión' : 'Jugador'}</div>
+                                <div class="text-[11px] text-slate-400">${p.id === data.hostId ? 'Anfitrión' : 'Jugador'}</div>
                             </div>
                         </div>
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <div class="flex items-center gap-2">
+                            ${(isHost && !isMe) ? `<button data-kick-id="${p.id}" data-kick-name="${escapeHtml(p.name)}" class="btn-kick px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 text-rose-300 text-[11px] font-bold transition">Sacar</button>` : ''}
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        </div>
                     `;
                     list.appendChild(item);
                 });
 
+                if (isHost) {
+                    list.querySelectorAll('.btn-kick').forEach(btn => {
+                        btn.addEventListener('click', () => kickPlayer(btn.dataset.kickId, btn.dataset.kickName));
+                    });
+                }
+
                 // Sincronizar checkboxes de categorías
                 const activeCats = data.categories || ['divertido', 'picante', 'parejas'];
+                if (activeCats.includes('secreta')) {
+                    secretUnlocked = true;
+                }
+                updateSecretCategoryUI();
                 document.querySelectorAll('.category-toggle').forEach(cb => {
                     cb.checked = activeCats.includes(cb.value);
                 });
@@ -938,8 +1552,11 @@
                             const imgHtml = m.image
                                 ? `<img src="${m.image}" alt="Foto enviada" class="mt-1.5 max-h-40 rounded-lg border border-white/10 cursor-pointer object-cover" onclick="document.getElementById('lightbox-img').src=this.src; document.getElementById('image-lightbox').classList.remove('hidden');">`
                                 : '';
+                            const audioHtml = m.audio
+                                ? `<audio controls src="${m.audio}" class="mt-1.5 w-full h-8 rounded-lg"></audio>`
+                                : '';
                             const textHtml = m.text ? `<span class="text-slate-200">${escapeHtml(m.text)}</span>` : '';
-                            row.innerHTML = `<strong class="text-cyan-300">${escapeHtml(m.sender)}:</strong> ${textHtml}${imgHtml}`;
+                            row.innerHTML = `<strong class="text-cyan-300">${escapeHtml(m.sender)}:</strong> ${textHtml}${imgHtml}${audioHtml}`;
                             chatList.appendChild(row);
                         });
                         chatList.scrollTop = chatList.scrollHeight;
@@ -977,8 +1594,53 @@
         // ============================================================
         // 6. ACCIONES DE JUEGO (SINCRONIZADAS EN FIRESTORE)
         // ============================================================
-        async function toggleCategory() {
+        function updateSecretCategoryUI() {
+            const emojiEl = document.getElementById('secret-cat-emoji');
+            const badgeEl = document.getElementById('secret-cat-badge');
+            const descEl = document.getElementById('secret-cat-desc');
+            if (!emojiEl || !badgeEl || !descEl) return;
+            if (secretUnlocked) {
+                emojiEl.textContent = '😈';
+                badgeEl.textContent = 'Desbloqueada';
+                badgeEl.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 uppercase';
+                descEl.textContent = 'Categoría exclusiva activa en la sala';
+            } else {
+                emojiEl.textContent = '🔒';
+                badgeEl.textContent = 'Bloqueada';
+                badgeEl.className = 'text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30 uppercase';
+                descEl.textContent = 'Requiere código secreto para desbloquear';
+            }
+        }
+
+        async function unlockSecretCategory() {
+            const input = document.getElementById('secret-code-input');
+            const box = document.getElementById('secret-unlock-box');
+            const cb = document.getElementById('secret-cat-checkbox');
+            const val = (input.value || '').trim().toLowerCase();
+            if (val === SECRET_CODE) {
+                secretUnlocked = true;
+                input.value = '';
+                box.classList.add('hidden');
+                cb.checked = true;
+                updateSecretCategoryUI();
+                showToast("Categoría secreta desbloqueada", "😈");
+                await toggleCategory();
+            } else {
+                input.value = '';
+                showToast("Clave incorrecta", "🔒");
+            }
+        }
+
+        async function toggleCategory(e) {
             if (!currentRoomCode || !currentUser) return;
+            const secretCb = document.getElementById('secret-cat-checkbox');
+            const unlockBox = document.getElementById('secret-unlock-box');
+            if (e && e.target === secretCb && secretCb.checked && !secretUnlocked) {
+                secretCb.checked = false;
+                unlockBox.classList.remove('hidden');
+                document.getElementById('secret-code-input').focus();
+                return;
+            }
             const checked = Array.from(document.querySelectorAll('.category-toggle:checked')).map(cb => cb.value);
             if (checked.length === 0) {
                 showToast("Debe haber al menos 1 categoría activa", "⚠️");
@@ -986,6 +1648,19 @@
                 return;
             }
             await updateDoc(getRoomDocRef(currentRoomCode), { categories: checked });
+        }
+
+        async function kickPlayer(playerId, playerName) {
+            if (!currentRoomCode || !currentRoomData || !currentUser) return;
+            if (currentRoomData.hostId !== currentUser.uid) {
+                return showToast("Solo el anfitrión puede sacar jugadores", "🔒");
+            }
+            const players = (currentRoomData.players || []).filter(p => p.id !== playerId);
+            await updateDoc(getRoomDocRef(currentRoomCode), {
+                players,
+                updatedAt: Date.now()
+            });
+            showToast(`${playerName} fue expulsado de la sala`, "🚪");
         }
 
         async function startGame() {
@@ -1085,11 +1760,14 @@
             const text = input.value.trim();
             if (!text) return showToast("Escribe la pregunta o reto primero", "✍️");
 
+            const newPrompt = { type, text, author: localPlayerName || "Jugador" };
+            saveCustomPromptLocal(newPrompt);
+
             const list = Array.isArray(currentRoomData.customPrompts) ? [...currentRoomData.customPrompts] : [];
-            list.push({ type, text, author: localPlayerName || "Jugador" });
+            list.push(newPrompt);
             input.value = "";
             await updateDoc(getRoomDocRef(currentRoomCode), { customPrompts: list });
-            showToast("Carta personalizada agregada", "⭐");
+            showToast("Carta guardada y agregada a la sala", "⭐");
         }
 
         async function sendChatMessage(e) {
@@ -1145,6 +1823,86 @@
             }
         }
 
+        function stopAudioRecording() {
+            clearInterval(audioRecTimer);
+            const recBar = document.getElementById('audio-recording-bar');
+            const micBtn = document.getElementById('btn-chat-audio');
+            if (recBar) recBar.classList.add('hidden');
+            if (micBtn) micBtn.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-500/30');
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+        }
+
+        async function toggleAudioRecording() {
+            if (!currentRoomCode || !currentRoomData || !currentUser) return;
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                stopAudioRecording();
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return showToast("Tu navegador no soporta grabación de audio", "⚠️");
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+                const mimeType = preferredTypes.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+                const options = mimeType ? { mimeType, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 };
+
+                mediaRecorder = new MediaRecorder(stream, options);
+                audioChunks = [];
+                audioRecSeconds = 0;
+
+                const recBar = document.getElementById('audio-recording-bar');
+                const recTime = document.getElementById('audio-rec-time');
+                const micBtn = document.getElementById('btn-chat-audio');
+                if (recBar) recBar.classList.remove('hidden');
+                if (recTime) recTime.textContent = '0s';
+                if (micBtn) micBtn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-500/30');
+
+                mediaRecorder.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(audioChunks, { type: mimeType || 'audio/webm' });
+                    if (blob.size === 0) return;
+                    if (blob.size > 600 * 1024) {
+                        return showToast("El audio es muy pesado, intenta uno más corto", "⚠️");
+                    }
+                    const reader = new FileReader();
+                    reader.onloadend = async () => {
+                        try {
+                            showToast("Enviando audio...", "🎤");
+                            const chat = Array.isArray(currentRoomData.chat) ? [...currentRoomData.chat] : [];
+                            chat.push({ sender: localPlayerName || "Alguien", text: "", audio: reader.result, at: Date.now() });
+                            await updateDoc(getRoomDocRef(currentRoomCode), { chat: chat.slice(-20) });
+                        } catch (err) {
+                            console.error("Error enviando audio:", err);
+                            showToast("No se pudo enviar el audio", "⚠️");
+                        }
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                mediaRecorder.start();
+                audioRecTimer = setInterval(() => {
+                    audioRecSeconds++;
+                    if (recTime) recTime.textContent = `${audioRecSeconds}s`;
+                    if (audioRecSeconds >= 15) {
+                        stopAudioRecording();
+                    }
+                }, 1000);
+            } catch (err) {
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    showToast("Permiso de micrófono denegado. Actívalo en tu navegador o app.", "🎤");
+                } else {
+                    showToast("No se pudo acceder al micrófono.", "⚠️");
+                }
+            }
+        }
+
         async function sendReaction(emoji) {
             if (!currentRoomCode || !currentUser) return;
             const reactionObj = {
@@ -1196,6 +1954,12 @@
         document.getElementById('btn-leave-lobby').addEventListener('click', leaveRoomLocal);
         document.getElementById('btn-start-game').addEventListener('click', startGame);
 
+        document.getElementById('btn-pick-truth').addEventListener('click', () => pickCard('verdad'));
+        document.getElementById('btn-pick-dare').addEventListener('click', () => pickCard('reto'));
+        document.getElementById('btn-pick-random').addEventListener('click', () => pickCard('random'));
+        document.getElementById('btn-skip-turn').addEventListener('click', () => advanceTurn(true));
+        document.getElementById('btn-next-turn').addEventListener('click', () => advanceTurn(false));
+
         document.getElementById('btn-game-to-lobby').addEventListener('click', async () => {
             if (!currentRoomCode) return;
             await updateDoc(getRoomDocRef(currentRoomCode), { status: 'lobby', currentCard: null });
@@ -1205,20 +1969,24 @@
             cb.addEventListener('change', toggleCategory);
         });
 
-        document.getElementById('btn-pick-truth').addEventListener('click', () => pickCard('verdad'));
-        document.getElementById('btn-pick-dare').addEventListener('click', () => pickCard('reto'));
-        document.getElementById('btn-pick-random').addEventListener('click', () => pickCard('random'));
-
-        document.getElementById('btn-next-turn').addEventListener('click', () => advanceTurn(false));
-        document.getElementById('btn-skip-turn').addEventListener('click', () => advanceTurn(true));
-
-        document.querySelectorAll('.btn-react').forEach(btn => {
-            btn.addEventListener('click', () => sendReaction(btn.dataset.emoji));
+        document.getElementById('btn-unlock-secret').addEventListener('click', unlockSecretCategory);
+        document.getElementById('btn-cancel-secret').addEventListener('click', () => {
+            document.getElementById('secret-unlock-box').classList.add('hidden');
+            document.getElementById('secret-code-input').value = '';
+        });
+        document.getElementById('secret-code-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                unlockSecretCategory();
+            }
         });
 
         document.getElementById('btn-add-custom').addEventListener('click', addCustomPrompt);
         document.getElementById('chat-form').addEventListener('submit', sendChatMessage);
+        document.getElementById('chat-camera-input').addEventListener('change', sendChatImage);
         document.getElementById('chat-image-input').addEventListener('change', sendChatImage);
+        document.getElementById('btn-chat-audio').addEventListener('click', toggleAudioRecording);
+        document.getElementById('btn-stop-audio').addEventListener('click', stopAudioRecording);
 
         // Iniciar inmediatamente al cargar el módulo (no esperar a window.load)
         if (document.readyState === 'loading') {
